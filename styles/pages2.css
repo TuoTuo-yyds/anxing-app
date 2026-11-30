@@ -111,7 +111,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;heigh
 .book-safety .ico{width:13px;height:13px;color:var(--mint)}
 .book-live{margin-left:auto;font-size:9px;letter-spacing:.1em;color:#ffd9a3}
 .book-cover-lg{height:132px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em}
-.book-sheet{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.book-sheet{padding-bottom:calc(26px + var(--sab))}
 .book-sheet-meta{margin-top:11px;display:flex;flex-direction:column;gap:3px}
 .book-sheet-meta h3{font-size:16px;margin:0}.book-sheet-meta small{font-size:10px;color:var(--dim)}
 .book-chapter-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;font-size:11px;color:var(--text)}
@@ -126,7 +126,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;heigh
 .book-speed-row{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;color:var(--dim)}
 .book-speed-row button{padding:5px 8px;border-radius:9px;border:1px solid var(--line);font-size:10px;color:var(--dim)}
 .book-speed-row button.active{background:rgba(127,240,212,.12);border-color:rgba(127,240,212,.28);color:var(--mint)}
-.global-sos{display:none;position:absolute;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:170;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#ff6f66,#d93b32);box-shadow:0 10px 30px rgba(217,59,50,.45),0 0 0 5px rgba(217,59,50,.14);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;align-items:center;justify-content:center}
+.global-sos{display:none;position:absolute;right:18px;bottom:calc(20px + var(--sab));z-index:170;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#ff6f66,#d93b32);box-shadow:0 10px 30px rgba(217,59,50,.45),0 0 0 5px rgba(217,59,50,.14);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;align-items:center;justify-content:center}
 .modal-open .global-sos{display:flex}
 .fanqie-qr{width:150px;height:150px;margin:12px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border-radius:14px;background:#fff}
 .fanqie-qr i{background:#111;border-radius:3px}

@@ -11,7 +11,7 @@ XA_SCREENS.entertainment = `
   </button>
 
   <div class="player-card glass">
-    <div class="player-top"><span class="playing-tag">${ic('music')} <span data-i18n="musicPlaying">正在播放 · 后台播放</span></span><span class="hires">HI-RES</span></div>
+    <div class="player-top"><span class="playing-tag" id="playingTag">${ic('music')} <span id="playingTagText">未播放</span></span><span class="hires">HI-RES</span></div>
     <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">导入音频以直接播放</span>${ic('chevron')}</button>
     <div class="track-row">
       <div class="track-info"><h3 id="trackTitle">果宝特攻DJ(管弦版)</h3><small id="trackArtist">汽水音乐 · 完整歌曲</small><em id="trackSubtitle">导入音频后点播放即出声</em><div class="lyric-marquee"><span id="trackLyric">《果宝特攻DJ(管弦版)》待导入音频 · 在「音源」导入后点播放即出声</span></div></div>
@@ -26,7 +26,7 @@ XA_SCREENS.entertainment = `
       <button class="vol-btn" data-action="volume">${ic('volume')}</button>
     </div>
     <div class="volume-row" id="volumeRow"><span>音量</span><input type="range" min="0" max="100" value="60" id="volumeSlider"></div>
-    <div class="player-foot"><span class="synced-dot"></span>歌词已同步到眼镜 <button data-action="lyric-sync" class="sync-btn">已开启</button></div>
+    <div class="player-foot"><span class="synced-dot" id="syncDot"></span><span id="syncLabel">歌词已同步到眼镜</span> <button data-action="lyric-sync" class="sync-btn">已开启</button></div>
   </div>
 
   <button class="bs-entry" data-action="open-bottom-sheet">
@@ -177,7 +177,7 @@ XA_SCREENS.ar = `
       <button class="sense on" data-sense="掉落检测"><span>${ic('glasses')} 掉落检测</span><small>镜架离脸</small><i></i></button>
       <button class="sense on" data-sense="呼救识别"><span>${ic('siren')} 呼救识别</span><small>声纹关键词</small><i></i></button>
     </div>
-    <p class="sensing-foot">触发自动动作前，发送位置，并通知 3 位紧急联系人</p>
+    <p class="sensing-foot">触发自动动作前，发送位置，并通知你的紧急联系人</p>
   </div>
 
   <div class="audio-card glass"><span class="audio-ico">${ic('volume')}</span><span><b>开放式音频</b><small>不堵塞 · 你能听见环境声</small></span><input type="range" min="0" max="100" value="65" id="arVolume"></div>
@@ -188,7 +188,7 @@ XA_SCREENS.profile = `
 <section class="screen scroll-screen" data-screen="profile">
   <header class="page-head flat"><div class="head-title left"><h2 data-i18n="profile">我的</h2><small data-i18n="profileSub">守护设置与夜行记录</small></div><button class="icon-btn" data-action="settings-appearance" aria-label="个性化管理">${ic('palette')}</button></header>
   <div class="profile-card glass"><span class="profile-avatar">安</span><span><b>安星用户</b><small>已连续守护 3 晚 · 武汉藏龙岛</small></span><span class="level">夜行者 Lv.3</span></div>
-  <div class="stats-row"><div><b>18</b><small>安全行程</small></div><div><b>92</b><small>平均安全分</small></div><div><b id="statContacts">3</b><small>紧急联系人</small></div></div>
+  <div class="stats-row"><div><b>18</b><small>安全行程</small></div><div><b>92</b><small>平均安全分</small></div><div><b id="statContacts">0</b><small>紧急联系人</small></div></div>
   <button class="vip-card" data-action="vip-open" id="vipCard">
     <span class="vip-crown">${ic('shield')}</span>
     <span class="vip-copy"><b>安星 VIP · 增值权益</b><small id="vipStatus">点击查看专属权益</small></span>
@@ -196,9 +196,10 @@ XA_SCREENS.profile = `
   </button>
   <div class="profile-divider"><b>守护管理</b><small>联系人 · 路线 · 记录</small></div>
   <div class="menu-group">
-    <button data-action="contacts-manage"><span class="menu-ico mint">${ic('users')}</span><span data-i18n="contacts">紧急联系人</span><small id="contactsCount">3 位</small>${ic('chevron')}</button>
+    <button data-action="contacts-manage"><span class="menu-ico mint">${ic('users')}</span><span data-i18n="contacts">紧急联系人</span><small id="contactsCount">0 位</small>${ic('chevron')}</button>
     <button data-action="routes-manage"><span class="menu-ico amber">${ic('route')}</span><span data-i18n="routes">我的安全路线</span><small id="routesCount">2 条</small>${ic('chevron')}</button>
     <button data-menu="history"><span class="menu-ico blue">${ic('clock')}</span><span data-i18n="history">守护记录</span>${ic('chevron')}</button>
+    <button data-action="recordings"><span class="menu-ico coral">${ic('mic')}</span><span>守护录音记录</span><small id="recordCount">0 条</small>${ic('chevron')}</button>
   </div>
   <div class="section-title profile-section"><h3 data-i18n="settings">设置</h3><small data-i18n="settingsSub">守护偏好与账号</small></div>
   <div class="menu-group">

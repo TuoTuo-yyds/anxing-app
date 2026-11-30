@@ -247,13 +247,13 @@
       why: '易学性 · 效率：一步到位，不用在两层列表之间来回点。',
       gm: 'search', label: '顶部搜索框', target: '.home-search', shape: 'pill' },
     { title: '看清身边的守护信息',
-      tip: '「附近 12 人」显示同路段夜行者；右侧按钮切换风险点位，状态会明确写着「已隐藏 / 已显示」；定位按钮随时回到你的真实位置。',
+      tip: '「附近 12 人」是演示数据，用来展示同路段夜行者的呈现方式；右侧按钮切换风险点位，状态会明确写着「已隐藏 / 已显示」；定位按钮随时回到你的真实位置。',
       why: '可见性 · 反馈：信息常驻可见，每次操作都有明确回应。',
       gm: 'nearby', label: '附近同行者', target: '.nearby-chip', shape: 'pill' },
     { title: '沿真实路线出发',
       tip: '选好地点后比较安全分、路灯与监控，点「开始导航」；地图上会出现沿道路的引导线与橙色终点，缩放拖动都跟着走，右下角可一键回到完整路线。',
       why: '一致性 · 用户控制：路线与终点始终跟着地图，随时可退出。',
-      gm: 'route', label: '开始导航', target: '.tab[data-tab="home"]', shape: 'pill' },
+      gm: 'route', label: '开始导航', target: '.route-start[data-action="start-nav"]', shape: 'pill' },
     { title: '夜路有声音陪着',
       tip: '伴行页有音乐、听书与 AR 眼镜入口。不想被打扰时随时切回导航，声音不会挡住任何安全操作。',
       why: '容错 · 美观：陪伴是可选的，不打断主任务。',
@@ -266,7 +266,7 @@
   /* 示意图：每个可指向元素带 data-gm，圆圈由 positionSpot() 实测坐标后精确套住 */
   function mockHtml(s) {
     return '<div class="guide-mock"><div class="gm-screen" id="gmScreen">' +
-      '<span class="gm-status">安星 · 夜行安全　21:40</span>' +
+      '' +
       '<span class="gm-search" data-gm="search">' + ic('search') + '输入地点或品牌<span class="gm-search-btn">搜索</span></span>' +
       '<span class="gm-map">' +
         '<span class="gm-nearby" data-gm="nearby"><i></i>附近 12 人</span>' +

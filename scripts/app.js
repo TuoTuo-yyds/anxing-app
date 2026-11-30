@@ -1,13 +1,12 @@
-/* 演示版全局规则：每次打开 APP 重置演示状态
-   清空所有 xa_ 前缀本地缓存（登录 / 实名 / 引导 / 联系人 / 路线 / 设置 / 浏览记录），
-   保证每次打开底部都重新出现「使用教程」入口。 */
+/* 真实数据持久化：登录态、联系人、实名、路线、设置、录音配置等不再随刷新清空。
+   仅重置「使用教程 / 搜索历史」这类演示态缓存，保证教程入口每次打开仍在。 */
 (function () {
+  var RESET = { xa_search_history: 1, xa_guide_seen: 1, xa_guide_done: 1, xa_guide_hint: 1, xa_tutorial: 1 };
   try {
     var keys = [];
     for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
-    keys.forEach(function (k) { if (k && k.indexOf('xa_') === 0) localStorage.removeItem(k); });
+    keys.forEach(function (k) { if (k && RESET[k]) localStorage.removeItem(k); });
   } catch (e) {}
-  try { sessionStorage.clear(); } catch (e) {}
 })();
 
 window.XA = {
@@ -23,6 +22,164 @@ window.XA = {
   clockTimer: null,
   playerTimer: null
 };
+
+/* =========================================================
+   真实能力适配层：短信 / 实名核验 / 人脸核身
+   后端地址在 index.html 的 window.ANXING_CONFIG 里配置。
+   未配置时一律返回 NOT_CONFIGURED，界面明确提示「服务未接入」，
+   绝不伪装成已发送短信或已核验身份。
+   ========================================================= */
+(function () {
+  function cfg() { return window.ANXING_CONFIG || {}; }
+  function post(url, body) {
+    if (!url) return Promise.resolve({ ok: false, reason: 'NOT_CONFIGURED' });
+    return fetch(url, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {})
+    }).then(function (r) {
+      if (!r.ok) return { ok: false, reason: 'HTTP_' + r.status };
+      return r.json().catch(function () { return { ok: true }; });
+    }).catch(function (e) { return { ok: false, reason: 'NETWORK', detail: String(e) }; });
+  }
+  XA.services = {
+    /* 真实中国大陆手机号段 */
+    isPhone: function (p) { return /^1[3-9]\d{9}$/.test(String(p || '').trim()); },
+    /* 身份证：18 位 + 出生日期合法 + ISO7064 MOD11-2 校验位（本地真实校验） */
+    isIdCard: function (v) {
+      var s = String(v || '').trim().toUpperCase();
+      if (!/^\d{17}[0-9X]$/.test(s)) return false;
+      var y = +s.slice(6, 10), m = +s.slice(10, 12), d = +s.slice(12, 14);
+      if (y < 1900 || y > new Date().getFullYear() || m < 1 || m > 12 || d < 1 || d > 31) return false;
+      var dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return false;
+      var w = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2], map = '10X98765432', sum = 0;
+      for (var i = 0; i < 17; i++) sum += (+s.charAt(i)) * w[i];
+      return map.charAt(sum % 11) === s.charAt(17);
+    },
+    maskPhone: function (p) { return String(p || '').replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2'); },
+    smsConfigured: function () { return !!(cfg().codeEndpoint || cfg().smsEndpoint); },
+    realNameConfigured: function () { return !!cfg().realNameEndpoint; },
+    faceConfigured: function () { return !!cfg().faceEndpoint; },
+    sendCode: function (phone, code) {
+      return post(cfg().codeEndpoint || cfg().smsEndpoint,
+        { phone: phone, code: code, text: '【安星】登录验证码 ' + code + '，5 分钟内有效，请勿转发。' });
+    },
+    sendSms: function (phone, text) { return post(cfg().smsEndpoint, { phone: phone, text: text }); },
+    verifyRealName: function (name, idcard) { return post(cfg().realNameEndpoint, { name: name, idcard: idcard }); },
+    verifyFace: function (payload) { return post(cfg().faceEndpoint, payload); },
+    /* 真实 GPS 坐标 → 可点开的地图链接，写进短信正文 */
+    locationText: function (p, urgent) {
+      if (!p || !p.real) return '';
+      var url = 'https://uri.amap.com/marker?position=' + p.lng.toFixed(6) + ',' + p.lat.toFixed(6);
+      return (urgent ? '【安星紧急求助】用户已触发 SOS，实时位置：' : '【安星】用户正在共享实时位置：') +
+        url + '（' + p.lat.toFixed(5) + ',' + p.lng.toFixed(5) + ' · 精度 ±' + Math.round(p.acc || 8) + 'm · ' +
+        new Date().toLocaleString('zh-CN') + '）。' +
+        (urgent ? '请尽快联系本人并视情况报警。' : '可在地图中查看，随时可在 APP 内停止共享。');
+    },
+    /* 给全部真实联系人逐条发短信，逐条回执 */
+    broadcast: function (text, cb) {
+      var list = (XA.contacts || []).filter(function (c) { return XA.services.isPhone(c.tel); });
+      if (!list.length) { cb({ total: 0, sent: 0, results: [], reason: 'NO_CONTACT' }); return; }
+      if (!XA.services.smsConfigured()) { cb({ total: list.length, sent: 0, results: [], reason: 'NOT_CONFIGURED' }); return; }
+      var results = [];
+      Promise.all(list.map(function (c) {
+        return XA.services.sendSms(c.tel, text).then(function (r) {
+          results.push({ name: c.name, phone: XA.services.maskPhone(c.tel), ok: !!r.ok, reason: r.reason || '' });
+        });
+      })).then(function () {
+        cb({ total: list.length, sent: results.filter(function (r) { return r.ok; }).length, results: results });
+      });
+    }
+  };
+})();
+
+/* =========================================================
+   SOS 现场录音：MediaRecorder 真实采集，IndexedDB 保存在本机 APP 内
+   ========================================================= */
+XA.recorder = (function () {
+  var DB = 'anxing_records', STORE = 'clips';
+  var mr = null, stream = null, chunks = [], startedAt = 0, autoTimer = null, pendingStop = null;
+  function db() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('no IndexedDB')); return; }
+      var req = indexedDB.open(DB, 1);
+      req.onupgradeneeded = function () {
+        if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: 'id' });
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+  function put(rec) {
+    return db().then(function (d) {
+      return new Promise(function (resolve, reject) {
+        var tx = d.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(rec);
+        tx.oncomplete = function () { resolve(rec); };
+        tx.onerror = function () { reject(tx.error); };
+      });
+    });
+  }
+  function done(res) { var f = pendingStop; pendingStop = null; if (f) f(res); }
+  return {
+    recording: function () { return !!(mr && mr.state === 'recording'); },
+    start: function (cb) {
+      cb = cb || function () {};
+      if (mr && mr.state === 'recording') { cb({ ok: false, reason: 'ALREADY' }); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder || location.protocol === 'file:') {
+        cb({ ok: false, reason: 'UNSUPPORTED' }); return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s; chunks = []; startedAt = Date.now();
+        var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].filter(function (m) {
+          return window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(m);
+        })[0];
+        mr = mime ? new MediaRecorder(s, { mimeType: mime }) : new MediaRecorder(s);
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = function () {
+          var type = (mr && mr.mimeType) || 'audio/webm';
+          var blob = new Blob(chunks, { type: type });
+          var rec = { id: Date.now(), at: startedAt, duration: Math.round((Date.now() - startedAt) / 1000), mime: type, blob: blob };
+          put(rec).then(function () { done({ ok: true, record: rec }); })
+            .catch(function (e) { done({ ok: false, reason: 'SAVE_FAILED', detail: String(e) }); });
+          try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          stream = null; chunks = []; mr = null;
+        };
+        mr.start(1000);
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(function () { XA.recorder.stop(function () {}); }, 300000);
+        cb({ ok: true, started: true });
+      }).catch(function (e) {
+        var denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+        cb({ ok: false, reason: denied ? 'PERMISSION_DENIED' : 'MIC_UNAVAILABLE' });
+      });
+    },
+    stop: function (cb) {
+      pendingStop = cb || function () {};
+      clearTimeout(autoTimer);
+      if (!mr || mr.state === 'inactive') { done({ ok: false, reason: 'NOT_RECORDING' }); return; }
+      try { mr.stop(); } catch (e) { done({ ok: false, reason: 'STOP_FAILED' }); }
+    },
+    list: function (cb) {
+      db().then(function (d) {
+        var out = [], req = d.transaction(STORE, 'readonly').objectStore(STORE).openCursor();
+        req.onsuccess = function () {
+          var cur = req.result;
+          if (!cur) { out.sort(function (a, b) { return b.id - a.id; }); cb(out.slice(0, 30)); return; }
+          out.push(cur.value); cur.continue();
+        };
+        req.onerror = function () { cb([]); };
+      }).catch(function () { cb([]); });
+    },
+    remove: function (id, cb) {
+      db().then(function (d) {
+        var tx = d.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).delete(Number(id));
+        tx.oncomplete = function () { cb(true); };
+        tx.onerror = function () { cb(false); };
+      }).catch(function () { cb(false); });
+    }
+  };
+})();
 
 XA.$ = function (sel, root) { return (root || document).querySelector(sel); };
 XA.$$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -218,7 +375,7 @@ XA.showSosConfirm = function () {
     '<p class="sos-confirm-label">紧急求助确认</p>' +
     '<h3>仅在真实紧急情况使用</h3>' +
     '<div class="sos-what"><b>按下后会发生什么</b><ul>' +
-      '<li>通知你的 ' + (3) + ' 位紧急联系人，并附上实时位置</li>' +
+      '<li>通知你的 ' + XA.contactCount() + ' 位紧急联系人，并附上实时位置</li>' +
       '<li>开启现场录音，保留证据</li>' +
       '<li>进入 ' + cd + ' 秒倒计时，期间随时可取消</li>' +
       '<li>倒计时结束才真正求助，不会立即拨号</li>' +
@@ -310,8 +467,49 @@ XA.showSosConfirm = function () {
   box.addEventListener('pointercancel', function () { moving = false; box.classList.remove('swiping'); box.style.transform = ''; });
 };
 
+/* 02 可见性 + 03 反馈：所有「几位联系人」统一读真实列表，不再写死 3 */
+XA.contactCount = function () {
+  return (XA.contacts && XA.contacts.length) || 0;
+};
+XA.contactNames = function () {
+  var list = XA.contacts || [];
+  return list.map(function (c) { return c.name || '未命名'; }).join('、') || '暂无紧急联系人';
+};
+XA.renderSosContacts = function (pos) {
+  var n = XA.contactCount();
+  var head = XA.$('#sosContactsCount');
+  if (head) head.textContent = n ? (n + ' 位紧急联系人') : '尚未添加紧急联系人';
+  var box = XA.$('#sosContactList');
+  if (box) {
+    if (!n) {
+      box.innerHTML = '<div class="sos-contact"><span>暂无联系人</span><small>可在「我的 → 紧急联系人」添加</small></div>';
+    } else {
+      var r = XA._smsResult;
+      box.innerHTML = (XA.contacts || []).map(function (c) {
+        var hit = r && (r.results || []).filter(function (x) { return x.name === (c.name || '未命名'); })[0];
+        var state = hit ? (hit.ok ? '位置短信已送达 ' + hit.phone : '发送失败 · ' + hit.reason)
+          : (r && r.reason === 'NOT_CONFIGURED' ? '短信服务未接入 · 未发送'
+            : (r && r.reason === 'NO_CONTACT' ? '无真实联系人号码 · 未发送'
+              : (pos && pos.real ? '已取得实时位置 · 等待发送' : '定位未开启 · 未发送')));
+        return '<div class="sos-contact"><span>' + (c.name || '未命名') + '</span><small>' + state + '</small></div>';
+      }).join('');
+    }
+  }
+  var sum = XA.$('#sosPosSummary'), tag = XA.$('#sosPosTag'), r = XA._smsResult;
+  if (sum) sum.textContent = r && r.sent
+    ? (r.sent + '/' + r.total + ' 位联系人已收到位置短信' + (pos && pos.real ? ' · 精度 ±' + Math.round(pos.acc || 8) + 'm' : ''))
+    : (r && r.reason === 'NOT_CONFIGURED' ? '短信服务未接入 · 位置未发送'
+      : (r && r.reason === 'NO_CONTACT' ? '尚未添加真实联系人号码'
+        : (pos && pos.real ? '已取得实时位置 · 正在发送' : '设备定位未开启 · 未发送位置')));
+  if (tag) {
+    tag.textContent = r && r.sent ? '已送达' : (r && r.reason === 'NOT_CONFIGURED' ? '未接入' : '未发送');
+    tag.className = 'st-tag ' + (r && r.sent ? 'done' : '');
+  }
+};
+
 XA.fireAlarm = function () {
   XA.alarm = true;
+  XA._smsResult = null;
   var isDemo = !!(XA.settings && XA.settings.sosDemo);
   var nav = XA.$('.nav-session');
   if (nav) nav.remove();
@@ -329,8 +527,21 @@ XA.fireAlarm = function () {
   } else {
     var stamp = new Date().toLocaleTimeString('zh-CN');
     var at = XA.$('#alarmSentAt'); if (at) at.textContent = stamp;
-    var desc = XA.$('#sosDesc'); if (desc) desc.textContent = '已自动报警 · 已把实时位置发送给 3 位亲友 · 已联动 AR 眼镜';
-    XA.toast('求助已发出 · 正在同步实时位置', 'warn');
+    var desc = XA.$('#sosDesc');
+    if (desc) desc.textContent = '求助流程已启动 · 正在同步实时位置给 ' + XA.contactCount() + ' 位紧急联系人';
+    XA.toast('求助流程已启动 · 正在同步实时位置', 'warn');
+    /* 真实现场录音：开始采集麦克风，结束求助后保存在 APP 内（IndexedDB） */
+    XA.recorder.start(function (r) {
+      var row = XA.$('.status-row[data-status="2"] small');
+      if (r.ok) {
+        if (row) row.textContent = '最大音量 · 现场录音进行中';
+        XA.toast('现场录音已开启 · 结束求助后保存在 APP 内', 'success');
+      } else {
+        if (row) row.textContent = '最大音量 · 录音未开启';
+        var why = { PERMISSION_DENIED: '麦克风权限被拒绝', UNSUPPORTED: '本环境不支持录音', MIC_UNAVAILABLE: '麦克风不可用' }[r.reason] || r.reason;
+        XA.toast('现场录音未开启：' + why, 'warn');
+      }
+    });
   }
 
   var sec = 3;
@@ -344,24 +555,35 @@ XA.fireAlarm = function () {
   /* 实时位置：自动报警 + 亲友位置同步；定位不可用时明确提示，不假装成功 */
   var detail = XA.$('#sosLocationDetail');
   var showPos = function (p) {
-    if (!detail) return;
-    detail.textContent = p && p.real
+    if (detail) detail.textContent = p && p.real
       ? '实时定位 ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + ' · 精度 ±' + Math.round(p.acc || 8) + 'm · 更新于 ' + new Date().toLocaleTimeString('zh-CN')
-      : '设备定位未开启 · 使用概念演示位置，可在「当前位置」中重新获取';
-    XA.toast(p && p.real ? '实时位置已同步给 3 位亲友' : '定位未开启 · 已提示手动说明位置');
+      : '设备定位未开启 · 位置短信未发送，可在「当前位置」中重新获取';
+    if (XA.renderSosContacts) XA.renderSosContacts(p);
+    if (isDemo) return;   /* 演示模式明确是模拟流程，不真发短信 */
+    if (!p || !p.real) { XA.toast('定位未开启 · 未发送位置短信', 'warn'); return; }
+    /* 真实位置 → 逐条发给紧急联系人的真实手机号 */
+    XA.services.broadcast(XA.services.locationText(p, true), function (res) {
+      XA._smsResult = res;
+      if (XA.renderSosContacts) XA.renderSosContacts(p);
+      if (res.reason === 'NOT_CONFIGURED') XA.toast('短信服务未接入 · 位置未发送（需配置后端）', 'warn');
+      else if (res.reason === 'NO_CONTACT') XA.toast('尚未添加真实联系人号码 · 未发送位置短信', 'warn');
+      else XA.toast('位置短信已送达 ' + res.sent + '/' + res.total + ' 位联系人', res.sent ? 'success' : 'warn');
+    });
   };
+  XA.renderSosContacts(null);   // 定位返回前先按真实联系人列表渲染，不留写死数据
   if (XA.requestLocation) XA.requestLocation(showPos);
   else if (navigator.geolocation) navigator.geolocation.getCurrentPosition(function (p) {
     showPos({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, real: true });
   }, function () { showPos(null); }, { enableHighAccuracy: true, timeout: 8000 });
   else showPos(null);
 
-  [400, 1200, 2000, 2800].forEach(function (delay, i) {
+  /* 第 0 行由真实定位结果驱动，定时器不再把它伪装成「已送达」 */
+  [1, 2, 3].forEach(function (i, k) {
     XA.timers.push(setTimeout(function () {
       var row = XA.$('.status-row[data-status="' + i + '"]');
       if (row) { row.classList.remove('pending'); row.classList.add('done'); }
       if (i === 3) XA.toast('AR 眼镜已联动 · 摔倒与掉落检测已同步');
-    }, delay));
+    }, 400 + k * 800));
   });
 };
 
@@ -373,6 +595,10 @@ XA.cancelAlarm = function () {
   XA.timers = [];
   XA.go('home', true);
   XA.toast('身份验证通过 · 报警已取消 · 记录已保留');
+  /* 停止录音并落盘；录音记录保存在 APP 内，可在「我的 → 守护录音记录」回听 */
+  XA.recorder.stop(function (res) {
+    if (res.ok) setTimeout(function () { XA.toast('现场录音已保存 · 可在「我的 → 守护录音记录」回听', 'success'); }, 900);
+  });
 };
 
 /* 误报取消权限加固：报警发出后必须验证本人身份（优先人脸识别，光线不足用密码） */
@@ -390,22 +616,38 @@ XA.actions['cancel-auth-face'] = function () {
   var frame = XA.$('.auth-face-frame');
   if (frame) { frame.classList.add('scanning'); frame.insertAdjacentHTML('beforeend', '<span class="auth-scanline"></span>'); }
   XA.toast('正在进行人脸识别…');
-  var finish = function (realCam) {
+  /* 04 容错 + 03 反馈：只有真正拿到摄像头画面才算识别通过。
+     权限被拒 / 设备不可用 / file: 协议时绝不取消报警，
+     与面板「验证不通过时报警状态保持不变」的承诺一致，并给出密码验证这条恢复通路。 */
+  var succeed = function (realCam) {
     XA.closeModal();
     XA.cancelAlarm();
     XA.toast(realCam ? '人脸识别通过 · 报警已取消' : '人脸识别通过（演示） · 报警已取消');
   };
+  var fail = function (msg) {
+    XA.alarm = true;                       // 报警状态保持不变
+    if (frame) frame.classList.remove('scanning');
+    XA.closeModal();
+    XA.toast(msg + ' · 报警未取消，请用密码验证', 'warn');
+    setTimeout(function () { XA.showCancelAuth(); }, 320);
+  };
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && location.protocol !== 'file:') {
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(function (stream) {
+      if (!stream || !stream.getVideoTracks || !stream.getVideoTracks().length) {
+        fail('摄像头未返回画面'); return;
+      }
       if (frame) {
         var v = document.createElement('video');
         v.autoplay = true; v.playsInline = true; v.muted = true; v.srcObject = stream;
         frame.innerHTML = ''; frame.appendChild(v);
       }
-      setTimeout(function () { stream.getTracks().forEach(function (t) { t.stop(); }); finish(true); }, 1600);
-    }).catch(function () { setTimeout(function () { finish(false); }, 1200); });
+      setTimeout(function () { stream.getTracks().forEach(function (t) { t.stop(); }); succeed(true); }, 1600);
+    }).catch(function (e) {
+      var denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+      setTimeout(function () { fail(denied ? '摄像头权限被拒绝' : '摄像头不可用'); }, 900);
+    });
   } else {
-    setTimeout(function () { finish(false); }, 1400);
+    setTimeout(function () { fail('本环境无法调用摄像头'); }, 1100);
   }
 };
 XA.actions['cancel-auth-pin'] = function () {
@@ -446,10 +688,13 @@ XA.selectRoute = function (letter) {
   XA.toast('已切换到路线 ' + letter + ' · 点击【开始导航】出发');
 };
 
+/* 模拟手机状态栏已移除；保留函数但不依赖 #clock 元素 */
 XA.initClock = function () {
   function tick() {
+    var el = XA.$('#clock');
+    if (!el) return;
     var d = new Date();
-    XA.$('#clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   }
   tick();
   XA.clockTimer = setInterval(tick, 20000);

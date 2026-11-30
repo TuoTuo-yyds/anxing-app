@@ -231,7 +231,10 @@ function restoreAudioSources() {
   }).then(function (n) {
     XA.audioLocalCount = Object.keys(XA.audioSources).length;
     if (XA.updatePlayer) XA.updatePlayer();
-  }).catch(function () {});
+  }).catch(function () {
+    /* 04 容错：本地音源恢复失败要让用户知道，不能静默丢失 */
+    if (XA.toast) XA.toast('本地音源读取失败 · 可重新导入音频文件', 'warn');
+  });
 }
 restoreAudioSources();
 /* 三首音频文件已随项目放入 assets/audio/，直接标记为可用。
@@ -504,7 +507,25 @@ XA.updatePlayer = function () {
   }
   var btn = XA.$('[data-action="play"]');
   if (btn) btn.innerHTML = ic(XA.playing ? 'pause' : 'play');
+  /* 02 可见性 + 03 反馈：状态标签随真实播放状态变化，不再写死「正在播放」 */
+  var tagText = XA.$('#playingTagText');
+  if (tagText) tagText.textContent = XA.playing ? '正在播放 · 后台播放' : (XA.progressSec > 0 ? '已暂停' : '未播放');
+  var tag = XA.$('#playingTag');
+  if (tag) tag.classList.toggle('on', XA.playing);
 };
+
+/* 眼镜端歌词同步：文案、指示点与按钮文字由同一份状态渲染，避免互相矛盾 */
+XA.lyricSynced = true;
+XA.paintLyricSync = function () {
+  var dot = XA.$('#syncDot'), label = XA.$('#syncLabel'), btn = XA.$('[data-action="lyric-sync"]');
+  var on = !!XA.lyricSynced;
+  if (dot) dot.classList.toggle('off', !on);
+  if (label) label.textContent = on ? '歌词已同步到眼镜' : '歌词同步已关闭';
+  if (btn) btn.textContent = on ? '已开启' : '已关闭';
+};
+XA.updatePlayer = (function (orig) {
+  return function () { orig.apply(this, arguments); XA.paintLyricSync(); };
+})(XA.updatePlayer);
 
 XA.setTrack = function (delta) {
   XA.trackIndex = (XA.trackIndex + delta + XA.tracks.length) % XA.tracks.length;
@@ -869,19 +890,19 @@ XA.actions = {
     clearInterval(XA.navTimer);
     XA.onNavPosition = null;          // 停止路书订阅
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-    XA.toast('已退出导航 · 行程记录已保存');
+    /* 03 反馈：退出提示只发一条；legacy.js 的包装层不再重复发同一句 */
   },
   'nav-share': function () { XA.actions['share-trip'](); },
   'share-trip': function () {
     /* 一致性：与「共享实时位置」「地点详情」统一为纯资料表 */
     XA.openSheet('<h3>分享行程</h3><div class="sheet-sub">仅分享行程级信息，不暴露实时精确轨迹</div>' +
       '<dl class="poi-facts">' +
-        '<div class="poi-fact"><dt>接收人</dt><dd>紧急联系人 3 位 · 妈妈、阿哲、物业管家</dd></div>' +
+        '<div class="poi-fact"><dt>接收人</dt><dd>紧急联系人 ' + XA.contactCount() + ' 位 · ' + fqEsc(XA.contactNames()) + '</dd></div>' +
         '<div class="poi-fact"><dt>内容</dt><dd>行程卡片 · 模糊具体住址与时间</dd></div>' +
       '</dl>' +
       '<button class="primary-btn" data-action="shared">确认分享行程</button>');
   },
-  shared: function () { XA.closeModal(); XA.toast('行程已分享给 3 位紧急联系人'); },
+  shared: function () { XA.closeModal(); XA.toast('行程已分享给 ' + XA.contactCount() + ' 位紧急联系人'); },
 
   /* 3.0 分级求救：按危险程度选择，避免「不确定就报警」的小题大做感 */
   help: function () {
@@ -894,7 +915,7 @@ XA.actions = {
         '<span class="help-level-ico">' + ic('users') + '</span>' +
         '<span class="help-level-body">' +
           '<span class="help-level-top"><b>有点不安 · 先共享位置</b><em>轻度</em></span>' +
-          '<small>把我的实时位置发给 3 位紧急联系人，他们能看到我在哪。<b>不报警、不打扰警方</b>——像"有人跟了我一段路"这种情况，用这个就好。</small>' +
+          '<small>把设备获取的真实位置以短信发给 ' + XA.contactCount() + ' 位紧急联系人的手机号，对方点开链接即可在地图上看到你在哪。<b>不报警、不通知警方</b>——像"有人跟了我一段路"这种情况，用这个就好。</small>' +
         '</span>' +
         ic('chevron') +
       '</button>' +
@@ -903,7 +924,7 @@ XA.actions = {
         '<span class="help-level-ico">' + ic('siren') + '</span>' +
         '<span class="help-level-body">' +
           '<span class="help-level-top"><b>确认危险 · SOS 报警</b><em>紧急</em></span>' +
-          '<small>立即通知联系人并报警、开启录音，进入 6 秒可取消倒计时。<b>仅在真实危险时使用</b>。</small>' +
+          '<small>向紧急联系人发送实时位置短信、开启现场录音，进入 6 秒可取消倒计时。<b>仅在真实危险时使用</b>。</small>' +
         '</span>' +
         ic('chevron') +
       '</button>' +
@@ -917,26 +938,48 @@ XA.actions = {
      不再用带卡片/边框/圆角的 .option-row，避免信息被误认成可点按钮。 */
   'help-share': function () {
     XA.closeModal();
+    var phones = (XA.contacts || []).map(function (c) {
+      return fqEsc(c.name || '未命名') + ' ' + XA.services.maskPhone(c.tel);
+    }).join('、') || '尚未添加';
+    var smsState = XA.services.smsConfigured() ? '短信服务已接入 · 将真实发送' : '短信服务未接入 · 当前不会真实发送';
     XA.openSheet(
       '<h3>共享实时位置</h3>' +
       '<div class="sheet-sub">只让信任的人知道"我在哪"，不触发报警</div>' +
       '<dl class="poi-facts">' +
-        '<div class="poi-fact"><dt>接收人</dt><dd>紧急联系人 3 位 · 妈妈、阿哲、物业管家</dd></div>' +
-        '<div class="poi-fact"><dt>共享内容</dt><dd>实时位置（精度约 ±5 m）· 持续共享</dd></div>' +
+        '<div class="poi-fact"><dt>接收人</dt><dd>紧急联系人 ' + XA.contactCount() + ' 位 · ' + phones + '</dd></div>' +
+        '<div class="poi-fact"><dt>共享内容</dt><dd>设备实时 GPS 坐标 + 地图链接短信' + (XA.position && XA.position.real ? '（当前精度 ±' + Math.round(XA.position.acc || 8) + ' m）' : '（定位未开启，暂无法共享）') + '</dd></div>' +
+        '<div class="poi-fact"><dt>短信状态</dt><dd>' + smsState + '</dd></div>' +
         '<div class="poi-fact"><dt>不会做</dt><dd>不报警、不录音、不通知警方</dd></div>' +
         '<div class="poi-fact"><dt>如何结束</dt><dd>随时点首页「位置共享中」条即可停止</dd></div>' +
       '</dl>' +
-      '<p class="poi-facts-note">确认后首页会常驻显示共享状态，可随时停止。</p>' +
+      '<p class="poi-facts-note">确认后先获取实时定位，再逐条发送短信；只有真正发送成功才会在首页显示共享状态。</p>' +
       '<button class="primary-btn" data-action="help-share-confirm">确认共享位置</button>' +
       '<button class="ghost-btn" data-action="help-share-stop" style="margin-top:8px">取消，什么都不做</button>'
     );
   },
-  /* 可见性 / 反馈：共享状态常驻可见，用户随时能停止（兑现文案承诺） */
+  /* 真实位置短信：先取 GPS，再逐条发到真实手机号；未接入服务绝不假装成功 */
   'help-share-confirm': function () {
     XA.closeModal();
-    XA.locationShared = true;
-    XA.paintShareState();
-    XA.toast('实时位置已共享给 3 位联系人 · 不报警', 'success');
+    if (!XA.services.smsConfigured()) { XA.toast('短信服务未接入 · 位置未发送（需配置后端）', 'warn'); return; }
+    if (!XA.contactCount()) { XA.toast('请先在「我的 → 紧急联系人」添加真实手机号', 'warn'); return; }
+    XA.toast('正在获取实时定位…', 'info');
+    var send = function (p) {
+      if (!p || !p.real) { XA.toast('定位未开启或不可用 · 未发送位置短信', 'warn'); return; }
+      XA.services.broadcast(XA.services.locationText(p, false), function (res) {
+        if (res.sent) {
+          XA.locationShared = true;
+          XA.paintShareState();
+          XA.toast('位置短信已送达 ' + res.sent + '/' + res.total + ' 位联系人 · 不报警', 'success');
+        } else {
+          XA.toast('位置短信发送失败（' + (res.reason || '未知') + '）· 未共享', 'error');
+        }
+      });
+    };
+    if (XA.requestLocation) XA.requestLocation(send);
+    else if (navigator.geolocation) navigator.geolocation.getCurrentPosition(function (pos) {
+      send({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy, real: true });
+    }, function () { send(null); }, { enableHighAccuracy: true, timeout: 8000 });
+    else send(null);
   },
   'help-share-stop': function () {
     XA.closeModal();
@@ -945,7 +988,7 @@ XA.actions = {
   'help-share-end': function () {
     XA.locationShared = false;
     XA.paintShareState();
-    XA.toast('已停止位置共享 · 联系人不再看到你的实时位置', 'info');
+    XA.toast('已停止共享状态 · 已发出的位置短信不会自动撤回', 'info');
   },
 
   /* 紧急：进入原有 SOS 确认 + 倒计时流程 */
@@ -958,11 +1001,8 @@ XA.actions = {
       '<div class="option-row">' + ic('pin') + '<span><b>定位不准或暂无网络</b><small>显示精度范围并缓存位置，尝试短信求助</small></span></div>' +
       '<div class="option-row">' + ic('shield') + '<span><b>误报恢复</b><small>需人脸识别或密码验证后才能取消报警，记录保留可回看</small></span></div>');
   },
-  'location-detail': function () {
-    XA.openSheet('<h3>当前位置</h3><div class="sheet-sub">已同步给 3 位紧急联系人 · 精度 ±5 m</div>' +
-      '<div class="option-row">' + ic('pin') + '<span><b>武汉市江夏区藏龙岛栗庙路 1 号</b><small>更新于 21:42:06 · 来源：GPS + 基站</small></span></div>' +
-      '<p class="sheet-note">定位仅用于本次紧急行程共享，报警结束后停止共享。</p>');
-  },
+  /* 「当前位置」由下方 locationDetailHtml() 统一定义（读取真实定位与联系人），
+     此处原先的写死假地址版本已删除，避免同名覆盖造成数据与文案不一致。 */
   'cancel-alarm': function () {
     if (XA.alarm && XA.showCancelAuth) XA.showCancelAuth();   // 报警发出后必须验证身份
     else XA.cancelAlarm();
@@ -988,10 +1028,10 @@ XA.actions = {
   prev: function () { XA.setTrack(-1); },
   next: function () { XA.setTrack(1); },
   volume: function () { var row = XA.$('#volumeRow'); if (row) row.classList.toggle('show'); },
-  'lyric-sync': function (el) {
-    var on = el.textContent.trim() === '已开启';
-    el.textContent = on ? '已关闭' : '已开启';
-    XA.toast(on ? '眼镜端歌词同步已关闭' : '眼镜端歌词同步已开启');
+  'lyric-sync': function () {
+    XA.lyricSynced = !XA.lyricSynced;
+    XA.paintLyricSync();
+    XA.toast(XA.lyricSynced ? '眼镜端歌词同步已开启' : '眼镜端歌词同步已关闭');
   },
   'open-playlist': function (el) { XA.openPlaylist((el && el.dataset.playlist) || 'night'); },
   'play-playlist-track': function (el) {
@@ -1418,7 +1458,7 @@ XA.actions = {
 Object.assign(XA.actions, _earlyActions);   // 避免整体赋值覆盖早期动作（人脸/密码验证）
 
 XA.menuSheets = {
-  contacts: ['紧急联系人', '妈妈 / 阿哲 / 物业管家 · 已通知 3 位'],
+  contacts: ['紧急联系人', '在「我的 → 紧急联系人」中查看与管理'],
   routes: ['我的安全路线', '栗庙路主线 92 分 · 藏龙大道备选 78 分'],
   history: ['守护记录', '已完成 18 段安全行程 · 1 次误报取消'],
   privacy: ['隐私与权限', '位置仅使用期间 · 麦克风端侧处理 · 可随时撤回'],
@@ -1469,8 +1509,13 @@ XA.bindPageEvents = function () {
     var menu = e.target.closest('[data-menu]');
     if (menu) {
       var m = XA.menuSheets[menu.dataset.menu];
-      if (m) XA.openSheet('<h3>' + m[0] + '</h3><div class="sheet-sub">' + m[1] + '</div>' +
-        '<div class="option-row">' + ic('check') + '<span><b>信息已同步</b><small>演示数据 · 仅用于设计评审</small></span></div>');
+      if (m) {
+        var sub = menu.dataset.menu === 'contacts'
+          ? m[1] + ' · 当前 ' + XA.contactCount() + ' 位'
+          : m[1];
+        XA.openSheet('<h3>' + m[0] + '</h3><div class="sheet-sub">' + sub + '</div>' +
+          '<div class="option-row">' + ic('check') + '<span><b>信息已同步</b><small>演示数据 · 仅用于设计评审</small></span></div>');
+      }
       return;
     }
     var ctab = e.target.closest('[data-ctab]');
@@ -1591,9 +1636,10 @@ XA.bindPageEvents = function () {
   XA.renderCommunity = function () {
     var v = XA.$('#cmVerify');
     if (v) {
-      v.innerHTML = XA.buddy.verified
-        ? '<div class="cm-verified">' + ic('check') + '<span><b>已实名认证' + (XA.buddy.name ? ' · ' + esc(XA.buddy.name) : '') + '</b><small>仅用于夜路搭子预约，信息保存在本机（概念演示）</small></span></div>'
-        : '<div class="cm-verify">' + ic('shield') + '<span><b>发布预约前需实名认证</b><small>为了同行安全，先完成认证才能发布夜路搭子预约</small></span><button data-action="buddy-verify">去认证</button></div>';
+      /* 只认「实人核验通过」标记；旧版演示认证标记不作为依据 */
+      v.innerHTML = XA.buddy.realVerified
+        ? '<div class="cm-verified">' + ic('check') + '<span><b>已完成实人认证' + (XA.buddy.name ? ' · ' + esc(XA.buddy.name) : '') + '</b><small>实名核验 + 人脸核身均已通过 · 身份证号不保存在本机</small></span></div>'
+        : '<div class="cm-verify">' + ic('shield') + '<span><b>发布预约前需实名认证</b><small>需填写真实姓名与完整身份证号，并通过人脸核身</small></span><button data-action="buddy-verify">去认证</button></div>';
     }
     var q = XA.$('#cmQuota'); if (q) q.textContent = quotaText();
     var r = XA.$('#cmReservations');
@@ -1618,21 +1664,66 @@ XA.bindPageEvents = function () {
   };
 
   XA.actions['buddy-verify'] = function () {
-    XA.openSheet('<h3>实名认证</h3><div class="sheet-sub">概念演示 · 信息仅保存在本机，不会上传</div>' +
-      '<div class="form-row"><label>真实姓名</label><input id="byName" placeholder="请输入姓名"></div>' +
-      '<div class="form-row"><label>身份证后 4 位</label><input id="byId" maxlength="4" inputmode="numeric" placeholder="如 1234"></div>' +
-      '<div class="option-row">' + ic('lock') + '<span><b>用途说明</b><small>仅用于夜路搭子预约的同行身份核验</small></span></div>' +
-      '<button class="primary-btn" data-action="buddy-verify-submit">完成认证</button>');
+    XA.openSheet('<h3>实名认证</h3><div class="sheet-sub">需填写本人真实姓名与完整身份证号，并完成人脸核身</div>' +
+      '<div class="form-row"><label>真实姓名</label><input id="byName" maxlength="20" placeholder="请输入本人真实姓名"></div>' +
+      '<div class="form-row"><label>身份证号（18 位）</label><input id="byId" maxlength="18" placeholder="请输入完整 18 位身份证号"></div>' +
+      '<div class="auth-face"><span class="auth-face-frame" id="byFaceFrame">' + ic('user') + '</span>' +
+        '<span><b>人脸核身</b><small>点「完成认证」后调用前置摄像头扫脸，核验是否本人</small></span></div>' +
+      '<div class="option-row">' + ic('lock') + '<span><b>信息用途</b><small>仅用于夜路搭子同行身份核验 · 身份证号不保存在本机</small></span></div>' +
+      '<button class="primary-btn" data-action="buddy-verify-submit">完成认证</button>' +
+      '<p class="sheet-note" id="byVerifyNote">实名核验与人脸核身需接入有资质的实人认证服务；未接入时不会标记为已认证。</p>');
   };
   XA.actions['buddy-verify-submit'] = function () {
-    var name = (XA.$('#byName') || {}).value || '', id = (XA.$('#byId') || {}).value || '';
-    if (name.trim().length < 2 || !/^\d{4}$/.test(id.trim())) { XA.toast('请填写姓名与身份证后 4 位'); return; }
-    XA.buddy.verified = true; XA.buddy.name = name.trim().slice(0, 1) + '**';
-    save('xa_buddy', XA.buddy); XA.closeModal(); XA.renderCommunity();
-    XA.toast('实名认证已完成 · 可以发布预约了');
+    var name = ((XA.$('#byName') || {}).value || '').trim();
+    var id = ((XA.$('#byId') || {}).value || '').trim().toUpperCase();
+    var note = XA.$('#byVerifyNote');
+    if (name.length < 2) { XA.toast('请填写本人真实姓名', 'error'); return; }
+    /* 本地真实校验：18 位身份证含出生日期与 MOD11-2 校验位 */
+    if (!XA.services.isIdCard(id)) { XA.toast('身份证号不是有效的 18 位号码（含校验位）', 'error'); return; }
+    if (!XA.services.realNameConfigured() || !XA.services.faceConfigured()) {
+      if (note) note.textContent = '本地格式校验已通过，但实名核验 / 人脸核身服务未接入，无法判定是否本人，因此不会标记为已认证。';
+      XA.toast('实人认证服务未接入 · 无法通过认证', 'warn');
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || location.protocol === 'file:') {
+      XA.toast('本环境无法调用摄像头，无法完成人脸核身', 'warn'); return;
+    }
+    if (note) note.textContent = '正在调用前置摄像头扫脸…';
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(function (stream) {
+      var frame = XA.$('#byFaceFrame');
+      var v = document.createElement('video');
+      v.autoplay = true; v.playsInline = true; v.muted = true; v.srcObject = stream;
+      if (frame) { frame.innerHTML = ''; frame.appendChild(v); frame.classList.add('scanning'); }
+      setTimeout(function () {
+        var cv = document.createElement('canvas'); cv.width = 320; cv.height = 240;
+        try { cv.getContext('2d').drawImage(v, 0, 0, 320, 240); } catch (e) {}
+        var image = cv.toDataURL('image/jpeg', 0.8);
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        if (frame) frame.classList.remove('scanning');
+        Promise.all([
+          XA.services.verifyRealName(name, id),
+          XA.services.verifyFace({ name: name, idcard: id, image: image })
+        ]).then(function (rs) {
+          if (rs[0].ok && rs[1].ok) {
+            XA.buddy.realVerified = true;
+            XA.buddy.name = String((rs[0] && rs[0].name) || name).slice(0, 1) + '**';
+            save('xa_buddy', XA.buddy);
+            XA.closeModal(); XA.renderCommunity();
+            XA.toast('实名核验与人脸核身已通过 · 可以发布预约了', 'success');
+          } else {
+            if (note) note.textContent = '核验未通过：' + (!rs[0].ok ? '实名信息不匹配' : '人脸与证件信息不一致') + '，未标记为已认证。';
+            XA.toast('实人核验未通过 · 认证未完成', 'warn');
+          }
+        });
+      }, 1400);
+    }).catch(function (e) {
+      var denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+      if (note) note.textContent = denied ? '摄像头权限被拒绝，无法完成人脸核身。' : '摄像头不可用，无法完成人脸核身。';
+      XA.toast(denied ? '摄像头权限被拒绝 · 认证未完成' : '摄像头不可用 · 认证未完成', 'warn');
+    });
   };
   XA.actions['buddy-publish'] = function () {
-    if (!XA.buddy.verified) { XA.toast('请先完成实名认证'); XA.actions['buddy-verify'](); return; }
+    if (!XA.buddy.realVerified) { XA.toast('请先完成实名认证与人脸核身'); XA.actions['buddy-verify'](); return; }
     if (!isVip() && XA.buddy.freeLeft <= 0) { XA.toast('免费次数已用完 · 开通 VIP 继续使用'); XA.actions['vip-open'](); return; }
     var now = new Date(Date.now() + 3600000);
     var def = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + 'T' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
@@ -1723,8 +1814,11 @@ XA.bindPageEvents = function () {
       ? '实时定位 ' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + ' · 精度 ±' + Math.round(p.acc || 8) + 'm'
       : '设备定位未开启 · 当前为概念演示位置';
     return '<h3>当前位置</h3><div class="sheet-sub">报警时会把实时位置同步给紧急联系人</div>' +
-      '<div class="option-row">' + ic('pin') + '<span><b>' + detail + '</b><small>更新时间 ' + new Date().toLocaleTimeString('zh-CN') + '</small></span></div>' +
-      '<div class="option-row">' + ic('users') + '<span><b>已同步给 3 位亲友</b><small>妈妈 / 阿哲 / 物业管家</small></span></div>' +
+      '<dl class="poi-facts">' +
+        '<div class="poi-fact"><dt>定位</dt><dd>' + fqEsc(detail) + ' · 更新于 ' + new Date().toLocaleTimeString('zh-CN') + '</dd></div>' +
+        '<div class="poi-fact"><dt>接收人</dt><dd>' + XA.contactCount() + ' 位紧急联系人 · ' + fqEsc(XA.contactNames()) + '</dd></div>' +
+        '<div class="poi-fact"><dt>共享状态</dt><dd>' + (XA.locationShared ? '共享中 · 可在首页停止' : '未共享') + '</dd></div>' +
+      '</dl>' +
       '<button class="primary-btn" data-action="refresh-location">重新获取实时位置</button>';
   }
   XA.actions['location-detail'] = function () { XA.openSheet(locationDetailHtml()); };
@@ -1755,12 +1849,11 @@ XA.bindPageEvents = function () {
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-  XA.contacts = load('xa_contacts', [
-    { id: 1, name: '妈妈', tel: '138****6621', device: '手机短信 / 电话' },
-    { id: 2, name: '阿哲', tel: '137****0935', device: '安星手表' },
-    { id: 3, name: '物业管家', tel: '0571-88**', device: '固话' }
-  ]);
+  /* 不再预置任何测试联系人，由用户自己填写；旧版脱敏/固话演示数据一并清掉 */
+  XA.contacts = load('xa_contacts', []);
   if (!Array.isArray(XA.contacts)) XA.contacts = [];
+  XA.contacts = XA.contacts.filter(function (c) { return c && XA.services.isPhone(c.tel); });
+  save('xa_contacts', XA.contacts);
   XA.myRoutes = load('xa_routes', [
     { id: 1, name: '湖美 → 藏龙东街地铁站', dest: '藏龙东街地铁站', time: '18 分钟', score: 92 },
     { id: 2, name: '湖美 → 栗庙路夜市', dest: '栗庙路夜市', time: '12 分钟', score: 90 }
@@ -1775,41 +1868,56 @@ XA.bindPageEvents = function () {
   };
 
   XA.actions['contacts-manage'] = function () {
-    var html = '<h3>紧急联系人</h3><div class="sheet-sub">SOS 触发时将同步实时位置并依次通知</div>';
+    var html = '<h3>紧急联系人</h3><div class="sheet-sub">共享位置 / SOS 时，会向这些真实手机号发送短信</div>';
     html += XA.contacts.length
       ? XA.contacts.map(function (c) {
-          return '<div class="ct-row"><span class="match-avatar">' + esc(c.name.slice(0, 1)) + '</span>' +
-            '<span class="ct-info"><b>' + esc(c.name) + '</b><small>' + esc(c.tel) + ' · ' + esc(c.device) + '</small></span>' +
+          return '<div class="ct-row"><span class="match-avatar">' + esc(String(c.name || '?').slice(0, 1)) + '</span>' +
+            '<span class="ct-info"><b>' + esc(c.name || '未命名') + '</b><small>' + esc(XA.services.maskPhone(c.tel)) + ' · 短信</small></span>' +
             '<button class="ct-del" data-action="contact-del" data-id="' + c.id + '" aria-label="删除">' + ic('close') + '</button></div>';
         }).join('')
-      : '<div class="poi-empty">还没有紧急联系人 · 添加后 SOS 会第一时间通知 TA</div>';
+      : '<div class="poi-empty">还没有紧急联系人 · 请添加能接收短信的真实手机号</div>';
     var dv = XA.ctDevices;
-    html += '<div class="setting-line" style="margin-top:8px"><span><b>通知设备绑定</b><small>选择联系人接收求助的设备通道</small></span></div>' +
+    html += '<div class="setting-line" style="margin-top:8px"><span><b>通知设备绑定</b><small>求助短信发送至上方手机号；手表 / AR 推送为概念演示</small></span></div>' +
       '<div class="seg">' +
       '<button data-ctdev="phone" class="' + (dv.phone ? 'on' : '') + '">手机短信 / 电话</button>' +
       '<button data-ctdev="watch" class="' + (dv.watch ? 'on' : '') + '">安星手表</button>' +
       '<button data-ctdev="ar" class="' + (dv.ar ? 'on' : '') + '">AR 眼镜推送</button></div>' +
-      '<div class="form-row"><label>姓名</label><input id="ctName" maxlength="8" placeholder="如 妈妈"></div>' +
-      '<div class="form-row"><label>电话（可脱敏）</label><input id="ctTel" maxlength="16" placeholder="如 138****6621"></div>' +
+      '<div class="form-row"><label>联系人名称</label><input id="ctName" maxlength="8" placeholder="如 妈妈（仅显示用，可随意）"></div>' +
+      '<div class="form-row"><label>手机号（11 位真实号码）</label><input id="ctTel" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入能接收短信的手机号"></div>' +
+      '<p class="sheet-note">号码仅保存在本机，用于向该联系人发送求助位置短信；界面显示时中间四位打码。</p>' +
       '<button class="primary-btn" data-action="contact-add">' + ic('plus') + '添加联系人</button>';
     XA.openSheet(html);
   };
   XA.actions['contact-del'] = function (el) {
+    /* 04 容错：删除可撤销，沿用 clear-history 已有的 toast「撤销」通路 */
+    var idx = XA.contacts.findIndex(function (c) { return String(c.id) === String(el.dataset.id); });
+    if (idx < 0) return;
+    var removed = XA.contacts[idx];
     XA.contacts = XA.contacts.filter(function (c) { return String(c.id) !== String(el.dataset.id); });
     save('xa_contacts', XA.contacts);
     XA.renderProfileCounts();
     XA.actions['contacts-manage']();
-    XA.toast('联系人已删除 · 保存于本机');
+    XA.toast('已删除联系人「' + (removed.name || '') + '」', 'warn', function () {
+      var list = XA.contacts.slice();
+      list.splice(Math.min(idx, list.length), 0, removed);
+      XA.contacts = list;
+      save('xa_contacts', XA.contacts);
+      XA.renderProfileCounts();
+      XA.actions['contacts-manage']();
+      XA.toast('已恢复联系人「' + (removed.name || '') + '」', 'success');
+    });
   };
   XA.actions['contact-add'] = function () {
     var name = ((XA.$('#ctName') || {}).value || '').trim();
     var tel = ((XA.$('#ctTel') || {}).value || '').trim();
-    if (!name) { XA.toast('请填写联系人姓名'); return; }
-    XA.contacts.unshift({ id: Date.now(), name: name, tel: tel || '未填写', device: '手机短信 / 电话' });
+    if (!name) { XA.toast('请填写联系人名称', 'error'); return; }
+    if (!XA.services.isPhone(tel)) { XA.toast('请输入真实有效的 11 位手机号（不能是脱敏号码或固话）', 'error'); return; }
+    if (XA.contacts.some(function (c) { return c.tel === tel; })) { XA.toast('该手机号已添加过', 'warn'); return; }
+    XA.contacts.unshift({ id: Date.now(), name: name, tel: tel, device: '手机短信 / 电话' });
     save('xa_contacts', XA.contacts);
     XA.renderProfileCounts();
     XA.actions['contacts-manage']();
-    XA.toast('已添加 ' + name + ' · SOS 时将同步位置');
+    XA.toast('已添加 ' + name + ' · 求助短信将发至 ' + XA.services.maskPhone(tel), 'success');
   };
 
   XA.actions['routes-manage'] = function () {
@@ -1860,6 +1968,46 @@ XA.bindPageEvents = function () {
     b.classList.toggle('on', XA.ctDevices[k]);
     XA.toast(({ phone: '手机短信 / 电话', watch: '安星手表', ar: 'AR 眼镜推送' })[k] + (XA.ctDevices[k] ? ' 已开启' : ' 已关闭'));
   });
+})();
+
+/* =========================================================
+   守护录音记录：SOS 现场录音真实保存在 APP 内（IndexedDB），可回听 / 删除
+   ========================================================= */
+(function () {
+  var urls = [];
+  function syncCount(list) {
+    var c = XA.$('#recordCount'); if (c) c.textContent = list.length + ' 条';
+  }
+  XA.actions['recordings'] = function () {
+    XA.recorder.list(function (list) {
+      urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
+      urls = [];
+      syncCount(list);
+      var html = '<h3>守护录音记录</h3><div class="sheet-sub">SOS 现场录音保存在本机 APP 内 · 不会自动上传</div>';
+      if (!list.length) {
+        html += '<div class="poi-empty">还没有录音记录 · 触发 SOS 并取消后会自动保存</div>';
+      } else {
+        html += list.map(function (r) {
+          var url = URL.createObjectURL(r.blob); urls.push(url);
+          var mm = Math.floor(r.duration / 60), ss = r.duration % 60;
+          return '<div class="form-row" style="display:block"><label>' + new Date(r.at).toLocaleString('zh-CN') +
+            ' · ' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</label>' +
+            '<audio controls style="width:100%;margin:6px 0" src="' + url + '"></audio>' +
+            '<button class="ghost-btn" data-action="recording-del" data-id="' + r.id + '">删除这条</button></div>';
+        }).join('');
+      }
+      html += '<p class="sheet-note">录音仅保存在本机浏览器存储中；清除浏览器数据会一并删除。</p>';
+      XA.openSheet(html);
+    });
+  };
+  XA.actions['recording-del'] = function (el) {
+    XA.recorder.remove(el.dataset.id, function () {
+      XA.closeModal();
+      XA.actions['recordings']();
+      XA.toast('录音记录已删除', 'info');
+    });
+  };
+  XA.recorder.list(syncCount);
 })();
 
 if (!window.XA_DEFER_INIT) XA.init();

@@ -47,7 +47,7 @@
 
 /* 内部独立滚动容器：touch-action 交给面板统一管理 (sheet 已 none) */
 .bs-scroll{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:2px 18px calc(26px + env(safe-area-inset-bottom));scrollbar-width:none}
+  padding:2px 18px calc(26px + var(--sab));scrollbar-width:none}
 .bs-scroll::-webkit-scrollbar{display:none}
 
 .bs-tabs{display:flex;gap:7px;margin:2px 0 14px}

@@ -384,15 +384,16 @@
       '<div class="login-sub">登录后同步你的安全路线、紧急联系人<br>与夜间守护记录。</div>' +
       '<div class="login-form">' +
       '<label class="login-label">手机号</label>' +
-      '<input class="login-input" id="loginPhone" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入 11 位手机号" value="13800138000">' +
+      '<input class="login-input" id="loginPhone" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入本人真实 11 位手机号" autocomplete="tel">' +
       '<label class="login-label">验证码</label>' +
-      '<div class="login-code-row"><input class="login-input" id="loginCode" type="text" maxlength="4" inputmode="numeric" placeholder="4 位验证码">' +
+      '<div class="login-code-row"><input class="login-input" id="loginCode" type="text" maxlength="4" inputmode="numeric" placeholder="4 位验证码" autocomplete="one-time-code">' +
       '<button class="code-btn" id="loginCodeBtn" data-action="send-code">获取验证码</button></div>' +
-      '<p class="login-code-hint" id="loginCodeHint">演示验证码会在此提示并自动填入，无需手动输入</p>' +
+      '<p class="login-code-hint" id="loginCodeHint">验证码 5 分钟内有效 · 点「获取验证码」后 60 秒可重新获取</p>' +
       '<button class="login-btn" data-action="do-login">登录并继续</button>' +
       '<button class="login-skip" data-action="skip-login">暂时跳过，先看看</button>' +
+      '<button class="login-skip" id="loginOtherAccount" data-action="login-other-account" style="display:none">换个账号登录 / 重新验证</button>' +
       '</div>' +
-      '<div class="login-foot">验证码为演示数据，获取后自动填入输入框<br>安星不会上传你的手机号</div>';
+      '<div class="login-foot">登录需使用本人真实手机号接收短信验证码<br>短信服务未接入时，仅在本机显示验证码且不会发送短信</div>';
     /* 易学性 / 效率：遵循表单惯例，输入框内按 Enter 即可直接登录 */
     el.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
@@ -402,8 +403,22 @@
     });
     XA.$('#phone').appendChild(el);
   }
+  /* 每次打开网页都显示登录界面：已登录用户为「欢迎回来」模式，免验证码一键进入 */
+  function applyLoginMode() {
+    var returning = !!XA.account.loggedIn;
+    var phone = XA.$('#loginPhone'), hint = XA.$('#loginCodeHint');
+    var primary = XA.$('#loginScreen .login-btn');
+    var other = XA.$('#loginOtherAccount');
+    if (phone) phone.value = returning ? (XA.account.phone || '') : '';
+    if (hint) hint.textContent = returning
+      ? '已登录本机账号 · 点「继续进入」即可，无需再次验证'
+      : '验证码 5 分钟内有效 · 点「获取验证码」后 60 秒可重新获取';
+    if (primary) primary.textContent = returning ? '继续进入' : '登录并继续';
+    if (other) other.style.display = returning ? '' : 'none';
+  }
   function openLogin() {
     buildLogin();
+    applyLoginMode();
     XA.$('#loginScreen').classList.add('open');
     resetCodeBtn();
   }
@@ -464,16 +479,17 @@
     var el = XA.$('#loginScreen');
     if (el) el.classList.remove('open');
     loginShown = true;
-    try { localStorage.setItem('xa_login_seen', '1'); } catch (e) {}
+    /* 「暂时跳过」只在本次页面有效：未登录时下次打开仍会显示登录页；
+       真正登录成功后由 xa_account 持久保存登录态，不再重复弹出。 */
     /* 登录完成（或跳过）后再申请位置权限，用户同意后才取真实实时位置 */
     if (XA.startLiveLocation) XA.startLiveLocation(true);
     XA.guidePending = true;
     setTimeout(function () { XA.maybeStartGuide(); }, 3600);  // 兜底：停留在首页也只给出非阻断提示
   }
   function maybeShowLogin() {
-    var seen = false;
-    try { seen = localStorage.getItem('xa_login_seen') === '1'; } catch (e) {}
-    if (!loginShown && !seen && !XA.account.loggedIn) setTimeout(openLogin, 420);
+    /* 每次打开网页都先出现登录界面（启动门）；跳过仅本次页面有效，
+       已登录用户免验证码一键进入，登录态仍由 xa_account 持久保存 */
+    if (!loginShown) openLogin();
   }
   XA.actions['open-login'] = function () {
     if (XA.account.loggedIn) {
@@ -489,46 +505,84 @@
     var b = XA.$('#loginCodeBtn');
     if (b) { b.disabled = false; b.textContent = '获取验证码'; }
   }
+  /* 验证码记录只留在内存：绑定手机号、5 分钟有效、60 秒后可重发 */
+  XA.loginCode = null;
   XA.actions['send-code'] = function () {
     var phoneInput = XA.$('#loginPhone'), codeInput = XA.$('#loginCode'), hint = XA.$('#loginCodeHint');
     var p = ((phoneInput || {}).value || '').trim();
-    if (!/^1\d{10}$/.test(p)) { XA.toast('手机号需为 1 开头的 11 位数字，请修改后重试', 'error'); return; }
-    XA.account.phone = p;
-    XA.account.code = String(Math.floor(1000 + Math.random() * 9000));
-    if (codeInput) codeInput.value = XA.account.code;   // 演示码自动填入，保证登录流程可一键走通
-    if (hint) hint.textContent = '演示验证码：' + XA.account.code + '（已自动填入，直接点「登录并继续」即可）';
-    /* 反馈：按钮显示发送中与倒计时；容错：禁用期间防止重复发送 */
+    if (!XA.services.isPhone(p)) { XA.toast('请输入真实有效的 11 位手机号', 'error'); return; }
+    var code = String(Math.floor(1000 + Math.random() * 9000));
+    XA.loginCode = { code: code, phone: p, at: Date.now(), expiresAt: Date.now() + 300000 };
     var btn = XA.$('#loginCodeBtn');
+    /* 60 秒倒计时：期间禁止重复发码 */
     if (btn) {
       btn.disabled = true;
-      var left = 10;
-      btn.textContent = '已发送 ' + left + 's';
+      var left = 60;
+      btn.textContent = '重新获取 ' + left + 's';
       clearInterval(XA._codeTimer);
       XA._codeTimer = setInterval(function () {
         left--;
-        if (left <= 0) resetCodeBtn();
-        else btn.textContent = '已发送 ' + left + 's';
+        if (left <= 0) { resetCodeBtn(); return; }
+        var b = XA.$('#loginCodeBtn');
+        if (b) b.textContent = '重新获取 ' + left + 's';
       }, 1000);
     }
-    XA.toast('验证码已发送（演示）：' + XA.account.code + ' · 已自动填入', 'success');
+    if (!XA.services.smsConfigured()) {
+      /* 未接入短信时：小弹窗显示本机验证码，绝不声称已发短信 */
+      if (codeInput) codeInput.value = code;
+      if (hint) hint.textContent = '本机验证码：' + code + '（短信服务未接入，未发送短信）· 5 分钟内有效';
+      XA.toast('短信服务未接入 · 验证码仅在本机显示，未发送短信', 'warn');
+      return;
+    }
+    if (hint) hint.textContent = '正在向 ' + XA.services.maskPhone(p) + ' 发送短信…';
+    XA.services.sendCode(p, code).then(function (res) {
+      if (!XA.loginCode || XA.loginCode.code !== code) return;
+      if (res.ok) {
+        if (hint) hint.textContent = '验证码已通过短信发送至 ' + XA.services.maskPhone(p) + ' · 5 分钟内有效';
+        XA.toast('验证码短信已发送 · 5 分钟内有效', 'success');
+      } else {
+        if (hint) hint.textContent = '短信发送失败（' + (res.reason || '未知') + '）· 本机验证码 ' + code + '，5 分钟内有效';
+        if (codeInput) codeInput.value = code;
+        XA.toast('短信发送失败：' + (res.reason || '未知') + ' · 已在本机显示验证码', 'error');
+      }
+    });
   };
   XA.actions['do-login'] = function () {
     var p = ((XA.$('#loginPhone') || {}).value || '').trim();
     var c = ((XA.$('#loginCode') || {}).value || '').trim();
-    if (!/^1\d{10}$/.test(p)) { XA.toast('手机号需为 1 开头的 11 位数字，请修改后重试', 'error'); return; }
-    if (!XA.account.code) { XA.toast('请先点击「获取验证码」，演示码会自动填入', 'warn'); return; }
-    if (!/^\d{4}$/.test(c)) { XA.toast('请输入 4 位验证码，或重新获取演示码', 'error'); return; }
-    if (c !== XA.account.code) { XA.toast('验证码不正确，请重新点击「获取验证码」', 'error'); return; }
+    if (!XA.services.isPhone(p)) { XA.toast('请输入真实有效的 11 位手机号', 'error'); return; }
+    /* 已登录本机账号：点「继续进入」直接进首页，不强迫每次重新验证 */
+    if (XA.account.loggedIn && !XA.loginCode && p === XA.account.phone) {
+      closeLogin(); XA.go('home', true);
+      XA.toast('欢迎回来 · 夜行数据已同步', 'success');
+      return;
+    }
+    if (!XA.loginCode) { XA.toast('请先点击「获取验证码」', 'warn'); return; }
+    if (XA.loginCode.phone !== p) { XA.toast('手机号与接收验证码的号码不一致，请重新获取', 'error'); return; }
+    if (Date.now() > XA.loginCode.expiresAt) { XA.toast('验证码已超过 5 分钟有效期，请重新获取', 'error'); XA.loginCode = null; return; }
+    if (!/^\d{4}$/.test(c)) { XA.toast('请输入 4 位验证码', 'error'); return; }
+    if (c !== XA.loginCode.code) { XA.toast('验证码不正确', 'error'); return; }
+    XA.loginCode = null;
     XA.account.loggedIn = true;
     XA.account.phone = p;
     XA.account.nickname = XA.account.nickname || '安星用户';
     XA.account.code = '';
     resetCodeBtn();
     saveAccount(); renderAccount(); closeLogin();
-    XA.go('home', true);   // 登录完成直接回到主页
+    XA.go('home', true);
     XA.toast('登录成功 · 夜行数据已同步', 'success');
   };
   XA.actions['skip-login'] = function () { closeLogin(); XA.toast('已跳过登录 · 可随时在“我的”中登录'); };
+  /* 登录界面内切换账号：清除本机登录态，回到完整验证码登录流程 */
+  XA.actions['login-other-account'] = function () {
+    XA.account.loggedIn = false; XA.account.phone = ''; XA.account.code = '';
+    saveAccount(); renderAccount();
+    XA.loginCode = null;
+    resetCodeBtn();
+    applyLoginMode();
+    var p = XA.$('#loginPhone'); if (p) p.focus();
+    XA.toast('已退出当前账号 · 请输入新手机号获取验证码', 'info');
+  };
   XA.actions['logout-account'] = function () {
     XA.account.loggedIn = false; XA.account.phone = ''; XA.account.code = '';
     saveAccount(); renderAccount(); XA.closeModal(); XA.toast('已退出登录');
@@ -538,7 +592,8 @@
       '<div class="option-row">' + ic('phone') + '<span><b data-i18n="accountLogin">登录方式</b><small>' +
       (XA.account.loggedIn ? (XA.account.phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2') + ' · 验证码登录') : '未登录 · 可随时登录') + '</small></span></div>' +
       '<div class="option-row">' + ic('lock') + '<span><b data-i18n="accountDevice">已配对设备</b><small>安星 AR 眼镜 XA-0281 · 本地加密</small></span></div>' +
-      '<div class="option-row">' + ic('shield') + '<span><b>紧急联系人</b><small>3 位 · 仅报警或长按求助时通知</small></span></div>' +
+      '<div class="option-row">' + ic('shield') + '<span><b>紧急联系人</b><small>' +
+      (XA.contactCount ? XA.contactCount() : 0) + ' 位 · 仅报警或长按求助时通知</small></span></div>' +
       '<button class="primary-btn" data-action="open-login" data-i18n="accountChange">管理</button>');
   };
   XA.actions['switch-account'] = function () {
@@ -1559,10 +1614,15 @@
     setTimeout(function () { XA.startLiveLocation(true); }, 300);
   }
   buildLogin();
+  /* 登录界面在启动闪屏之下就准备好：闪屏一结束即完整显示，不会先闪一下首页 */
+  openLogin();
   /* 位置共享状态条：常驻可见，点一下即可停止（可见性 + 用户控制） */
   XA.paintShareState = function () {
     var bar = XA.$('#shareState');
     if (bar) bar.classList.toggle('is-hidden', !XA.locationShared);
+    var txt = XA.$('#shareStateCopy');
+    var n = XA.contactCount ? XA.contactCount() : 0;
+    if (txt) txt.textContent = n ? (n + ' 位联系人可见 · 未报警') : '尚未添加联系人 · 未报警';
   };
   XA.paintShareState();
 

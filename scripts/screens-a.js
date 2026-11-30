@@ -28,7 +28,7 @@ XA_SCREENS.home = `
   <!-- 3.0 · 可见性 / 社区支持网络：让「附近有人」始终可见 -->
   <button class="nearby-chip" data-tab="community" aria-label="查看附近的同行者与守护资源">
     <span class="nearby-pulse"></span>
-    <span class="nearby-main"><b>附近 12 人</b><small>3 人正在同路段夜行</small></span>
+    <span class="nearby-main"><b>附近 12 人</b><small>3 人正在同路段夜行 · 演示数据</small></span>
     <span class="nearby-cta">看看 ↗</span>
   </button>
 
@@ -36,7 +36,7 @@ XA_SCREENS.home = `
        兑现「随时可停止」的承诺（可见性 / 反馈 / 用户控制）。 -->
   <div class="share-state is-hidden" id="shareState" role="status" aria-label="位置共享状态">
     <span class="share-state-dot"></span>
-    <span class="share-state-copy"><b>位置共享中</b><small>3 位联系人可见 · 未报警</small></span>
+    <span class="share-state-copy"><b>位置共享中</b><small id="shareStateCopy">未报警</small></span>
     <button class="share-state-stop" data-action="help-share-end">停止</button>
   </div>
 
@@ -148,16 +148,16 @@ XA_SCREENS.sos = `
   <div class="sos-content">
     <div class="alarm-state"><span class="pulse-dot"></span>报警已发出 <i id="alarmSentAt">--:--:--</i></div>
     <h2 class="sos-title">已报警</h2>
-    <p class="sos-desc" id="sosDesc">已通知 3 位紧急联系人，并自动呼叫 110</p>
+    <p class="sos-desc" id="sosDesc">求助流程已启动 · 正在同步实时位置</p>
     <div class="sos-orb-wrap">
       <div class="orb-rings"><i></i><i></i><i></i></div>
       <div class="sos-orb"><b>SOS</b><span id="alarmTimer">00:03</span><small>· 鸣响中 ·</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       <span class="orb-check">${ic('check')}</span>
     </div>
     <div class="status-card glass">
-      <div class="status-row pending" data-status="0"><span class="st-ico mint">${ic('pin')}</span><span><b>位置已发送</b><small>妈妈、阿哲、物业管家 · 定位精度 ±5m</small></span><span class="st-tag done">已送达</span></div>
+      <div class="status-row pending" data-status="0"><span class="st-ico mint">${ic('pin')}</span><span><b>位置同步</b><small id="sosPosSummary">正在获取设备实时定位…</small></span><span class="st-tag" id="sosPosTag">处理中</span></div>
       <div class="status-row pending" data-status="1"><span class="st-ico coral">${ic('phone')}</span><span><b>正在呼叫 110</b><small>通话 00:07 · 请保持手机畅通</small></span><span class="st-tag live">接通中</span></div>
-      <div class="status-row pending" data-status="2"><span class="st-ico amber">${ic('siren')}</span><span><b>警报鸣响</b><small>最大音量 · 现场录音已开启</small></span><span class="st-tag">鸣响中</span></div>
+      <div class="status-row pending" data-status="2"><span class="st-ico amber">${ic('siren')}</span><span><b>警报鸣响</b><small>最大音量 · 现场录音准备中</small></span><span class="st-tag">鸣响中</span></div>
       <div class="status-row pending" data-status="3"><span class="st-ico blue">${ic('glasses')}</span><span><b>AR 眼镜联动</b><small>检测到剧烈动作与眼镜掉落，已自动报警</small></span><span class="st-tag done">已触发</span></div>
     </div>
     <button class="location-card glass" data-action="location-detail" id="sosLocationCard">
@@ -165,12 +165,10 @@ XA_SCREENS.sos = `
       <span class="loc-btn">查看 ${ic('chevron')}</span>
     </button>
     <div class="sos-contacts glass">
-      <div class="sos-contacts-head"><b>亲友实时位置已发送</b><small>3 位紧急联系人</small></div>
-      <div class="sos-contact"><span>妈妈</span><small>已送达 · 实时位置</small><em>${ic('check')}</em></div>
-      <div class="sos-contact"><span>阿哲</span><small>已送达 · 实时位置</small><em>${ic('check')}</em></div>
-      <div class="sos-contact"><span>物业管家</span><small>已送达 · 实时位置</small><em>${ic('check')}</em></div>
+      <div class="sos-contacts-head"><b>亲友位置同步</b><small id="sosContactsCount">—</small></div>
+      <div id="sosContactList"></div>
     </div>
     <button class="cancel-alarm" data-action="cancel-alarm"><span class="hold-fill"></span>${ic('shield')} 我安全了 · 取消报警<small>需人脸识别或密码验证</small></button>
-    <p class="sos-footnote">误报需验证本人身份后取消 · 本次记录仍会保留 · 概念演示，不会真实拨号</p>
+    <p class="sos-footnote">误报需验证本人身份后取消 · 现场录音保存在 APP 内 · 110 拨号为模拟演示，不会真实报警</p>
   </div>
 </section>`;

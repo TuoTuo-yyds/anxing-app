@@ -11,15 +11,13 @@
 <meta http-equiv="Expires" content="0">
 <title>安星</title>
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="styles/base.css?v=3.2.18">
-<link rel="stylesheet" href="vendor/maplibre-gl.css?v=3.2.18">
-<link rel="stylesheet" href="styles/pages.css?v=3.2.18">
-<link rel="stylesheet" href="styles/pages2.css?v=3.2.18">
-<link rel="stylesheet" href="styles/bottomsheet.css?v=3.2.18">
-<link rel="stylesheet" href="styles/poi-map.css?v=3.2.18">
-<link rel="stylesheet" href="styles/responsive.css?v=3.2.18">
-<link rel="stylesheet" href="vendor/leaflet.css?v=3.2.18">
-<link rel="stylesheet" href="styles/legacy.css?v=3.2.18">
+<link rel="stylesheet" href="styles/base.css?v=3.2.26">
+<link rel="stylesheet" href="styles/pages.css?v=3.2.26">
+<link rel="stylesheet" href="styles/pages2.css?v=3.2.26">
+<link rel="stylesheet" href="styles/bottomsheet.css?v=3.2.26">
+<link rel="stylesheet" href="styles/responsive.css?v=3.2.26">
+<link rel="stylesheet" href="vendor/leaflet.css?v=3.2.26">
+<link rel="stylesheet" href="styles/legacy.css?v=3.2.26">
 </head>
 <body>
 <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -78,14 +76,7 @@
       <div class="splash-progress"><i></i></div>
       <div class="splash-status" id="splashStatus">正在连接守护…</div>
     </div>
-    <div class="status-bar">
-      <span class="status-time" id="clock">21:40</span>
-      <span class="status-right">
-        <svg class="sig" viewBox="0 0 16 12"><rect x="1" y="8" width="3" height="4"/><rect x="5" y="6" width="3" height="6"/><rect x="9" y="4" width="3" height="8"/><rect x="13" y="2" width="3" height="10"/></svg>
-        <svg class="ico wifi"><use href="#i-wifi"/></svg>
-        <span class="battery"><i></i></span>
-      </span>
-    </div>
+    <!-- 模拟手机状态栏已移除：不再显示写死时间 / 假信号 / 假电量 -->
     <main class="screens" id="screens"></main>
     <nav class="tabbar" id="tabbar">
       <button class="tab" data-tab="home"><svg class="ico"><use href="#i-navigation"/></svg><span data-i18n="nav">导航</span></button>
@@ -99,17 +90,43 @@
   </div>
 </div>
 
-<script src="scripts/screens-a.js?v=3.2.18"></script>
-<script src="scripts/screens-b.js?v=3.2.18"></script>
-<script src="scripts/app.js?v=3.2.18"></script>
-<script src="scripts/geo-service.js?v=3.2.18"></script>
-<script src="scripts/geo-fallback.js?v=3.2.18"></script>
-<script>window.XA_DEFER_INIT = true;</script>
-<script src="scripts/handlers.js?v=3.2.18"></script>
-<script src="scripts/bottomsheet.js?v=3.2.18"></script>
-<script src="vendor/leaflet.js?v=3.2.18"></script>
-<script src="scripts/legacy.js?v=3.2.18"></script>
-<script src="vendor/maplibre-gl.js?v=3.2.18"></script>
-<script src="scripts/poi-map.js?v=3.2.18"></script>
+<script src="scripts/screens-a.js?v=3.2.26"></script>
+<script src="scripts/screens-b.js?v=3.2.26"></script>
+<script src="scripts/app.js?v=3.2.26"></script>
+<script src="scripts/geo-service.js?v=3.2.26"></script>
+<script src="scripts/geo-fallback.js?v=3.2.26"></script>
+<script>
+window.XA_DEFER_INIT = true;
+/* 桌面预览真机状态栏留白：网址后加 ?safearea=1 即可看到顶部让开的效果。
+   真机上不用加参数，会按系统安全区（iOS 刘海/灵动岛、Android 挖孔屏、PWA 全屏）自动生效。 */
+if (/[?&]safearea=1/.test(location.search)) {
+  document.documentElement.style.setProperty('--sat', '44px');
+  document.documentElement.style.setProperty('--sab', '24px');
+}
+/* ============================================================
+   真实服务接入配置（只改本文件即可，无需改业务代码）
+   把下面 4 个地址填成你自己的后端 / 云函数接口后：
+     · 登录验证码短信、共享位置 / SOS 短信 才会真实下发；
+     · 实名二要素核验、人脸核身 才会真实判定是否本人。
+   接口约定：POST JSON，返回 { "ok": true } 表示成功。
+     codeEndpoint     接收 { phone, code, text }
+     smsEndpoint      接收 { phone, text }
+     realNameEndpoint 接收 { name, idcard }，返回 { ok, name }
+     faceEndpoint     接收 { name, idcard, image }，返回 { ok }
+   留空时：相关功能会明确提示「服务未接入」，绝不伪装已发送 / 已核验。
+   注意：静态网页不能存放短信平台密钥，密钥必须放在你的后端。
+   ============================================================ */
+window.ANXING_CONFIG = {
+  codeEndpoint: '',
+  smsEndpoint: '',
+  realNameEndpoint: '',
+  faceEndpoint: ''
+};
+</script>
+<script src="scripts/handlers.js?v=3.2.26"></script>
+<script src="scripts/bottomsheet.js?v=3.2.26"></script>
+<script src="vendor/leaflet.js?v=3.2.26"></script>
+<script src="scripts/legacy.js?v=3.2.26"></script>
+<script src="scripts/poi-map.js?v=3.2.26"></script>
 </body>
 </html>
