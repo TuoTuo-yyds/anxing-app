@@ -7,11 +7,12 @@
   --safe:20px; --tabh:76px;
   /* 真机系统状态栏 / 刘海 / 挖孔屏安全区（iOS + Android PWA 全屏）。
      不画假状态栏，只把内容让开；constant() 兼容 iOS 11.0–11.2，
-     env(...,0px) 保证不支持 env 的旧 WebView 也有值，不会让 calc 整条失效。 */
-  --sat:0px; --sab:0px; --sal:0px; --sar:0px;
+     max(24px, env(...,0px)) 保证桌面预览 / Android 普通标签页也有 24px 基础安全距离，
+     iOS 刘海 / 灵动岛 / Android 沉浸式状态栏则取系统值（不小于 24px）。 */
+  --sat:24px; --sab:0px; --sal:0px; --sar:0px;
   --sat:constant(safe-area-inset-top,0px); --sab:constant(safe-area-inset-bottom,0px);
   --sal:constant(safe-area-inset-left,0px); --sar:constant(safe-area-inset-right,0px);
-  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sat:max(24px, env(safe-area-inset-top,0px)); --sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -66,7 +67,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .section-title h3{font-size:15px;margin:0;font-weight:700}
 .section-title small{color:var(--dim);font-size:10px;display:flex;align-items:center;gap:2px}
 .section-title .ico{width:11px;height:11px}
-.page-head{display:flex;align-items:center;gap:12px;padding:12px var(--safe) 10px}
+.page-head{display:flex;align-items:center;gap:12px;padding:18px var(--safe) 10px}
 .page-head.flat{padding-top:18px;padding-bottom:12px}
 .head-title{flex:1;min-width:0}
 .head-title h2{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em}
@@ -128,7 +129,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .sos-confirm p{color:#ffb8b2;font-size:12px;letter-spacing:.08em}
 .sos-confirm .sos-confirm-label{color:#ffd0cb;font-size:12px;letter-spacing:.06em;font-weight:600}
 .sos-confirm h3{font-size:20px;margin:8px 0 4px;color:#fff}
-.sos-cancel-x{position:absolute;top:calc(16px + var(--sat));right:18px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .18s,transform .15s}
+.sos-cancel-x{position:absolute;top:calc(18px + var(--sat));right:18px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .18s,transform .15s}
 .sos-cancel-x:active{transform:scale(.9);background:rgba(255,255,255,.2)}
 .sos-cancel-x .ico{width:18px;height:18px}
 .sos-cancel-x{font-size:22px;line-height:1;font-weight:300}
