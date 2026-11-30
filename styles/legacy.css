@@ -66,7 +66,7 @@ html[data-theme="aurora"] .login-btn{background:linear-gradient(100deg,#a8c9ff,#
 
 /* 首页三态：默认 / 路线面板 / 导航中 */
 [data-screen="home"] .home-map{inset:0}
-.home-search{position:absolute;z-index:30;top:calc(24px + var(--sat));left:var(--safe);right:var(--safe);height:46px;border-radius:15px;background:rgba(17,23,35,.56);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--dim);text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.home-search{position:absolute;z-index:30;top:calc(18px + var(--sat));left:var(--safe);right:var(--safe);height:46px;border-radius:15px;background:rgba(17,23,35,.56);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--dim);text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .home-search span{flex:1;font-size:12px;color:#9aa7b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home-search .ico{color:#8794a8;width:18px;height:18px}
 .home-search .mic{color:var(--amber);width:16px;height:16px}
@@ -259,8 +259,8 @@ html:not([data-scheme="light"]) img.leaflet-tile[src*="webrd"]{
 html:not([data-scheme="light"]) .home-map::after{background:linear-gradient(180deg,rgba(30,52,78,.10),rgba(20,38,60,.04) 42%,rgba(18,34,56,.14))}
 html:not([data-scheme="light"]) .nav-map::after{background:linear-gradient(180deg,rgba(5,7,13,.06),rgba(5,7,13,.24))}
 
-/* 搜索框：始终位于系统状态栏安全区下沿 + 24px，不越界也不过分下移 */
-.home-search{top:calc(24px + var(--sat));height:48px;background:rgba(15,21,32,.66);border:1px solid rgba(255,255,255,.14)}
+/* 搜索框：统一位于安全区下沿 + 18px，与各页标题基线一致 */
+.home-search{top:calc(18px + var(--sat));height:48px;background:rgba(15,21,32,.66);border:1px solid rgba(255,255,255,.14)}
 .home-search input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:none;color:var(--text);font-size:13px}
 .home-search input::placeholder{color:var(--dim)}
 .home-search>.ico{color:var(--mint);width:18px;height:18px;flex:none}
