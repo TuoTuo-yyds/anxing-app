@@ -1602,9 +1602,7 @@
   XA.loadFanqie();
   if (XA.renderCommunity) XA.renderCommunity();
   if (XA.renderProfileCounts) XA.renderProfileCounts();
-  var savedLang = 'zh';
-  try { savedLang = localStorage.getItem('xa_language') || 'zh'; } catch (e) {}
-  XA.setLanguage(savedLang);
+  XA.setLanguage('zh'); /* 中文版锁定简体中文，不再读取 xa_language，避免残留设置导致中英混杂 */
   /* 打开即自动定位：向系统申请 GPS / 北斗精确位置，成功后地图视角、路线起点、
      搜索中心、SOS 位置共享全部切换到真实位置，并用高德逆地理编码解析真实街道地址。
      浏览器会弹出一次授权请求（系统安全要求，无法跳过），拒绝时给出明确提示。 */
