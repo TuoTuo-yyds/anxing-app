@@ -1,0 +1,77 @@
+/* 安星 · 真实社交模块样式（社区动态 / 好友 / 聊天） */
+.sc-wrap{padding:0 var(--safe) 24px;display:flex;flex-direction:column;gap:14px}
+.sc-empty{padding:26px 14px;text-align:center;color:rgba(255,255,255,.5);font-size:12px;line-height:1.8}
+.sc-link{border:0;background:none;color:#7ff0d4;font-size:12px;font-weight:700;cursor:pointer;padding:3px 6px}
+.sc-auth-state{padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:3px}
+.sc-auth-state b{font-size:13px;color:#eaf6f3}
+.sc-auth-state small{font-size:11px;color:rgba(255,255,255,.55)}
+
+/* 发布框 */
+.sc-compose{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.04);padding:12px}
+.sc-compose textarea,.sc-compose input,.sc-search input,.sc-cmt-input input,.sc-chat-bar input{
+  width:100%;min-width:0;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;color:#eaf6f3;font-size:13px;padding:10px 12px;outline:none}
+.sc-compose textarea{min-height:82px;resize:vertical;line-height:1.6}
+.sc-compose input{margin-top:8px}
+.sc-compose textarea::placeholder,.sc-compose input::placeholder,.sc-search input::placeholder,.sc-cmt-input input::placeholder,.sc-chat-bar input::placeholder{color:rgba(255,255,255,.38)}
+.sc-compose-bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.sc-compose-bar button,.sc-search button,.sc-cmt-input button,.sc-chat-bar button{
+  border:0;border-radius:10px;background:linear-gradient(135deg,#7ff0d4,#5ec7e8);color:#06202a;font-weight:800;font-size:13px;padding:9px 18px;cursor:pointer}
+.sc-file{font-size:12px;color:#7ff0d4;cursor:pointer;padding:8px 10px;border:1px dashed rgba(127,240,212,.4);border-radius:10px}
+.sc-file input{display:none}
+.sc-search{display:flex;gap:8px;align-items:center}
+.sc-search input{flex:1}
+.sc-search button{flex:none}
+
+/* 动态列表 */
+.sc-post{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.04);padding:14px;display:flex;flex-direction:column;gap:10px}
+.sc-post-head{display:flex;align-items:center;gap:10px}
+.sc-avatar{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  color:#06202a;font-weight:800;font-size:15px}
+.sc-post-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sc-post-meta b{font-size:13px;color:#eaf6f3}
+.sc-post-meta small{font-size:10px;color:rgba(255,255,255,.5)}
+.sc-post-del{border:0;background:none;color:rgba(255,255,255,.45);font-size:11px;cursor:pointer}
+.sc-post-text{font-size:13px;line-height:1.75;color:rgba(255,255,255,.9);white-space:pre-wrap;overflow-wrap:anywhere}
+.sc-post-imgs{display:flex;flex-wrap:wrap;gap:6px}
+.sc-post-img{width:100%;max-height:260px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.sc-post-bar{display:flex;gap:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.sc-post-bar button{flex:1;border:0;background:none;color:rgba(255,255,255,.65);font-size:12px;cursor:pointer;padding:6px;border-radius:8px}
+.sc-post-bar button.on{color:#ff8fa3}
+.sc-cmts{display:none;flex-direction:column;gap:5px}
+.sc-cmts.open{display:flex}
+.sc-cmt{font-size:11px;color:rgba(255,255,255,.75);line-height:1.6;overflow-wrap:anywhere}
+.sc-cmt b{color:#7ff0d4;margin-right:4px}
+.sc-cmt-input{display:flex;gap:6px}
+.sc-cmt-input input{flex:1;font-size:11px;padding:7px 10px}
+.sc-cmt-input button{font-size:11px;padding:7px 12px}
+
+/* 好友 */
+.sc-block{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.04);padding:12px}
+.sc-block h3{margin:0 0 10px;font-size:13px;color:#7ff0d4}
+.sc-req{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.sc-req>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sc-req b{font-size:12px;color:#eaf6f3}
+.sc-req small{font-size:10px;color:rgba(255,255,255,.5)}
+.sc-req button{border:0;border-radius:8px;background:rgba(127,240,212,.16);color:#7ff0d4;font-size:11px;font-weight:700;padding:6px 10px;cursor:pointer}
+.sc-friend{width:100%;display:flex;align-items:center;gap:10px;padding:10px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.07);
+  background:none;text-align:left;cursor:pointer;color:inherit}
+.sc-friend>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sc-friend b{font-size:13px;color:#eaf6f3}
+.sc-friend small{font-size:10px;color:rgba(255,255,255,.5)}
+.sc-friend em{font-size:11px;color:#7ff0d4;font-style:normal}
+
+/* 聊天页 */
+.screen[data-screen="chat"]{display:none;flex-direction:column}
+.screen[data-screen="chat"].active{display:flex}
+.sc-chat-list{flex:1;min-height:0;overflow-y:auto;padding:14px var(--safe);display:flex;flex-direction:column;gap:10px}
+.sc-msg{max-width:82%;align-self:flex-start;padding:9px 12px;border-radius:14px 14px 14px 4px;
+  background:rgba(255,255,255,.08);color:#eaf6f3;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.sc-msg.mine{align-self:flex-end;border-radius:14px 14px 4px 14px;background:rgba(127,240,212,.18);color:#eafff9}
+.sc-msg small{display:block;font-size:9px;color:rgba(255,255,255,.42);margin-top:4px;text-align:right}
+.sc-chat-bar{display:flex;gap:8px;padding:10px var(--safe) calc(10px + var(--sab));border-top:1px solid rgba(255,255,255,.1);background:rgba(5,10,18,.9)}
+.sc-chat-bar input{flex:1;font-size:12px;padding:9px 11px}
+.sc-chat-bar button{flex:none;padding:9px 14px;font-size:12px}
+.sc-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;z-index:99999;
+  background:rgba(5,10,18,.94);border:1px solid rgba(127,240,212,.35);color:#7ff0d4;
+  padding:10px 16px;border-radius:12px;font-size:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}

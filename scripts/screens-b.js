@@ -100,6 +100,26 @@ XA_SCREENS.community = `
     <div id="cmReservations"></div>
     <p class="cm-note">导航、听歌、听书等基础伴行功能永久免费 · 找搭子含 <b>3 次免费体验</b>，用完后纳入 VIP 增值权益</p>
   </section>
+  <div class="cm-zone-divider"></div>
+
+  <section class="cm-zone">
+    <div class="cm-zone-head">
+      <span class="cm-zone-no">04</span>
+      <span class="cm-zone-title"><h3>夜行记</h3><small>真实用户 · 跨设备可见</small></span>
+    </div>
+    <p class="cm-zone-desc">写下你走过的夜路，真实的人在这里彼此照亮</p>
+    <button class="cm-primary" data-sc-goto="feed">进入夜行记 · 发帖 / 点赞 / 评论</button>
+  </section>
+  <div class="cm-zone-divider"></div>
+
+  <section class="cm-zone">
+    <div class="cm-zone-head">
+      <span class="cm-zone-no">05</span>
+      <span class="cm-zone-title"><h3>我的好友</h3><small>真实账号 · 真人聊天</small></span>
+    </div>
+    <p class="cm-zone-desc">手机号注册账号，搜号码加好友，一对一真实聊天</p>
+    <button class="cm-primary" data-sc-goto="friends">进入我的好友 · 加好友 / 聊天</button>
+  </section>
 </section>`;
 
 XA_SCREENS.buddyProfile = `
@@ -200,6 +220,7 @@ XA_SCREENS.profile = `
     <button data-action="routes-manage"><span class="menu-ico amber">${ic('route')}</span><span data-i18n="routes">我的安全路线</span><small id="routesCount">2 条</small>${ic('chevron')}</button>
     <button data-menu="history"><span class="menu-ico blue">${ic('clock')}</span><span data-i18n="history">守护记录</span>${ic('chevron')}</button>
     <button data-action="recordings"><span class="menu-ico coral">${ic('mic')}</span><span>守护录音记录</span><small id="recordCount">0 条</small>${ic('chevron')}</button>
+    <button data-sc-goto="friends"><span class="menu-ico mint">${ic('users')}</span><span>我的好友</span><small>真实账号 · 聊天</small>${ic('chevron')}</button>
   </div>
   <div class="section-title profile-section"><h3 data-i18n="settings">设置</h3><small data-i18n="settingsSub">守护偏好与账号</small></div>
   <div class="menu-group">
