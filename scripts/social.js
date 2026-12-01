@@ -126,21 +126,29 @@
   /* ---------- 登录/注册弹层 ---------- */
   function authSheet(mode) {
     var reg = mode === 'register';
+    var savedPhone = '';
+    try { savedPhone = localStorage.getItem('anxing_social_phone') || ''; } catch (e) {}
     XA.openSheet(
       '<h3>' + (reg ? '注册安星社交账号' : '登录安星社交账号') + '</h3>' +
       '<div class="sheet-sub">' + (reg ? '手机号+密码即可 · 无需实名认证' : '登录后发帖、加好友、聊天') + '</div>' +
-      '<div class="form-row"><label>手机号</label><input id="scPhone" maxlength="11" inputmode="numeric" placeholder="11 位手机号"></div>' +
+      '<div class="form-row"><label>手机号</label><input id="scPhone" maxlength="11" inputmode="numeric" placeholder="11 位手机号" value="' + esc(savedPhone) + '"></div>' +
       (reg ? '<div class="form-row"><label>昵称</label><input id="scNick" maxlength="16" placeholder="别人看到的名字"></div>' : '') +
       '<div class="form-row"><label>密码</label><input id="scPass" type="password" placeholder="至少 6 位"></div>' +
       '<button class="primary-btn" id="scAuthGo">' + (reg ? '注册并登录' : '登录') + '</button>' +
-      '<p class="sheet-note">'+'账号密码由 Supabase 托管，APP 不保存密码明文。忘记密码可在注册页重设。'+'</p>'
+      '<button class="ghost-btn" id="scSwitchAuth" style="width:100%;margin-top:8px">' + (reg ? '已有账号？去登录' : '还没有账号？立即注册') + '</button>' +
+      '<p class="sheet-note">账号密码由 Supabase 托管，APP 不保存密码明文。</p>'
     );
     byId('scAuthGo').addEventListener('click', function () {
       var phone = byId('scPhone').value, pass = byId('scPass').value;
+      try { localStorage.setItem('anxing_social_phone', phone); } catch (e) {}
       var nick = reg ? (byId('scNick') ? byId('scNick').value : '') : '';
       (reg ? signUp(phone, pass, nick) : signIn(phone, pass)).then(function () {
         XA.closeModal(); renderAccount(); refreshAll();
       }).catch(function () {});
+    });
+    byId('scSwitchAuth').addEventListener('click', function () {
+      try { localStorage.setItem('anxing_social_phone', byId('scPhone').value); } catch (e) {}
+      authSheet(reg ? 'login' : 'register');
     });
   }
   function requireAuth(then) {
