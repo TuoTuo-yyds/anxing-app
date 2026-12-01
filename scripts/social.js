@@ -76,6 +76,7 @@
           avatar_color: (u.user_metadata && u.user_metadata.avatar_color) || '#7ff0d4'
         };
         try { localStorage.setItem('anxing_social_me', JSON.stringify(me)); } catch (e) {}
+        syncLegacyAccount();
         return me;
       }
       me = null;
@@ -127,7 +128,10 @@
   function authSheet(mode) {
     var reg = mode === 'register';
     var savedPhone = '';
-    try { savedPhone = localStorage.getItem('anxing_social_phone') || ''; } catch (e) {}
+    try {
+      savedPhone = localStorage.getItem('anxing_social_phone') ||
+        (window.XA && XA.account && XA.account.loggedIn ? XA.account.phone : '') || '';
+    } catch (e) {}
     XA.openSheet(
       '<h3>' + (reg ? '注册安星社交账号' : '登录安星社交账号') + '</h3>' +
       '<div class="sheet-sub">' + (reg ? '手机号+密码即可 · 无需实名认证' : '登录后发帖、加好友、聊天') + '</div>' +
@@ -412,13 +416,73 @@
       .subscribe();
   }
 
-  /* ---------- 账户状态（我的页 / 社区页共用） ---------- */
+  /* ---------- 账户状态（我的页 / 社区页共用，统一为一套账号） ---------- */
+  function maskPhone(p) {
+    return String(p || '').replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+  }
+  /* 社交登录后同步写入「我的」页早期本机账号，避免两套状态不一致、也避免再次弹登录门 */
+  function syncLegacyAccount() {
+    if (!window.XA || !XA.account || !me) return;
+    XA.account.loggedIn = true;
+    XA.account.phone = me.phone;
+    XA.account.nickname = me.nickname;
+    try { localStorage.setItem('xa_account', JSON.stringify(XA.account)); } catch (e) {}
+  }
+  /* 「我的」页顶部资料卡以社交账号为准，未登录时兜底显示旧账号 */
+  function renderMainProfile() {
+    var card = document.querySelector('[data-screen="profile"] .profile-card');
+    if (!card) return;
+    var old = (window.XA && XA.account) || {};
+    var name = card.querySelector('b'), sub = card.querySelector('small');
+    var av = card.querySelector('.profile-avatar'), lv = card.querySelector('.level');
+    var phone = me ? me.phone : (old.loggedIn ? old.phone : '');
+    var nick = me ? me.nickname : (old.loggedIn ? old.nickname : '');
+    if (name) name.textContent = nick || '未登录 · 点击登录';
+    if (sub) sub.textContent = phone
+      ? ('手机号：' + maskPhone(phone) + (me ? ' · 已连续守护 3 晚' : ' · 点击开通社交账号'))
+      : '点击登录 / 注册社交账号';
+    if (av) av.textContent = nick ? nick.charAt(0) : '安';
+    if (lv) lv.textContent = (me || old.loggedIn) ? '夜行者 Lv.3' : '游客模式';
+    card.style.cursor = 'pointer';
+  }
+  /* 接管旧账号的渲染 / 退出 / 切换，保证「我的」页与社交账号同进同出 */
+  function hookMainAccount() {
+    if (!window.XA) return;
+    if (XA.renderAccount) {
+      var origRender = XA.renderAccount;
+      XA.renderAccount = function () { origRender.apply(this, arguments); renderMainProfile(); };
+    }
+    if (XA.go) {
+      var origGo = XA.go;
+      XA.go = function (to) {
+        var r = origGo.apply(this, arguments);
+        if (to === 'profile') setTimeout(renderMainProfile, 0);
+        return r;
+      };
+    }
+    ['logout-account', 'switch-account'].forEach(function (k) {
+      if (!XA.actions || !XA.actions[k]) return;
+      var orig = XA.actions[k];
+      XA.actions[k] = function () {
+        if (me && sb) {
+          try { sb.auth.signOut(); } catch (e) {}
+          me = null; feedCache = friendsCache = reqsCache = null;
+          try { localStorage.removeItem('anxing_social_me'); } catch (e) {}
+          renderAccount();
+        }
+        return orig.apply(this, arguments);
+      };
+    });
+    renderMainProfile();
+  }
+
   function renderAccount() {
     qa('[data-sc-auth-state]').forEach(function (el) {
       el.innerHTML = me
-        ? '<b>' + esc(me.nickname) + '</b><small>' + esc(me.phone) + ' · 已登录</small><button class="sc-link" data-sc-action="logout">退出</button>'
+        ? '<b>' + esc(me.nickname) + '</b><small>' + esc(maskPhone(me.phone)) + ' · 已登录</small><button class="sc-link" data-sc-action="logout">退出</button>'
         : '<b>社交账号未登录</b><small>登录后发帖、加好友、聊天</small><button class="sc-link" data-sc-action="auth">登录 / 注册</button>';
     });
+    renderMainProfile();
   }
   function refreshAll() { renderAccount(); fetchPosts(); fetchFriends(); startRealtime(); }
 
@@ -508,11 +572,24 @@
       if (to === 'feed') fetchPosts();
       if (to === 'friends') fetchFriends();
     }
+    var card = e.target.closest('[data-screen="profile"] .profile-card');
+    if (card) {
+      if (!me) { authSheet('login'); return; }
+      XA.openSheet(
+        '<h3>安星社交账号</h3><div class="sheet-sub">已登录 · 夜行记 / 好友 / 聊天通用</div>' +
+        '<div class="form-row"><label>昵称</label><input value="' + esc(me.nickname) + '" disabled></div>' +
+        '<div class="form-row"><label>手机号</label><input value="' + esc(me.phone) + '" disabled></div>' +
+        '<button class="ghost-btn" id="scCardLogout" style="width:100%;margin-top:6px">退出社交账号</button>'
+      );
+      var outBtn = byId('scCardLogout');
+      if (outBtn) outBtn.addEventListener('click', function () { signOut(); XA.closeModal(); });
+    }
   });
 
   /* ---------- 启动：Supabase 就绪后加载状态 ---------- */
   function boot() {
     if (!initSb()) { setTimeout(boot, 300); return; }  /* CDN 未加载完，等 */
+    hookMainAccount();
     loadMe().then(function () {
       renderAccount();
       if (me) { fetchPosts(); fetchFriends(); startRealtime(); }
