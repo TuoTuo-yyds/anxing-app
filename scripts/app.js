@@ -357,6 +357,27 @@ XA.hold = function (el, ms, done) {
   el.addEventListener('pointercancel', up);
 };
 
+/* SOS 报警警笛：点「确认求助」进入倒计时时循环鸣响，取消或正式触发后停止。
+   独立 Audio 实例 + loop，不干扰伴行播放器；assets/audio/siren.wav 为
+   相位无缝循环的合成警笛（600–1300Hz 扫频），点击本身是用户手势，
+   满足移动端自动播放政策。iOS 静音键开启时媒体音会静音，属系统行为。 */
+XA._siren = null;
+XA.startSiren = function () {
+  try {
+    if (!XA._siren) {
+      XA._siren = new Audio('assets/audio/siren.wav');
+      XA._siren.loop = true;
+      XA._siren.preload = 'auto';
+    }
+    XA._siren.currentTime = 0;
+    var p = XA._siren.play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+};
+XA.stopSiren = function () {
+  try { if (XA._siren) { XA._siren.pause(); XA._siren.currentTime = 0; } } catch (e) {}
+};
+
 XA.showSosConfirm = function () {
   // 幂等：先清理任何遗留的确认层，保证每次都能再次打开
   var stale = XA.$('#phone .sos-confirm');
@@ -391,6 +412,7 @@ XA.showSosConfirm = function () {
   var settled = false;
   function cleanup() {
     settled = true;
+    XA.stopSiren();
     if (XA._sosTimer) clearTimeout(XA._sosTimer);
     if (XA._sosTick) clearInterval(XA._sosTick);
     box.classList.remove('open');
@@ -424,6 +446,7 @@ XA.showSosConfirm = function () {
   box.querySelector('#sosConfirmBtn').addEventListener('click', function (e) {
     e.stopPropagation();
     if (settled) return;
+    XA.startSiren();
     box.innerHTML =
       '<button class="sos-cancel-x" data-sos-cancel aria-label="取消求助">×</button>' +
       '<p class="sos-confirm-label">紧急求助确认</p>' +
