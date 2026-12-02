@@ -80,9 +80,29 @@ XA_SCREENS.community = `
   </section>
   <div class="cm-zone-divider"></div>
 
-  <section class="cm-zone cm-zone-buddy" id="cmBuddy">
+  <section class="cm-zone">
     <div class="cm-zone-head">
       <span class="cm-zone-no">02</span>
+      <span class="cm-zone-title"><h3>夜行记</h3><small>真实用户 · 跨设备可见</small></span>
+    </div>
+    <p class="cm-zone-desc">写下你走过的夜路，真实的人在这里彼此照亮</p>
+    <button class="cm-primary" data-sc-goto="feed">进入夜行记 · 发帖 / 点赞 / 评论</button>
+  </section>
+  <div class="cm-zone-divider"></div>
+
+  <section class="cm-zone">
+    <div class="cm-zone-head">
+      <span class="cm-zone-no">03</span>
+      <span class="cm-zone-title"><h3>我的好友</h3><small>真实账号 · 真人聊天</small></span>
+    </div>
+    <p class="cm-zone-desc">手机号注册账号，搜号码加好友，一对一真实聊天</p>
+    <button class="cm-primary" data-sc-goto="friends">进入我的好友 · 加好友 / 聊天</button>
+  </section>
+  <div class="cm-zone-divider"></div>
+
+  <section class="cm-zone cm-zone-buddy" id="cmBuddy">
+    <div class="cm-zone-head">
+      <span class="cm-zone-no">04</span>
       <span class="cm-zone-title"><h3>安心搭</h3><small id="cmQuota">免费体验 3 次</small></span>
     </div>
     <p class="cm-zone-desc">找夜路搭子，发布同行预约 · 提前预约，不是即时匹配</p>
@@ -94,31 +114,11 @@ XA_SCREENS.community = `
 
   <section class="cm-zone cm-zone-res">
     <div class="cm-zone-head">
-      <span class="cm-zone-no">03</span>
+      <span class="cm-zone-no">05</span>
       <span class="cm-zone-title"><h3>我的预约</h3><small>可查看 AI 匹配结果</small></span>
     </div>
     <div id="cmReservations"></div>
     <p class="cm-note">导航、听歌、听书等基础伴行功能永久免费 · 找搭子含 <b>3 次免费体验</b>，用完后纳入 VIP 增值权益</p>
-  </section>
-  <div class="cm-zone-divider"></div>
-
-  <section class="cm-zone">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">04</span>
-      <span class="cm-zone-title"><h3>夜行记</h3><small>真实用户 · 跨设备可见</small></span>
-    </div>
-    <p class="cm-zone-desc">写下你走过的夜路，真实的人在这里彼此照亮</p>
-    <button class="cm-primary" data-sc-goto="feed">进入夜行记 · 发帖 / 点赞 / 评论</button>
-  </section>
-  <div class="cm-zone-divider"></div>
-
-  <section class="cm-zone">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">05</span>
-      <span class="cm-zone-title"><h3>我的好友</h3><small>真实账号 · 真人聊天</small></span>
-    </div>
-    <p class="cm-zone-desc">手机号注册账号，搜号码加好友，一对一真实聊天</p>
-    <button class="cm-primary" data-sc-goto="friends">进入我的好友 · 加好友 / 聊天</button>
   </section>
 </section>`;
 
