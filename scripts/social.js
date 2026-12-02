@@ -20,6 +20,11 @@
   var chatWith = null;
   var chatCache = [];
   var realtime = null;
+  /* 同步恢复登录态：登录门在 DOMContentLoaded 时就要判断是否已绑定账号 */
+  try {
+    var cachedMe = localStorage.getItem('anxing_social_me');
+    if (cachedMe) me = JSON.parse(cachedMe);
+  } catch (e) {}
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -112,6 +117,35 @@
         toast('登录成功', 'success');
         return loadMe();
       }).catch(function (e) { authBusy = false; throw e; });
+  }
+
+  /* 首次登录门第二步：用已验证手机号 + 昵称 + 密码建立社交账号
+     已注册过该手机号则用密码直接登录，保证一次完成绑定，社区免登录 */
+  function bindFromLogin(phone, nickname, password) {
+    if (!sb) return Promise.reject(new Error('云服务尚未就绪，请稍后再试'));
+    phone = String(phone || '').replace(/\D/g, '');
+    if (!/^1\d{10}$/.test(phone)) return Promise.reject(new Error('手机号无效'));
+    if (!password || password.length < 6) return Promise.reject(new Error('密码至少 6 位'));
+    var meta = { phone: phone, nickname: nickname || ('安星用户' + phone.slice(-4)), avatar_color: '#7ff0d4' };
+    return sb.auth.signUp({
+      email: phoneToEmail(phone), password: password, options: { data: meta }
+    }).then(function (res) {
+      if (!res.error) return res;
+      if (/already|registered|exists|duplicate/i.test(res.error.message || '')) {
+        return sb.auth.signInWithPassword({ email: phoneToEmail(phone), password: password })
+          .then(function (r2) {
+            if (r2.error) throw new Error('该手机号已注册，但密码不正确');
+            return sb.auth.updateUser({ data: meta }).then(function () { return r2; }, function () { return r2; });
+          });
+      }
+      throw new Error(res.error.message);
+    }).then(function () { return loadMe(); }).then(function (m) {
+      if (!m) throw new Error('账号创建失败，请重试');
+      syncLegacyAccount();
+      renderAccount();
+      fetchPosts(); fetchFriends(); startRealtime();
+      return m;
+    });
   }
 
   function signOut() {
@@ -572,18 +606,7 @@
       if (to === 'feed') fetchPosts();
       if (to === 'friends') fetchFriends();
     }
-    var card = e.target.closest('[data-screen="profile"] .profile-card');
-    if (card) {
-      if (!me) { authSheet('login'); return; }
-      XA.openSheet(
-        '<h3>安星社交账号</h3><div class="sheet-sub">已登录 · 夜行记 / 好友 / 聊天通用</div>' +
-        '<div class="form-row"><label>昵称</label><input value="' + esc(me.nickname) + '" disabled></div>' +
-        '<div class="form-row"><label>手机号</label><input value="' + esc(me.phone) + '" disabled></div>' +
-        '<button class="ghost-btn" id="scCardLogout" style="width:100%;margin-top:6px">退出社交账号</button>'
-      );
-      var outBtn = byId('scCardLogout');
-      if (outBtn) outBtn.addEventListener('click', function () { signOut(); XA.closeModal(); });
-    }
+    /* 「我的」页资料卡由 legacy.js 统一接管（打开登录门 / 账号与资料），此处不重复绑定 */
   });
 
   /* ---------- 启动：Supabase 就绪后加载状态 ---------- */
@@ -608,6 +631,7 @@
     sb: function () { return sb; },
     loadMe: loadMe,
     signIn: signIn,
-    signUp: signUp
+    signUp: signUp,
+    bindFromLogin: bindFromLogin
   };
 })();
