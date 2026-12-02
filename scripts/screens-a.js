@@ -99,21 +99,22 @@ XA_SCREENS.route = `
 
   <button class="advice-card" data-action="ai-suggest">
     <span class="ai-face small">☺</span>
-    <span><b>安星建议</b> A 线多 3 分钟，换全程有灯与 <em>+28</em> 安全分</span>
+    <span><b>安星建议</b> A 线多 3 分钟，换更高路灯覆盖与 <em>+28</em> 安全分</span>
     <small>21:35 更新</small>
   </button>
 
   <div class="section-title"><h3>推荐路线</h3><small>安全分实时计算</small></div>
   <div class="route-list">
     <button class="route-card selected" data-route="A">
-      <span class="route-letter">A<small>推荐</small></span>
+      <span class="route-letter">A</span>
       <span class="route-info">
-        <b>栗庙路主线 <em>全程有灯</em></b>
+        <b>栗庙路主线 <em>推荐</em></b>
         <span class="route-meta">${ic('clock')}18 分钟 <i>·</i> 1.2 km <i>·</i> 步行</span>
         <span class="route-tags"><span class="tag mint">路灯 86%</span><span class="tag">监控 12</span><span class="tag">事件 2</span></span>
         <span class="route-start" data-action="start-nav">${ic('navigation')} 开始导航</span>
+        <span class="route-start route-start-share" data-action="start-nav-share">${ic('share')} 开始导航并共享位置</span>
       </span>
-      <span class="score-ring sm" style="--p:92;--ring:#7ff0d4" data-action="score-detail"><span>92</span><small>安全分</small></span>
+      <span class="score-ring sm" style="--p:92;--ring:#7ff0d4" data-action="score-detail" title="点击查看安全分构成"><span>92</span><small>安全分 ›</small></span>
     </button>
     <button class="route-card" data-route="B">
       <span class="route-letter">B</span>
@@ -121,8 +122,9 @@ XA_SCREENS.route = `
         <span class="route-meta">${ic('clock')}22 分钟 <i>·</i> 1.4 km <i>·</i> 步行</span>
         <span class="route-tags"><span class="tag amber">路灯 61%</span><span class="tag amber">小巷 3 段</span><span class="tag">事件 4</span></span>
         <span class="route-start" data-action="start-nav">${ic('navigation')} 开始导航</span>
+        <span class="route-start route-start-share" data-action="start-nav-share">${ic('share')} 开始导航并共享位置</span>
       </span>
-      <span class="score-ring sm amber-ring" style="--p:78;--ring:#ffc46b" data-action="score-detail"><span>78</span><small>安全分</small></span>
+      <span class="score-ring sm amber-ring" style="--p:78;--ring:#ffc46b" data-action="score-detail" title="点击查看安全分构成"><span>78</span><small>安全分 ›</small></span>
     </button>
     <button class="route-card" data-route="C">
       <span class="route-letter">C</span>
@@ -130,8 +132,9 @@ XA_SCREENS.route = `
         <span class="route-meta">${ic('clock')}15 分钟 <i>·</i> 1.1 km <i>·</i> 步行</span>
         <span class="route-tags"><span class="tag coral">路灯 43%</span><span class="tag coral">人流复杂</span><span class="tag">事件 7</span></span>
         <span class="route-start" data-action="start-nav">${ic('navigation')} 开始导航</span>
+        <span class="route-start route-start-share" data-action="start-nav-share">${ic('share')} 开始导航并共享位置</span>
       </span>
-      <span class="score-ring sm gray-ring" style="--p:64;--ring:#93a0b5" data-action="score-detail"><span>64</span><small>安全分</small></span>
+      <span class="score-ring sm gray-ring" style="--p:64;--ring:#93a0b5" data-action="score-detail" title="点击查看安全分构成"><span>64</span><small>安全分 ›</small></span>
     </button>
   </div>
   <button class="event-strip glass" data-action="event-detail"><span class="live-dot"></span>藏龙支路 300m 处路灯检修，A 线不受影响 ${ic('chevron')}</button>

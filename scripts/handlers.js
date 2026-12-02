@@ -608,7 +608,7 @@ XA.openExternalMusic = function (source) {
 };
 
 XA.navSteps = [
-  { title: '前方 30 m 右转进入栗庙路', sub: '全程有灯 · 路灯覆盖 86%', dist: '30 m', icon: 'navigation' },
+  { title: '前方 30 m 右转进入栗庙路', sub: '路灯覆盖 86% · 光线较好', dist: '30 m', icon: 'navigation' },
   { title: '沿栗庙路直行 400 m', sub: '监控 12 处 · 近 30 天事件 2 起', dist: '400 m', icon: 'navigation' },
   { title: '前方路口左转进入花园路', sub: '便利店求助点 · 照明良好', dist: '120 m', icon: 'pin' },
   { title: '即将到达 藏龙东街地铁站 · 东南门', sub: '已为你照亮最后五百米', dist: '60 m', icon: 'check' }
@@ -633,7 +633,7 @@ XA.startNavigation = function (mode) {
     map += '<div class="ar-nav-panel">' +
         '<div class="ar-nav-top"><span class="ar-nav-badge">AR 眼镜导航 · XA-0281</span><span class="ar-nav-live" id="arNavLive">' + (XA.position && XA.position.real ? '实时定位已联动' : '等待实时定位') + '</span></div>' +
         '<div class="nav-turn"><span class="turn-arrow">' + ic('navigation') + '</span>' +
-          '<div><b id="turnTitle">前方 30 m 右转进入栗庙路</b><small id="turnSub">全程有灯 · 路灯覆盖 86%</small></div>' +
+          '<div><b id="turnTitle">前方 30 m 右转进入栗庙路</b><small id="turnSub">路灯覆盖 86% · 光线较好</small></div>' +
           '<span class="turn-dist"><b id="turnDist">30</b><em>米</em></span></div>' +
         '<div class="nav-mini-stats">' +
           '<span><b id="navDist">1.2</b><small data-i18n="remainingKm">剩余公里</small></span>' +
@@ -646,7 +646,7 @@ XA.startNavigation = function (mode) {
         '<div class="nav-info-main">' +
           '<span class="nav-info-icon">' + ic('navigation') + '</span>' +
           '<span class="nav-info-turn"><small>距转折点</small><b id="turnDist">30</b><em>米</em></span>' +
-          '<span class="nav-info-copy"><b id="turnTitle">前方右转进入栗庙路</b><small id="turnSub">全程有灯 · 路灯覆盖 86%</small></span>' +
+          '<span class="nav-info-copy"><b id="turnTitle">前方右转进入栗庙路</b><small id="turnSub">路灯覆盖 86% · 光线较好</small></span>' +
         '</div>' +
         '<div class="nav-info-sub">' +
           '<span><small>剩余距离</small><b><i id="navDist">1.2</i> km</b></span>' +
@@ -869,7 +869,7 @@ XA.actions = {
   },
   bulb: function () { XA.openSheet('<h3>路灯信息</h3><div class="sheet-sub">城市照明数据 · 21:39 更新</div>' +
     '<div class="option-row">' + ic('warning') + '<span><b>藏龙支路 300m 处路灯检修</b><small>预计 22:30 恢复 · 建议绕行栗庙路</small></span></div>' +
-    '<div class="option-row">' + ic('check') + '<span><b>栗庙路主线全程有灯</b><small>覆盖率 86% · 12 处监控</small></span></div>'); },
+    '<div class="option-row">' + ic('check') + '<span><b>栗庙路主线路灯覆盖 86%</b><small>亮度较好 · 12 处监控</small></span></div>'); },
   'event-detail': function () {
     XA.openSheet('<h3>实时事件详情</h3><div class="sheet-sub">来源：城市照明 / 用户上报 · 2 分钟前</div>' +
       '<div class="option-row">' + ic('warning') + '<span><b>藏龙支路 300m 路灯检修</b><small>影响藏龙支路捷径 B 线，A 线栗庙路不受影响</small></span></div>' +
@@ -2011,3 +2011,139 @@ XA.bindPageEvents = function () {
 })();
 
 if (!window.XA_DEFER_INIT) XA.init();
+
+/* ============================================================
+   路线页：开始导航并共享位置
+   选联系人（可全选/多选）→ 行程确认（含起终点与所选路线）→ 真正开始导航 + 底部提示
+   短信服务未接入时不伪装发送成功，状态在确认页如实标注。
+   ============================================================ */
+(function () {
+  function routeSnapshot(letter) {
+    var card = document.querySelector('.route-card[data-route="' + letter + '"]');
+    if (!card) return { road: '路线 ' + letter, meta: '', score: '' };
+    var b = card.querySelector('.route-info > b');
+    var meta = card.querySelector('.route-meta');
+    var score = card.querySelector('.score-ring > span');
+    return {
+      road: b ? b.textContent.replace(/推荐\s*$/, '').trim() : ('路线 ' + letter),
+      meta: meta ? meta.textContent.replace(/\s+/g, ' ').trim() : '',
+      score: score ? score.textContent.trim() : ''
+    };
+  }
+  function tripFromTo() {
+    var el = document.querySelector('[data-screen="route"] .route-dest span');
+    var raw = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    var m = raw.match(/^从\s*(.+?)\s*到\s*(.+?)(?:\s*[·|]|$)/);
+    return {
+      from: m ? m[1] : ((XA.position && XA.position.address) || '当前位置'),
+      to: (XA.destination || (m ? m[2] : '目的地')).trim()
+    };
+  }
+
+  /* 第一步：选择共享给谁 */
+  function openContactPicker(letter) {
+    var list = XA.contacts || [];
+    var html = '<h3>选择共享联系人</h3>' +
+      '<div class="sheet-sub">导航过程中把实时位置同步给他们 · 可全选，也可只选几位</div>';
+    if (!list.length) {
+      html += '<div class="poi-empty">还没有紧急联系人 · 请先添加能接收短信的真实手机号</div>' +
+        '<button class="primary-btn" data-action="contacts-manage">去添加联系人</button>' +
+        '<button class="ghost-btn" id="nsPickCancel" style="margin-top:8px">取消</button>';
+    } else {
+      html += '<div class="ns-picker-head"><button class="ghost-btn" id="nsSelectAll">全选</button><span id="nsPickCount">已选 0 位</span></div>' +
+        '<div class="ns-picker-list">' +
+        list.map(function (c, i) {
+          return '<label class="ns-pick-row">' +
+            '<span class="match-avatar">' + fqEsc(String(c.name || '?').slice(0, 1)) + '</span>' +
+            '<span class="ct-info"><b>' + fqEsc(c.name || '未命名') + '</b><small>' +
+            fqEsc(XA.services.maskPhone(c.tel)) + ' · 短信</small></span>' +
+            '<input type="checkbox" class="ns-check" value="' + i + '">' +
+            '</label>';
+        }).join('') +
+        '</div>' +
+        '<button class="primary-btn" id="nsPickConfirm">确定</button>' +
+        '<button class="ghost-btn" id="nsPickCancel" style="margin-top:8px">取消</button>';
+    }
+    XA.openSheet(html);
+    var cancel = XA.$('#nsPickCancel');
+    if (cancel) cancel.addEventListener('click', function () { XA.closeModal(); });
+    if (!list.length) return;
+
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.ns-check'));
+    var allBtn = XA.$('#nsSelectAll'), count = XA.$('#nsPickCount');
+    function sync() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      if (count) count.textContent = '已选 ' + n + ' / ' + boxes.length + ' 位';
+      if (allBtn) allBtn.textContent = (boxes.length && n === boxes.length) ? '取消全选' : '全选';
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', sync); });
+    if (allBtn) allBtn.addEventListener('click', function () {
+      var all = boxes.every(function (b) { return b.checked; });
+      boxes.forEach(function (b) { b.checked = !all; });
+      sync();
+    });
+    var ok = XA.$('#nsPickConfirm');
+    if (ok) ok.addEventListener('click', function () {
+      var picked = boxes.filter(function (b) { return b.checked; })
+        .map(function (b) { return list[Number(b.value)]; });
+      if (!picked.length) { XA.toast('请至少选择一位联系人', 'warn'); return; }
+      openConfirm(letter, picked);
+    });
+    sync();
+  }
+
+  /* 第二步：行程确认（与「共享实时位置」一致的纯资料表） */
+  function openConfirm(letter, picked) {
+    var snap = routeSnapshot(letter), trip = tripFromTo();
+    var names = picked.map(function (c) {
+      return fqEsc(c.name || '未命名') + ' ' + fqEsc(XA.services.maskPhone(c.tel));
+    }).join('、');
+    var sms = XA.services.smsConfigured() ? '短信服务已接入 · 将真实发送' : '短信服务未接入 · 当前不会真实发送';
+    var acc = (XA.position && XA.position.real)
+      ? '（当前精度 ±' + Math.round(XA.position.acc || 8) + ' m）' : '（定位未开启，暂无法共享）';
+    XA.openSheet(
+      '<h3>共享实时位置</h3>' +
+      '<div class="sheet-sub">只让选中的人知道"我在哪"，不触发报警</div>' +
+      '<dl class="poi-facts">' +
+        '<div class="poi-fact"><dt>接收人</dt><dd>已选 ' + picked.length + ' 位 · ' + names + '</dd></div>' +
+        '<div class="poi-fact"><dt>行程</dt><dd>从 ' + fqEsc(trip.from) + ' 到 ' + fqEsc(trip.to) + '</dd></div>' +
+        '<div class="poi-fact"><dt>所选路线</dt><dd>路线 ' + letter + ' · ' + fqEsc(snap.road) +
+          (snap.meta ? ' · ' + fqEsc(snap.meta) : '') +
+          (snap.score ? ' · 安全分 ' + fqEsc(snap.score) : '') + '</dd></div>' +
+        '<div class="poi-fact"><dt>共享内容</dt><dd>导航中实时 GPS 坐标 + 地图链接短信' + acc + '</dd></div>' +
+        '<div class="poi-fact"><dt>短信状态</dt><dd>' + sms + '</dd></div>' +
+        '<div class="poi-fact"><dt>不会做</dt><dd>不报警、不录音、不通知警方</dd></div>' +
+        '<div class="poi-fact"><dt>如何结束</dt><dd>随时点首页「位置共享中」条即可停止</dd></div>' +
+      '</dl>' +
+      '<p class="poi-facts-note">确认后立即开始导航；短信服务未接入时仅在本机记录共享状态，不会假装已发送。</p>' +
+      '<button class="primary-btn" id="nsFinalGo">确认开始导航并分享实时位置</button>' +
+      '<button class="ghost-btn" id="nsFinalBack" style="margin-top:8px">返回重选联系人</button>'
+    );
+    var go = XA.$('#nsFinalGo');
+    if (go) go.addEventListener('click', function () {
+      var chosen = picked.slice();
+      XA.closeModal();
+      XA.navShare = { letter: letter, contacts: chosen, startedAt: Date.now() };
+      if (XA.services.smsConfigured() && XA.position && XA.position.real) {
+        try {
+          XA.locationShared = true;
+          if (XA.paintShareState) XA.paintShareState();
+          XA.services.broadcast(XA.services.locationText(XA.position, false), function () {});
+        } catch (e) {}
+      }
+      var startBtn = document.querySelector('.route-card[data-route="' + letter + '"] .route-start[data-action="start-nav"]');
+      XA.actions['start-nav'](startBtn);
+      XA.toast('已开始导航并共享位置', 'success');
+    });
+    var back = XA.$('#nsFinalBack');
+    if (back) back.addEventListener('click', function () { openContactPicker(letter); });
+  }
+
+  XA.actions['start-nav-share'] = function (el) {
+    var card = el && el.closest ? el.closest('.route-card') : null;
+    var letter = (card && card.dataset.route) || XA.route || 'A';
+    if (XA.route !== letter && XA.selectRoute) XA.selectRoute(letter);
+    XA.route = letter;
+    openContactPicker(letter);
+  };
+})();
