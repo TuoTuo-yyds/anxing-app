@@ -382,7 +382,7 @@
     el.innerHTML = '<img class="login-logo" src="assets/splash-logo.png" alt="安星">' +
       '<div class="login-title">欢迎回到安星</div>' +
       '<div class="login-sub">登录后同步你的安全路线、紧急联系人<br>与夜间守护记录。</div>' +
-      '<div class="login-form">' +
+      '<div class="login-form" id="loginStep1">' +
       '<label class="login-label">手机号</label>' +
       '<input class="login-input" id="loginPhone" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入本人真实 11 位手机号" autocomplete="tel">' +
       '<label class="login-label">验证码</label>' +
@@ -393,13 +393,24 @@
       '<button class="login-skip" data-action="skip-login">暂时跳过，先看看</button>' +
       '<button class="login-skip" id="loginOtherAccount" data-action="login-other-account" style="display:none">换个账号登录 / 重新验证</button>' +
       '</div>' +
-      '<div class="login-foot">登录需使用本人真实手机号接收短信验证码<br>短信服务未接入时，仅在本机显示验证码且不会发送短信</div>';
-    /* 易学性 / 效率：遵循表单惯例，输入框内按 Enter 即可直接登录 */
+      '<div class="login-form" id="loginStep2" style="display:none">' +
+      '<p class="login-code-hint" id="loginBoundPhone" style="color:#7ff0d4;margin:0 0 12px"></p>' +
+      '<label class="login-label">昵称</label>' +
+      '<input class="login-input" id="loginNick" type="text" maxlength="16" placeholder="别人看到的名字">' +
+      '<label class="login-label">密码</label>' +
+      '<input class="login-input" id="loginPass" type="password" placeholder="至少 6 位，用于登录安星账号" autocomplete="new-password">' +
+      '<button class="login-btn" data-action="do-register">完成注册并进入</button>' +
+      '<button class="login-skip" data-action="login-back">返回上一步</button>' +
+      '<button class="login-skip" data-action="skip-login">暂不设置，先看看</button>' +
+      '</div>' +
+      '<div class="login-foot" id="loginFoot">登录需使用本人真实手机号接收短信验证码<br>短信服务未接入时，仅在本机显示验证码且不会发送短信</div>';
+    /* 易学性 / 效率：遵循表单惯例，输入框内按 Enter 即可提交当前步骤 */
     el.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
       if (!e.target.closest || !e.target.closest('.login-input')) return;
       e.preventDefault();
-      XA.actions['do-login']();
+      var step2 = XA.$('#loginStep2');
+      XA.actions[(step2 && step2.style.display !== 'none') ? 'do-register' : 'do-login']();
     });
     XA.$('#phone').appendChild(el);
   }
@@ -407,14 +418,43 @@
   function applyLoginMode() {
     var returning = !!XA.account.loggedIn;
     var phone = XA.$('#loginPhone'), hint = XA.$('#loginCodeHint');
-    var primary = XA.$('#loginScreen .login-btn');
+    var primary = XA.$('#loginStep1 .login-btn');
     var other = XA.$('#loginOtherAccount');
+    /* 每次打开登录门都回到第一步 */
+    var step1 = XA.$('#loginStep1'), step2 = XA.$('#loginStep2');
+    if (step1) step1.style.display = '';
+    if (step2) step2.style.display = 'none';
+    var foot = XA.$('#loginFoot'); if (foot) foot.style.display = '';
+    var title = XA.$('#loginScreen .login-title');
+    if (title) title.textContent = '欢迎回到安星';
+    var sub = XA.$('#loginScreen .login-sub');
+    if (sub) sub.innerHTML = '登录后同步你的安全路线、紧急联系人<br>与夜间守护记录。';
     if (phone) phone.value = returning ? (XA.account.phone || '') : '';
     if (hint) hint.textContent = returning
       ? '已登录本机账号 · 点「继续进入」即可，无需再次验证'
       : '验证码 5 分钟内有效 · 点「获取验证码」后 60 秒可重新获取';
     if (primary) primary.textContent = returning ? '继续进入' : '登录并继续';
     if (other) other.style.display = returning ? '' : 'none';
+  }
+  /* 第二步：手机号已验证，设置昵称+密码建立社交账号，之后社区免登录 */
+  function showLoginStep2(phone) {
+    var step1 = XA.$('#loginStep1'), step2 = XA.$('#loginStep2');
+    if (!step2) return false;
+    if (step1) step1.style.display = 'none';
+    step2.style.display = '';
+    var foot = XA.$('#loginFoot'); if (foot) foot.style.display = 'none';
+    var title = XA.$('#loginScreen .login-title');
+    if (title) title.textContent = '设置你的安星账号';
+    var sub = XA.$('#loginScreen .login-sub');
+    if (sub) sub.innerHTML = '手机号已绑定 · 设置昵称和密码<br>之后发帖、加好友、聊天都无需再次登录';
+    var bound = XA.$('#loginBoundPhone');
+    if (bound) bound.textContent = '已绑定手机号 ' + String(phone).replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+    var nick = XA.$('#loginNick');
+    if (nick) {
+      nick.value = (XA.account.nickname && XA.account.nickname !== '安星用户') ? XA.account.nickname : '';
+      setTimeout(function () { nick.focus(); }, 50);
+    }
+    return true;
   }
   function openLogin() {
     buildLogin();
@@ -550,9 +590,11 @@
   XA.actions['do-login'] = function () {
     var p = ((XA.$('#loginPhone') || {}).value || '').trim();
     var c = ((XA.$('#loginCode') || {}).value || '').trim();
+    var social = window.XA_SOCIAL;
     if (!XA.services.isPhone(p)) { XA.toast('请输入真实有效的 11 位手机号', 'error'); return; }
-    /* 已登录本机账号：点「继续进入」直接进首页，不强迫每次重新验证 */
+    /* 已登录本机账号：社交账号已绑定则一键进入，否则补第二步注册 */
     if (XA.account.loggedIn && !XA.loginCode && p === XA.account.phone) {
+      if (!social || !social.me || social.me.phone !== p) { if (showLoginStep2(p)) return; }
       closeLogin(); XA.go('home', true);
       XA.toast('欢迎回来 · 夜行数据已同步', 'success');
       return;
@@ -568,10 +610,39 @@
     XA.account.nickname = XA.account.nickname || '安星用户';
     XA.account.code = '';
     resetCodeBtn();
-    saveAccount(); renderAccount(); closeLogin();
-    XA.go('home', true);
+    saveAccount(); renderAccount();
+    /* 第二步：用已验证手机号 + 昵称密码建立社交账号，完成后社区免登录 */
+    if ((!social || !social.me || social.me.phone !== p) && showLoginStep2(p)) return;
+    closeLogin(); XA.go('home', true);
     XA.toast('登录成功 · 夜行数据已同步', 'success');
   };
+  /* 第二步提交：创建社交账号（已注册过该手机号则用密码登录） */
+  XA.actions['do-register'] = function () {
+    var nick = ((XA.$('#loginNick') || {}).value || '').trim();
+    var pass = ((XA.$('#loginPass') || {}).value || '');
+    if (!nick) { XA.toast('请填写昵称', 'warn'); return; }
+    if (nick.length > 16) { XA.toast('昵称最多 16 个字', 'warn'); return; }
+    if (!pass || pass.length < 6) { XA.toast('密码至少 6 位', 'warn'); return; }
+    var social = window.XA_SOCIAL;
+    var btn = XA.$('#loginStep2 .login-btn');
+    if (!social || !social.bindFromLogin) {
+      XA.account.nickname = nick; saveAccount(); renderAccount();
+      closeLogin(); XA.go('home', true);
+      XA.toast('已保存昵称 · 云服务未就绪', 'warn');
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '正在创建账号…'; }
+    social.bindFromLogin(XA.account.phone, nick, pass).then(function (m) {
+      XA.account.nickname = (m && m.nickname) || nick;
+      saveAccount(); renderAccount();
+      closeLogin(); XA.go('home', true);
+      XA.toast('账号已创建 · 社区无需再次登录', 'success');
+    }).catch(function (err) {
+      if (btn) { btn.disabled = false; btn.textContent = '完成注册并进入'; }
+      XA.toast((err && err.message) ? err.message : String(err), 'error');
+    });
+  };
+  XA.actions['login-back'] = function () { applyLoginMode(); };
   XA.actions['skip-login'] = function () { closeLogin(); XA.toast('已跳过登录 · 可随时在“我的”中登录'); };
   /* 登录界面内切换账号：清除本机登录态，回到完整验证码登录流程 */
   XA.actions['login-other-account'] = function () {
