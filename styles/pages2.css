@@ -334,3 +334,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;heigh
 .mode-list::after{background:rgba(150,170,255,.18)}
 html[data-scheme="light"] .mode-tile{background:#e9eef5;border-color:rgba(11,22,36,.14)}
 html[data-scheme="light"] .mode-tile small{color:#3d4f64}
+/* 漫游模式开启态：卡片发光 + 「漫游中」角标，再点一次即关闭 */
+.mode-tile.mode-roam.on{
+  border-color:rgba(127,240,212,.62);
+  box-shadow:0 0 0 2px rgba(127,240,212,.16),0 6px 18px rgba(0,0,0,.24);
+}
+.mode-tile.mode-roam.on::before{
+  content:"漫游中";position:absolute;top:8px;right:8px;z-index:1;
+  font-size:8px;font-weight:700;letter-spacing:.04em;
+  padding:2px 6px;border-radius:7px;
+  background:rgba(127,240,212,.92);color:#06251f;
+}
+html[data-scheme="light"] .mode-tile.mode-roam.on{border-color:rgba(10,122,102,.6);box-shadow:0 0 0 2px rgba(10,122,102,.14)}
+html[data-scheme="light"] .mode-tile.mode-roam.on::before{background:#0a7a66;color:#fff}

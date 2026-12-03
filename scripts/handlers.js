@@ -453,7 +453,7 @@ XA.ensureAudio = function () {
       XA.updatePlayer();
     });
     XA.audio.addEventListener('loadedmetadata', function () { XA.audioError = false; XA.updatePlayer(); });
-    XA.audio.addEventListener('ended', function () { XA.setTrack(1); });
+    XA.audio.addEventListener('ended', function () { if (XA.roamMode && XA.roamNext) XA.roamNext(); else XA.setTrack(1); });
     /* 音频缺失/格式不支持时明确告知，不静默、不回落示例音频 */
     XA.audio.addEventListener('error', function () {
       XA.audioError = true;
@@ -2148,18 +2148,46 @@ if (!window.XA_DEFER_INIT) XA.init();
     openContactPicker(letter);
   };
 
-  /* 伴行页三个快捷入口：不承诺未实现的 AR / 自动漫游能力，状态如实标注 */
+  /* 漫游模式：随机给你歌听 —— 点一下开启并随机播一首，每首播完自动随机换；再点一次关闭 */
+  XA.roamMode = false;
+  XA.paintRoamMode = function () {
+    var tile = document.querySelector('.mode-tile.mode-roam');
+    if (tile) tile.classList.toggle('on', !!XA.roamMode);
+  };
+  function pickRoamTrack() {
+    var pl = XA.playlists && XA.playlists.night;
+    if (!pl || !pl.tracks.length) return -1;
+    var usable = [];
+    pl.tracks.forEach(function (t, i) { if (XA.hasRealAudio(t)) usable.push(i); });
+    if (!usable.length) return -1;
+    if (usable.length === 1) return usable[0];
+    var idx = usable[Math.floor(Math.random() * usable.length)];
+    if (XA.activePlaylist === 'night' && idx === XA.trackIndex) {
+      idx = usable[(usable.indexOf(idx) + 1) % usable.length];
+    }
+    return idx;
+  }
+  XA.roamNext = function () {
+    var idx = pickRoamTrack();
+    if (idx >= 0) XA.playPlaylistTrack('night', idx);
+    else XA.setTrack(1);
+  };
   XA.actions['roam-mode'] = function () {
-    XA.openSheet(
-      '<h3>漫游模式</h3>' +
-      '<div class="sheet-sub">不设目的地，跟着声音走</div>' +
-      '<dl class="poi-facts">' +
-        '<div class="poi-fact"><dt>玩法</dt><dd>不规划终点，用下方播放器随机播放伴行歌单 / 听书</dd></div>' +
-        '<div class="poi-fact"><dt>安全</dt><dd>底部「求救」始终可用，不改变导航与守护设置</dd></div>' +
-        '<div class="poi-fact"><dt>当前状态</dt><dd>概念演示 · 播放请直接使用下方播放器</dd></div>' +
-      '</dl>' +
-      '<button class="primary-btn" data-close="1">知道了</button>'
-    );
+    if (XA.roamMode) {
+      XA.roamMode = false;
+      XA.paintRoamMode();
+      XA.toast('漫游模式已关闭 · 播完按顺序播放');
+      return;
+    }
+    var idx = pickRoamTrack();
+    if (idx < 0) {
+      XA.toast('歌单里还没有可播放的音频 · 先在「音源」导入后再开漫游模式', 'warn');
+      return;
+    }
+    XA.roamMode = true;
+    XA.paintRoamMode();
+    XA.playPlaylistTrack('night', idx);
+    XA.toast('漫游模式 · 随机播放，每首播完自动换一首');
   };
   XA.actions['my-likes'] = function () {
     XA.bookTab = 'favorites';
