@@ -51,6 +51,8 @@
 .player-controls .ico{width:20px;height:20px}
 .player-controls .play-btn{width:46px;height:46px;border-radius:50%;background:#f5e6cd;color:#241b16;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .player-controls .play-btn .ico{width:20px;height:20px;fill:currentColor;stroke:none}
+/* 播放中显示 pause（两条竖线），必须用描边才看得见；play 三角形继续用填充 */
+.player-controls .play-btn.is-playing .ico{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .player-controls .vol-btn{margin-left:2px;color:var(--dim)}
 .volume-row{display:none;align-items:center;gap:10px;margin:10px 2px 0;font-size:10px;color:var(--dim)}
 .volume-row.show{display:flex}

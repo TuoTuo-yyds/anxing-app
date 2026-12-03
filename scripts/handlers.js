@@ -507,7 +507,11 @@ XA.updatePlayer = function () {
     source.textContent = n ? ('APP 内播放 · 已就绪 ' + n + '/3 首') : '导入音频以直接播放';
   }
   var btn = XA.$('[data-action="play"]');
-  if (btn) btn.innerHTML = ic(XA.playing ? 'pause' : 'play');
+  if (btn) {
+    btn.innerHTML = ic(XA.playing ? 'pause' : 'play');
+    /* pause 是两条线、play 是实心三角形：按状态切换填充/描边，否则播放时按钮是空白圆 */
+    btn.classList.toggle('is-playing', !!XA.playing);
+  }
   /* 02 可见性 + 03 反馈：状态标签随真实播放状态变化，不再写死「正在播放」 */
   var tagText = XA.$('#playingTagText');
   if (tagText) tagText.textContent = XA.playing ? '正在播放 · 后台播放' : (XA.progressSec > 0 ? '已暂停' : '未播放');
