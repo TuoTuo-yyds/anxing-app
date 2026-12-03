@@ -943,30 +943,18 @@ XA.actions = {
      不再用带卡片/边框/圆角的 .option-row，避免信息被误认成可点按钮。 */
   'help-share': function () {
     XA.closeModal();
-    var phones = (XA.contacts || []).map(function (c) {
-      return fqEsc(c.name || '未命名') + ' ' + XA.services.maskPhone(c.tel);
-    }).join('、') || '尚未添加';
-    var smsState = XA.services.smsConfigured() ? '短信服务已接入 · 将真实发送' : '短信服务未接入 · 当前不会真实发送';
-    XA.openSheet(
-      '<h3>共享实时位置</h3>' +
-      '<div class="sheet-sub">只让信任的人知道"我在哪"，不触发报警</div>' +
-      '<dl class="poi-facts">' +
-        '<div class="poi-fact"><dt>接收人</dt><dd>紧急联系人 ' + XA.contactCount() + ' 位 · ' + phones + '</dd></div>' +
-        '<div class="poi-fact"><dt>共享内容</dt><dd>设备实时 GPS 坐标 + 地图链接短信' + (XA.position && XA.position.real ? '（当前精度 ±' + Math.round(XA.position.acc || 8) + ' m）' : '（定位未开启，暂无法共享）') + '</dd></div>' +
-        '<div class="poi-fact"><dt>短信状态</dt><dd>' + smsState + '</dd></div>' +
-        '<div class="poi-fact"><dt>不会做</dt><dd>不报警、不录音、不通知警方</dd></div>' +
-        '<div class="poi-fact"><dt>如何结束</dt><dd>随时点首页「位置共享中」条即可停止</dd></div>' +
-      '</dl>' +
-      '<p class="poi-facts-note">确认后先获取实时定位，再逐条发送短信；只有真正发送成功才会在首页显示共享状态。</p>' +
-      '<button class="primary-btn" data-action="help-share-confirm">确认共享位置</button>' +
-      '<button class="ghost-btn" data-action="help-share-stop" style="margin-top:8px">取消，什么都不做</button>'
-    );
+    /* 第一步：选择共享给谁（与「开始导航并共享位置」同一套全选/多选界面） */
+    if (XA.openContactPicker) {
+      XA.openContactPicker('选择共享联系人', '把实时位置发给他们 · 可全选，也可只选几位', function (picked) {
+        XA.openShareConfirm(picked);
+      });
+    }
   },
   /* 真实位置短信：先取 GPS，再逐条发到真实手机号；未接入服务绝不假装成功 */
   'help-share-confirm': function () {
     XA.closeModal();
     if (!XA.services.smsConfigured()) { XA.toast('短信服务未接入 · 位置未发送（需配置后端）', 'warn'); return; }
-    if (!XA.contactCount()) { XA.toast('请先在「我的 → 紧急联系人」添加真实手机号', 'warn'); return; }
+    if (!(XA.sharePicked || []).length) { XA.toast('请先选择要共享的联系人', 'warn'); return; }
     XA.toast('正在获取实时定位…', 'info');
     var send = function (p) {
       if (!p || !p.real) { XA.toast('定位未开启或不可用 · 未发送位置短信', 'warn'); return; }
@@ -978,7 +966,7 @@ XA.actions = {
         } else {
           XA.toast('位置短信发送失败（' + (res.reason || '未知') + '）· 未共享', 'error');
         }
-      });
+      }, XA.sharePicked);
     };
     if (XA.requestLocation) XA.requestLocation(send);
     else if (navigator.geolocation) navigator.geolocation.getCurrentPosition(function (pos) {
@@ -988,6 +976,7 @@ XA.actions = {
   },
   'help-share-stop': function () {
     XA.closeModal();
+    XA.sharePicked = null;
     XA.toast('已取消 · 未共享位置', 'info');
   },
   'help-share-end': function () {
@@ -2045,11 +2034,11 @@ if (!window.XA_DEFER_INIT) XA.init();
     };
   }
 
-  /* 第一步：选择共享给谁 */
-  function openContactPicker(letter) {
+  /* 通用第一步：选择共享给谁（路线共享导航 / 共享实时位置 共用同一套界面） */
+  XA.openContactPicker = function (title, sub, onConfirm) {
     var list = XA.contacts || [];
-    var html = '<h3>选择共享联系人</h3>' +
-      '<div class="sheet-sub">导航过程中把实时位置同步给他们 · 可全选，也可只选几位</div>';
+    var html = '<h3>' + fqEsc(title) + '</h3>' +
+      '<div class="sheet-sub">' + fqEsc(sub) + '</div>';
     if (!list.length) {
       html += '<div class="poi-empty">还没有紧急联系人 · 请先添加能接收短信的真实手机号</div>' +
         '<button class="primary-btn" data-action="contacts-manage">去添加联系人</button>' +
@@ -2092,10 +2081,10 @@ if (!window.XA_DEFER_INIT) XA.init();
       var picked = boxes.filter(function (b) { return b.checked; })
         .map(function (b) { return list[Number(b.value)]; });
       if (!picked.length) { XA.toast('请至少选择一位联系人', 'warn'); return; }
-      openConfirm(letter, picked);
+      onConfirm(picked);
     });
     sync();
-  }
+  };
 
   /* 第二步：行程确认（与「共享实时位置」一致的纯资料表） */
   function openConfirm(letter, picked) {
@@ -2141,7 +2130,11 @@ if (!window.XA_DEFER_INIT) XA.init();
       XA.toast('已开始导航并共享位置', 'success');
     });
     var back = XA.$('#nsFinalBack');
-    if (back) back.addEventListener('click', function () { openContactPicker(letter); });
+    if (back) back.addEventListener('click', function () {
+      XA.openContactPicker('选择共享联系人', '导航过程中把实时位置同步给他们 · 可全选，也可只选几位', function (picked) {
+        openConfirm(letter, picked);
+      });
+    });
   }
 
   XA.actions['start-nav-share'] = function (el) {
@@ -2149,7 +2142,32 @@ if (!window.XA_DEFER_INIT) XA.init();
     var letter = (card && card.dataset.route) || XA.route || 'A';
     if (XA.route !== letter && XA.selectRoute) XA.selectRoute(letter);
     XA.route = letter;
-    openContactPicker(letter);
+    XA.openContactPicker('选择共享联系人', '导航过程中把实时位置同步给他们 · 可全选，也可只选几位', function (picked) {
+      openConfirm(letter, picked);
+    });
+  };
+
+  /* 共享实时位置：选人之后才进确认页，接收人只列选中的人 */
+  XA.openShareConfirm = function (picked) {
+    XA.sharePicked = picked;
+    var phones = picked.map(function (c) {
+      return fqEsc(c.name || '未命名') + ' ' + fqEsc(XA.services.maskPhone(c.tel));
+    }).join('、');
+    var smsState = XA.services.smsConfigured() ? '短信服务已接入 · 将真实发送' : '短信服务未接入 · 当前不会真实发送';
+    XA.openSheet(
+      '<h3>共享实时位置</h3>' +
+      '<div class="sheet-sub">只让信任的人知道"我在哪"，不触发报警</div>' +
+      '<dl class="poi-facts">' +
+        '<div class="poi-fact"><dt>接收人</dt><dd>已选 ' + picked.length + ' 位 · ' + phones + '</dd></div>' +
+        '<div class="poi-fact"><dt>共享内容</dt><dd>设备实时 GPS 坐标 + 地图链接短信' + (XA.position && XA.position.real ? '（当前精度 ±' + Math.round(XA.position.acc || 8) + ' m）' : '（定位未开启，暂无法共享）') + '</dd></div>' +
+        '<div class="poi-fact"><dt>短信状态</dt><dd>' + smsState + '</dd></div>' +
+        '<div class="poi-fact"><dt>不会做</dt><dd>不报警、不录音、不通知警方</dd></div>' +
+        '<div class="poi-fact"><dt>如何结束</dt><dd>随时点首页「位置共享中」条即可停止</dd></div>' +
+      '</dl>' +
+      '<p class="poi-facts-note">确认后先获取实时定位，再逐条发送短信给已选联系人；只有真正发送成功才会在首页显示共享状态。</p>' +
+      '<button class="primary-btn" data-action="help-share-confirm">确认共享位置</button>' +
+      '<button class="ghost-btn" data-action="help-share-stop" style="margin-top:8px">取消，什么都不做</button>'
+    );
   };
 
   /* 漫游模式：随机给你歌听 —— 点一下开启并随机播一首，每首播完自动随机换；再点一次关闭 */

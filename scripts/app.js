@@ -75,9 +75,10 @@ window.XA = {
         new Date().toLocaleString('zh-CN') + '）。' +
         (urgent ? '请尽快联系本人并视情况报警。' : '可在地图中查看，随时可在 APP 内停止共享。');
     },
-    /* 给全部真实联系人逐条发短信，逐条回执 */
-    broadcast: function (text, cb) {
-      var list = (XA.contacts || []).filter(function (c) { return XA.services.isPhone(c.tel); });
+    /* 逐条发短信：不传 only 时给全部真实联系人；传了则只发给选中的人 */
+    broadcast: function (text, cb, only) {
+      var src = (only && only.length) ? only : (XA.contacts || []);
+      var list = src.filter(function (c) { return XA.services.isPhone(c.tel); });
       if (!list.length) { cb({ total: 0, sent: 0, results: [], reason: 'NO_CONTACT' }); return; }
       if (!XA.services.smsConfigured()) { cb({ total: list.length, sent: 0, results: [], reason: 'NOT_CONFIGURED' }); return; }
       var results = [];
@@ -409,6 +410,7 @@ XA.showSosConfirm = function () {
   box.className = 'sos-confirm';
   /* 第一重保险：确认弹窗（确认 / 取消），未确认前绝不触发 */
   var demoOn = !!(XA.settings && XA.settings.sosDemo);
+  XA._sosWithSiren = false;   /* 本次求助是否鸣响警笛，由确认页两个按钮决定 */
   box.innerHTML =
     '<button class="sos-cancel-x" data-sos-cancel aria-label="取消求助">×</button>' +
     '<p class="sos-confirm-label">紧急求助确认</p>' +
@@ -421,6 +423,7 @@ XA.showSosConfirm = function () {
     '</ul></div>' +
     '<button class="sos-demo-toggle' + (demoOn ? ' on' : '') + '" id="sosDemoToggle">' + ic('glasses') + (demoOn ? '演示模式已开启 · 不会真实报警' : '开启演示模式 · 可安全体验流程') + '</button>' +
     '<div class="confirm-ring"><button class="confirm-btn" id="sosConfirmBtn">确认求助</button></div>' +
+    '<button class="sos-with-siren" id="sosConfirmSirenBtn">' + ic('siren') + '确认求助并发出警报</button>' +
     '<button class="cancel-hold" data-sos-cancel>取消 · 我不需要求助</button>' +
     '<p class="sos-cancel-tip">演示模式仅模拟流程 · 也可点空白处、下滑或按 Esc 取消</p>';
   XA.$('#phone').appendChild(box);
@@ -436,7 +439,7 @@ XA.showSosConfirm = function () {
     box.classList.remove('open');
     setTimeout(function () { if (box.parentNode) box.remove(); }, 260);
   }
-  XA._sosFire = function () { if (settled) return; cleanup(); XA.fireAlarm(); };
+  XA._sosFire = function () { if (settled) return; cleanup(); XA.fireAlarm(!!XA._sosWithSiren); };
   XA._sosCancel = function () {
     if (settled) return;
     cleanup();
@@ -460,17 +463,21 @@ XA.showSosConfirm = function () {
   });
   box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('confirm-ring')) XA._sosCancel(); });
 
-  /* 确认后进入第二重保险：倒计时缓冲，结束自动触发 */
-  box.querySelector('#sosConfirmBtn').addEventListener('click', function (e) {
+  /* 确认后进入第二重保险：倒计时缓冲，结束自动触发。
+     两个确认按钮共用同一套倒计时，只差别在是否鸣响警笛。 */
+  function beginCountdown(withSiren, e) {
     e.stopPropagation();
     if (settled) return;
-    XA.primeSiren();   /* 倒计时期间不出声，仅在用户手势内解锁音频，保证倒计时结束自动报警时能鸣响 */
+    XA._sosWithSiren = !!withSiren;
+    if (withSiren) XA.primeSiren();   /* 仅「发出警报」分支在用户手势内解锁音频，倒计时期间不出声 */
     box.innerHTML =
       '<button class="sos-cancel-x" data-sos-cancel aria-label="取消求助">×</button>' +
       '<p class="sos-confirm-label">紧急求助确认</p>' +
       '<h3>倒计时结束后自动求助</h3>' +
-      '<p class="sos-cancel-tip">误触？在倒计时结束前随时取消，不会发出求助。</p>' +
-      '<div class="cd-ring"><div class="cd-fill" id="cdFill"></div><div class="cd-num"><b id="cdNum">' + cd + '</b><small>秒后自动报警</small></div></div>' +
+      '<p class="sos-cancel-tip">' +
+        (withSiren ? '本次求助将鸣响警笛 · 误触可随时取消' : '本次为静音求助 · 不会鸣响警笛') +
+      '</p>' +
+      '<div class="cd-ring"><div class="cd-fill" id="cdFill"></div><div class="cd-num"><b id="cdNum">' + cd + '</b><small>秒后自动求助</small></div></div>' +
       '<button class="sos-fire-now" id="sosFireNow">立即发出求助</button>' +
       '<button class="cancel-hold" data-sos-cancel>取消 · 我不需要求助</button>' +
       '<p class="sos-cancel-tip">也可点击空白处、下滑或按 Esc 取消</p>';
@@ -490,7 +497,10 @@ XA.showSosConfirm = function () {
       left--; paint();
       if (left <= 0) XA._sosFire();          // 倒计时结束自动触发
     }, 1000);
-  });
+  }
+  box.querySelector('#sosConfirmBtn').addEventListener('click', function (e) { beginCountdown(false, e); });
+  var sirenBtn = box.querySelector('#sosConfirmSirenBtn');
+  if (sirenBtn) sirenBtn.addEventListener('click', function (e) { beginCountdown(true, e); });
 
   var sy = 0, moving = false;
   box.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; sy = e.clientY; moving = true; box.classList.add('swiping'); });
@@ -548,10 +558,11 @@ XA.renderSosContacts = function (pos) {
   }
 };
 
-XA.fireAlarm = function () {
+XA.fireAlarm = function (withSiren) {
   XA.alarm = true;
   XA._smsResult = null;
-  XA.startSiren();   /* 倒计时结束、正式报警：警笛循环鸣响，取消报警时停止 */
+  /* 只有选了「确认求助并发出警报」才鸣响警笛；静音求助明确停止 */
+  if (withSiren) XA.startSiren(); else XA.stopSiren();
   var isDemo = !!(XA.settings && XA.settings.sosDemo);
   var nav = XA.$('.nav-session');
   if (nav) nav.remove();

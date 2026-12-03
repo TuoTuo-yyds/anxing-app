@@ -1652,7 +1652,7 @@
     XA.toast('已回到完整路线视角');
   };
   var origFire = XA.fireAlarm;
-  XA.fireAlarm = function () { stopWatch(); origFire(); };
+  XA.fireAlarm = function (withSiren) { stopWatch(); return origFire(withSiren); };
   XA.actions.layer = function () {
     var p = XA.$('#mapModePop'), r = XA.$('#riskPopover');
     if (r) r.classList.remove('open');
