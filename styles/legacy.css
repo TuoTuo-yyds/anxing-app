@@ -1592,8 +1592,11 @@ html[data-scheme="light"] div.option-row{border-color:rgba(11,22,36,.13)}
 }
 html[data-scheme="light"] .ns-check:checked{background:#0a7a66;border-color:#0a7a66}
 html[data-scheme="light"] .route-start-share{color:#0a7a66;border-color:rgba(10,122,102,.55);background:rgba(10,122,102,.07)}
-html[data-scheme="light"] .score-ring[data-action="score-detail"] small{color:#0a7a66;border-color:rgba(10,122,102,.45);background:rgba(10,122,102,.08)}
+/* 浅色：标识保持中性资料标签，不与薄荷色按钮同色 */
+html[data-scheme="light"] .score-ring[data-action="score-detail"] small{color:#3d4f64;border-color:rgba(11,22,36,.18);background:#eef2f7;box-shadow:0 3px 10px rgba(11,22,36,.12)}
 html[data-scheme="light"] .score-ring[data-action="score-detail"]::after{border-color:#e5ebf2}
+/* 给圆环下方的独立标识留出空间，避免它顶到卡片底边 */
+[data-screen="route"] .route-card{padding-bottom:30px}
 
 /* 安全分：从静态圆环改成明确的圆形按键（凸起、描边、按下反馈、角标提示） */
 .score-ring[data-action="score-detail"]{
@@ -1617,7 +1620,10 @@ html[data-scheme="light"] .score-ring[data-action="score-detail"]::after{border-
   background:var(--mint);color:#06251f;font-size:10px;font-weight:800;line-height:15px;text-align:center;
   border:2px solid #0d131e;box-shadow:0 2px 6px rgba(0,0,0,.4);
 }
+/* 分层：圆环是薄荷色发光按键，下方标识是独立的中性资料标签，两者留出明显间隙 */
 .score-ring[data-action="score-detail"] small{
-  color:var(--mint);border-color:rgba(127,240,212,.5);
-  background:rgba(127,240,212,.10);box-shadow:0 2px 8px rgba(0,0,0,.3);
+  bottom:-30px;padding:2px 6px;
+  color:var(--muted);border-color:var(--line);
+  background:rgba(9,15,24,.94);box-shadow:0 3px 10px rgba(0,0,0,.38);
+  letter-spacing:.02em;
 }
