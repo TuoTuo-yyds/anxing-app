@@ -303,3 +303,34 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;heigh
 .service-input-row .login-input{flex:1}
 .service-input-row .primary-btn{width:auto;height:48px;margin:0;padding:0 16px;flex:none}
 .logout-confirm-btn{display:block;width:100%;height:48px;border-radius:16px;background:linear-gradient(100deg,#ff8b82,#e64a3f);color:#fff;font-weight:700;font-size:13px;margin-top:14px;box-shadow:0 8px 22px rgba(230,74,63,.22)}
+
+/* 09 伴行页：三入口快捷卡（替代 AR 眼镜卡片，去掉冗余入口后保持视觉重心） */
+.quick-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 14px}
+.mode-tile{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  min-height:102px;padding:12px 10px;border-radius:16px;text-align:left;
+  border:1px solid var(--line);background:rgba(255,255,255,.035);
+  color:var(--text);position:relative;overflow:hidden;
+  transition:transform .16s ease,border-color .2s,box-shadow .2s;
+}
+.mode-tile::after{
+  content:"";position:absolute;right:-18px;bottom:-22px;width:72px;height:72px;
+  border-radius:50%;opacity:.18;pointer-events:none;
+}
+.mode-tile .mode-ico{width:30px;height:30px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center}
+.mode-tile .mode-ico .ico{width:16px;height:16px}
+.mode-tile b{font-size:12px;font-weight:700;line-height:1.2}
+.mode-tile small{font-size:9px;color:var(--muted);white-space:nowrap}
+.mode-tile:hover{border-color:rgba(127,240,212,.35);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.mode-tile:active{transform:scale(.97)}
+.mode-roam{background:linear-gradient(150deg,rgba(127,240,212,.14),rgba(255,255,255,.02))}
+.mode-roam .mode-ico{background:rgba(127,240,212,.16);color:var(--mint)}
+.mode-roam::after{background:rgba(127,240,212,.22)}
+.mode-like{background:linear-gradient(150deg,rgba(255,146,146,.13),rgba(255,255,255,.02))}
+.mode-like .mode-ico{background:rgba(255,146,146,.15);color:#ffb0b0}
+.mode-like::after{background:rgba(255,146,146,.18)}
+.mode-list{background:linear-gradient(150deg,rgba(150,170,255,.13),rgba(255,255,255,.02))}
+.mode-list .mode-ico{background:rgba(150,170,255,.15);color:#b9c6ff}
+.mode-list::after{background:rgba(150,170,255,.18)}
+html[data-scheme="light"] .mode-tile{background:#e9eef5;border-color:rgba(11,22,36,.14)}
+html[data-scheme="light"] .mode-tile small{color:#3d4f64}

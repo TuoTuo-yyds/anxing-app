@@ -2,13 +2,22 @@ XA_SCREENS.entertainment = `
 <section class="screen scroll-screen" data-screen="entertainment">
   <header class="page-head flat">
     <div class="head-title left"><h2 data-i18n="entertainment">伴行</h2><small data-i18n="entertainmentSub">夜路很长，让声音陪你走</small></div>
-    <button class="icon-btn" data-action="ar-entry">${ic('glasses')}</button>
   </header>
-  <button class="glasses-card glass" data-action="ar-entry">
-    <span class="g-logo">${ic('glasses')}</span>
-    <span><b>安星 AR 眼镜</b><small><i class="online-dot"></i>已连接 · 电量 82%</small></span>
-    <span class="g-modes">眼镜端 歌词 ${ic('chevron')}</span>
-  </button>
+
+  <div class="quick-modes">
+    <button class="mode-tile mode-roam" data-action="roam-mode">
+      <span class="mode-ico">${ic('navigation')}</span>
+      <b>漫游模式</b><small>不设目的地</small>
+    </button>
+    <button class="mode-tile mode-like" data-action="my-likes">
+      <span class="mode-ico">${ic('heart')}</span>
+      <b>我的喜欢</b><small>收藏的声音</small>
+    </button>
+    <button class="mode-tile mode-list" data-action="open-playlist" data-playlist="night">
+      <span class="mode-ico">${ic('music')}</span>
+      <b>伴行歌单</b><small>3 首 · 夜路</small>
+    </button>
+  </div>
 
   <div class="player-card glass">
     <div class="player-top"><span class="playing-tag" id="playingTag">${ic('music')} <span id="playingTagText">未播放</span></span><span class="hires">HI-RES</span></div>
@@ -26,14 +35,7 @@ XA_SCREENS.entertainment = `
       <button class="vol-btn" data-action="volume">${ic('volume')}</button>
     </div>
     <div class="volume-row" id="volumeRow"><span>音量</span><input type="range" min="0" max="100" value="60" id="volumeSlider"></div>
-    <div class="player-foot"><span class="synced-dot" id="syncDot"></span><span id="syncLabel">歌词已同步到眼镜</span> <button data-action="lyric-sync" class="sync-btn">已开启</button></div>
   </div>
-
-  <button class="bs-entry" data-action="open-bottom-sheet">
-    <span class="bs-entry-ico">${ic('layers')}</span>
-    <span class="bs-entry-txt"><b>沉浸伴行 · 底部上拉面板</b><small>视频 / 音乐 · 双锚点手势 · SOS 常驻</small></span>
-    ${ic('chevron', 'go')}
-  </button>
 
   <div class="section-title"><h3 data-i18n="audioBook">伴行听书</h3><small data-i18n="bookSubtitle">接入番茄小说开放能力，APP 内沉浸式听书，不离开安星</small></div>
   <div class="fanqie-account glass">

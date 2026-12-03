@@ -332,6 +332,10 @@ XA.renderFanqieBooks = function () {
   var grid = XA.$('#fanqieBookGrid');
   if (!grid) return;
   var mine = XA.bookTab === 'favorites';
+  /* tab 选中态必须先同步：空书架分支会提前 return，放在末尾会导致高亮停留在「番茄精选」 */
+  XA.$$('[data-action="book-tab"]').forEach(function (el) {
+    el.classList.toggle('active', el.dataset.tabType === XA.bookTab);
+  });
   var list = mine ? (XA.fanqieBooks || []) : XA.bookOrder.map(function (i) { return XA.books[i]; }).filter(Boolean);
   XA._bookFeed = list;
   if (!list.length) {
@@ -347,9 +351,6 @@ XA.renderFanqieBooks = function () {
       '<span class="bk-info"><b>' + fqEsc(b.title) + '</b><small>' + fqEsc(b.tags || b.author || '') + '</small></span>' +
       '<span class="bk-badge' + (mine ? ' mine' : '') + '">' + (mine ? XA.t('fanqieCustom') : XA.t('fanqieFeatured')) + '</span></button>';
   }).join('');
-  XA.$$('[data-action="book-tab"]').forEach(function (el) {
-    el.classList.toggle('active', el.dataset.tabType === XA.bookTab);
-  });
 };
 XA.refreshFeaturedBooks = function () {
   XA.bookOrder = XA.books.map(function (_, i) { return i; });
@@ -2145,5 +2146,26 @@ if (!window.XA_DEFER_INIT) XA.init();
     if (XA.route !== letter && XA.selectRoute) XA.selectRoute(letter);
     XA.route = letter;
     openContactPicker(letter);
+  };
+
+  /* 伴行页三个快捷入口：不承诺未实现的 AR / 自动漫游能力，状态如实标注 */
+  XA.actions['roam-mode'] = function () {
+    XA.openSheet(
+      '<h3>漫游模式</h3>' +
+      '<div class="sheet-sub">不设目的地，跟着声音走</div>' +
+      '<dl class="poi-facts">' +
+        '<div class="poi-fact"><dt>玩法</dt><dd>不规划终点，用下方播放器随机播放伴行歌单 / 听书</dd></div>' +
+        '<div class="poi-fact"><dt>安全</dt><dd>底部「求救」始终可用，不改变导航与守护设置</dd></div>' +
+        '<div class="poi-fact"><dt>当前状态</dt><dd>概念演示 · 播放请直接使用下方播放器</dd></div>' +
+      '</dl>' +
+      '<button class="primary-btn" data-close="1">知道了</button>'
+    );
+  };
+  XA.actions['my-likes'] = function () {
+    XA.bookTab = 'favorites';
+    if (XA.renderFanqieBooks) XA.renderFanqieBooks();
+    var grid = XA.$('#fanqieBookGrid');
+    if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    XA.toast('已切换到我的书架 · 收藏的内容在这里');
   };
 })();
