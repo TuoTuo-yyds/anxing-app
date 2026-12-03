@@ -7,7 +7,7 @@ XA_SCREENS.entertainment = `
   <div class="quick-modes">
     <button class="mode-tile mode-roam" data-action="roam-mode">
       <span class="mode-ico">${ic('navigation')}</span>
-      <b>漫游模式</b><small>不设目的地</small>
+      <b>漫游模式</b><small>随机播放</small>
     </button>
     <button class="mode-tile mode-like" data-action="my-likes">
       <span class="mode-ico">${ic('heart')}</span>
