@@ -450,7 +450,8 @@ html:not([data-scheme="light"]) .nav-map::after{background:linear-gradient(180de
 .vip-plan b{font-size:13px;color:var(--text)}
 .vip-plan small{font-size:10px;color:var(--dim)}
 .vip-plan em{font-style:normal;font-size:17px;font-weight:800;color:var(--amber)}
-.vip-card{display:flex;align-items:center;gap:11px;width:calc(100% - 36px);margin:14px 18px 0;padding:13px;border-radius:17px;text-align:left;
+/* 父容器已有 --safe 内边距，这里不再二次缩进，与 profile-card / stats-row / menu-group 同宽 */
+.vip-card{display:flex;align-items:center;gap:11px;width:100%;margin:14px 0 0;padding:13px;border-radius:17px;text-align:left;
   background:linear-gradient(105deg,rgba(255,196,107,.16),rgba(255,196,107,.04));border:1px solid rgba(255,196,107,.32)}
 .vip-card.active{background:linear-gradient(105deg,rgba(127,240,212,.16),rgba(127,240,212,.04));border-color:rgba(127,240,212,.35)}
 .vip-crown{width:38px;height:38px;border-radius:12px;background:rgba(255,196,107,.18);color:var(--amber);display:flex;align-items:center;justify-content:center;flex:none}
