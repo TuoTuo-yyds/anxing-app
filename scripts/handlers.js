@@ -1573,11 +1573,33 @@ XA.bindPageEvents = function () {
 
   var PLANS = { month: ['月包', '¥12', '适合临时夜行'], quarter: ['季包', '¥30', '省 ¥6 · 最受欢迎'], year: ['年包', '¥98', '省 ¥46 · 长期守护'] };
   var SKUS = [
-    { id: 'ar', name: '安星 AR 眼镜 XA-0281', desc: '3D 导航 · 夜视增强 · 开放式音频', price: '¥1,299', icon: 'glasses', tag: '品牌旗舰', grad: 'linear-gradient(135deg,#1c2b4a,#0e1626)', specs: ['曜石黑', '月光银', '星蓝限定'] },
-    { id: 'alarm', name: '随行声光报警器', desc: '120dB · 一键鸣响 · 可挂背包', price: '¥199', icon: 'siren', tag: '热销', grad: 'linear-gradient(135deg,#4a1c22,#26090d)', specs: ['标准版', '挂绳套装'] },
-    { id: 'light', name: '夜行强光手电', desc: 'IPX7 防水 · 爆闪求救模式', price: '¥129', icon: 'moon', tag: '新品', grad: 'linear-gradient(135deg,#463a17,#221b09)', specs: ['标准版', '礼盒版'] },
-    { id: 'spray', name: '个人防护喷雾', desc: '合规便携 · 含防误触锁扣', price: '¥89', icon: 'shield', tag: '防护', grad: 'linear-gradient(135deg,#173a2e,#0a1f18)', specs: ['单支装', '双支装'] }
+    { id: 'ar', name: '安星 AR 眼镜 XA-0281', desc: '3D 导航 · 夜视增强 · 开放式音频', price: '¥1,299', icon: 'glasses', tag: '品牌旗舰', art: 'glasses', c1: '#3a5a9a', c2: '#12203c', specs: ['曜石黑', '月光银', '星蓝限定'] },
+    { id: 'alarm', name: '随行声光报警器', desc: '120dB · 一键鸣响 · 可挂背包', price: '¥199', icon: 'siren', tag: '热销', art: 'siren', c1: '#a84343', c2: '#37151b', specs: ['标准版', '挂绳套装'] },
+    { id: 'light', name: '夜行强光手电', desc: 'IPX7 防水 · 爆闪求救模式', price: '¥129', icon: 'moon', tag: '新品', art: 'light', c1: '#a88432', c2: '#31270d', specs: ['标准版', '礼盒版'] },
+    { id: 'spray', name: '个人防护喷雾', desc: '合规便携 · 含防误触锁扣', price: '¥89', icon: 'shield', tag: '防护', art: 'spray', c1: '#2f8b6b', c2: '#0c2a20', specs: ['单支装', '双支装'] },
+    { id: 'bag', name: '反光夜行双肩包', desc: '360° 反光条 · 隐藏 SOS 按钮', price: '¥169', icon: 'users', tag: '实用', art: 'bag', c1: '#5a6c9e', c2: '#1c2440', specs: ['石墨黑', '星夜蓝'] },
+    { id: 'battery', name: '磁吸应急充电宝', desc: '10000mAh · 夜间应急照明', price: '¥149', icon: 'plus', tag: '热销', art: 'battery', c1: '#9a6a3c', c2: '#35210f', specs: ['标准版', '带线版'] },
+    { id: 'vest', name: '高可视反光背心', desc: '夜间高危路段可见距离提升', price: '¥59', icon: 'shield', tag: '防护', art: 'vest', c1: '#9b8a2f', c2: '#2d2608', specs: ['均码', '加大码'] },
+    { id: 'camera', name: '夜行者记录仪', desc: '1080P 夜视 · 一键留存证据', price: '¥259', icon: 'lock', tag: '新品', art: 'camera', c1: '#4b7d8c', c2: '#102c35', specs: ['标准版', '32G 套装'] }
   ];
+  /* 概念商品插画：每件商品独立图案 + 独立渐变，风格统一、离线可用 */
+  function productArt(s) {
+    var arts = {
+      glasses: '<circle cx="38" cy="62" r="16"/><circle cx="82" cy="62" r="16"/><path d="M54 60q6-8 12 0M22 56l-8-8M98 56l8-8"/>',
+      siren: '<path d="M42 84h36l-5-30H47zM60 54V34M43 34h34"/><path d="M34 90h52"/>',
+      light: '<path d="M50 46h20v40H50zM50 46l-8-12h36l-8 12M44 88h32"/>',
+      spray: '<path d="M50 50h20v40H50zM57 50V38h6v12M52 38h16"/><path d="M44 92h32"/>',
+      bag: '<rect x="34" y="46" width="52" height="46" rx="9"/><path d="M48 46v-8a12 12 0 0 1 24 0v8M34 68h52"/>',
+      battery: '<rect x="34" y="36" width="52" height="54" rx="9"/><rect x="52" y="28" width="16" height="8" rx="2"/><path d="M64 48l-12 20h12l-6 18"/>',
+      vest: '<path d="M46 30h28l14 14-8 14-6-6v38H46V52l-6 6-8-14z"/><path d="M46 52h28"/>',
+      camera: '<rect x="28" y="44" width="64" height="38" rx="8"/><circle cx="60" cy="63" r="12"/><path d="M42 44l6-8h24l6 8"/>'
+    };
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + s.c1 + '"/><stop offset="1" stop-color="' + s.c2 + '"/></linearGradient></defs>' +
+      '<rect width="120" height="120" rx="26" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".9">' + (arts[s.art] || arts.spray) + '</g></svg>';
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
   var BUDDY_POOL = [
     { name: '林晚', time: '21:30', roads: ['栗庙路', '藏龙大道', '光谷大道'], dest: '藏龙东街地铁站', note: '夜行 3 年 · 已实名' },
     { name: '阿哲', time: '22:00', roads: ['藏龙大道', '夜宵街'], dest: '藏龙东街地铁站', note: 'AR 眼镜体验官 · 已实名' },
@@ -1655,7 +1677,240 @@ XA.bindPageEvents = function () {
       }).join('');
     }
     XA.renderVip();
+    renderCmFeed(); renderCmFriends(); renderCmReqs();
+    var pg = XA.$('#cmPanelGoods'); if (pg) pg.innerHTML = cmGoodsHtml();
+    var gg = XA.$('#cmGoods'); if (gg) gg.innerHTML = cmGoodsHtml();
+    cmLoadRemote();
     if (XA.paintCommunityTab) XA.paintCommunityTab();
+  };
+
+  /* ===== 社区面板：夜行记帖子流 / 安心商城商品 / 我的好友关系 ===== */
+  var CM_POSTS = 'anxing_cm_posts', CM_FRIENDS = 'anxing_cm_friends',
+      CM_REQS = 'anxing_cm_requests', CM_LIKES = 'anxing_cm_likes';
+  var cmRemotePosts = [], cmRemoteFriends = [], cmRemoteLoaded = false;
+  function cmLoad(k, dft) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : dft; } catch (e) { return dft; } }
+  function cmSave(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function cmAgo(ts) {
+    var s = Math.floor((Date.now() - Number(new Date(ts))) / 1000);
+    if (s < 0) return '刚刚';
+    if (s < 60) return '刚刚';
+    if (s < 3600) return Math.floor(s / 60) + ' 分钟前';
+    if (s < 86400) return Math.floor(s / 3600) + ' 小时前';
+    return new Date(ts).toLocaleDateString('zh-CN');
+  }
+  function cmDemoPosts() {
+    var now = Date.now();
+    return [
+      { id: 'demo3', author: '夜行小林', content: '昨晚走栗庙路到藏龙东街，有一段没有路灯，手机手电根本照不清路牌。希望安星在地图上标出「夜间无照明路段」，出发前就能看到。', road: '栗庙路 → 藏龙东街', created_at: now - 3600000, likes: 12, demo: true },
+      { id: 'demo2', author: '阿哲', content: '建议给夜行记加个「功能许愿」标签，大家把想要的功能写出来：路口红绿灯倒计时同步、异常事件一键上报、地图上直接打点。', road: '光谷大道', created_at: now - 7200000, likes: 8, demo: true },
+      { id: 'demo1', author: '晚晚', content: '在汤逊湖边夜跑发现观景台附近有段不是人行道，导航却直接导上去了。希望地图上能标「夜间不宜步行」的提示。', road: '汤逊湖绿道', created_at: now - 86400000, likes: 21, demo: true }
+    ];
+  }
+  function cmPosts() {
+    var local = cmLoad(CM_POSTS, []).map(function (p) { p.mine = true; return p; });
+    return cmRemotePosts.concat(local).sort(function (a, b) {
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+  }
+  function cmAvatar(name, color) {
+    return '<span class="cm-post-avatar"' + (color ? ' style="background:' + esc(color) + '26;color:' + esc(color) + '"' : '') + '>' + esc(String(name || '安').slice(0, 1)) + '</span>';
+  }
+  function renderCmFeed() {
+    var box = XA.$('#cmFeedList'); if (!box) return;
+    var list = cmPosts(), liked = cmLoad(CM_LIKES, {});
+    /* 未登录时保留演示帖作为「别人发的内容」，自己发的按时间排在最前 */
+    if (!cmRemotePosts.length) list = list.concat(cmDemoPosts()).sort(function (a, b) {
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+    box.innerHTML = list.map(function (p) {
+      var mine = p.mine || (XA_SOCIAL && XA_SOCIAL.me && p.author_id === XA_SOCIAL.me.id);
+      var imgs = (p.image_urls || []).map(function (u) {
+        return '<img class="cm-post-img" src="' + esc(u) + '" alt="帖子配图">';
+      }).join('');
+      var likeCount = (p.likes && p.likes.length) || p.likes || 0;
+      return '<article class="cm-post" data-post="' + esc(p.id) + '">' +
+        '<div class="cm-post-head">' + cmAvatar(p.author, p.author_color) +
+        '<div class="cm-post-meta"><b>' + esc(p.author || '安星用户') + (mine ? '<em class="cm-mine">我</em>' : '') + '</b>' +
+        '<small>' + cmAgo(p.created_at) + (p.road ? ' · ' + esc(p.road) : '') + (p.demo ? ' · 演示内容' : '') + '</small></div>' +
+        (mine && String(p.id).indexOf('demo') !== 0 ? '<button class="cm-post-del" data-action="cm-del-post" data-id="' + esc(p.id) + '">删除</button>' : '') +
+        '</div><p class="cm-post-text">' + esc(p.content) + '</p>' +
+        (imgs ? '<div class="cm-post-imgs">' + imgs + '</div>' : '') +
+        '<div class="cm-post-bar">' +
+          '<button data-action="cm-like" data-id="' + esc(p.id) + '" class="' + (liked[p.id] ? 'on' : '') + '">' + (liked[p.id] ? '♥' : '♡') + ' ' + likeCount + '</button>' +
+          '<button data-action="cm-comment" data-id="' + esc(p.id) + '">💬 ' + ((p.comments && p.comments.length) || p.cmts || 0) + '</button>' +
+        '</div></article>';
+    }).join('');
+  }
+  XA.actions['cm-compose'] = function () {
+    var logged = !!(XA_SOCIAL && XA_SOCIAL.me);
+    XA.openSheet(
+      '<h3>写一条夜行记</h3>' +
+      '<div class="sheet-sub">' + (logged ? '发布后大家都能看到 · 最新帖子排在最前' : '尚未登录社交账号 · 帖子仅保存在本机，登录后可与大家同步') + '</div>' +
+      '<div class="form-row"><textarea id="cmComposeText" rows="5" maxlength="500" placeholder="写下走过的夜路、发现的问题，或希望安星加的功能、地图上的标记…"></textarea></div>' +
+      '<div class="form-row"><label>路段（选填）</label><input id="cmComposeRoad" maxlength="40" placeholder="如：藏龙东街 → 美院南门"></div>' +
+      '<div class="cm-compose-foot"><label class="cm-attach">+ 配图<input type="file" id="cmComposeImg" accept="image/*" hidden></label>' +
+      '<button class="primary-btn cm-publish" data-action="cm-publish">发布</button></div>'
+    );
+  };
+  XA.actions['cm-publish'] = function () {
+    var t = XA.$('#cmComposeText'), r = XA.$('#cmComposeRoad'), f = XA.$('#cmComposeImg');
+    var text = (t && t.value || '').trim();
+    if (!text) { XA.toast('写点内容再发布', 'warn'); return; }
+    var post = {
+      id: 'local-' + Date.now(), author: (XA_SOCIAL && XA_SOCIAL.me && XA_SOCIAL.me.nickname) || '我',
+      content: text, road: (r && r.value || '').trim(), created_at: new Date().toISOString(), likes: 0, cmts: 0, mine: true
+    };
+    function finish(images) {
+      post.image_urls = images || [];
+      var arr = cmLoad(CM_POSTS, []); arr.push(post); cmSave(CM_POSTS, arr);
+      XA.closeModal(); renderCmFeed(); XA.toast('已发布 · 你的帖子排在最上面', 'success');
+    }
+    var file = f && f.files && f.files[0];
+    if (!file) { finish([]); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var url = String(reader.result);
+      if (url.length > 900000) { XA.toast('图片过大 · 仅保存了文字内容', 'warn'); finish([]); return; }
+      finish([url]);
+    };
+    reader.onerror = function () { XA.toast('图片读取失败 · 仅保存了文字内容', 'warn'); finish([]); };
+    reader.readAsDataURL(file);
+  };
+  XA.actions['cm-del-post'] = function (el) {
+    var id = el && el.dataset && el.dataset.id; if (!id) return;
+    cmSave(CM_POSTS, cmLoad(CM_POSTS, []).filter(function (p) { return p.id !== id; }));
+    renderCmFeed(); XA.toast('已删除你的帖子', 'info');
+  };
+  XA.actions['cm-like'] = function (el) {
+    var id = el && el.dataset && el.dataset.id; if (!id) return;
+    var liked = cmLoad(CM_LIKES, {}); liked[id] = !liked[id]; cmSave(CM_LIKES, liked);
+    renderCmFeed();
+  };
+  XA.actions['cm-comment'] = function (el) {
+    var id = el && el.dataset && el.dataset.id; if (!id) return;
+    XA.openSheet('<h3>评论夜行记</h3><div class="form-row"><textarea id="cmCommentText" rows="3" maxlength="200" placeholder="说点什么…"></textarea></div>' +
+      '<button class="primary-btn" data-action="cm-comment-send" data-id="' + esc(id) + '">发送</button>');
+  };
+  XA.actions['cm-comment-send'] = function (el) {
+    var id = el && el.dataset && el.dataset.id, input = XA.$('#cmCommentText');
+    var text = (input && input.value || '').trim();
+    if (!text) { XA.toast('先写点评论内容', 'warn'); return; }
+    var all = cmLoad(CM_POSTS, []), p = all.filter(function (x) { return x.id === id; })[0];
+    if (p) { p.cmts = (p.cmts || 0) + 1; cmSave(CM_POSTS, all); }
+    XA.closeModal(); renderCmFeed(); XA.toast('评论已发布（本机）', 'success');
+  };
+
+  function cmGoodsHtml() {
+    return SKUS.map(function (s) {
+      return '<button class="cm-good" data-action="shop-buy" data-sku="' + s.id + '">' +
+        '<span class="cm-good-tag">' + s.tag + '</span>' +
+        '<img class="cm-good-ico cm-good-img" src="' + productArt(s) + '" alt="' + esc(s.name) + '产品图">' +
+        '<b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' +
+        '<span class="cm-good-price">' + s.price + '<em>单独付费</em></span></button>';
+    }).join('');
+  }
+
+  function cmDemoFriends() {
+    return [
+      { id: 'f-demo1', name: '林晚', phone: '178****0721', color: '#7ff0d4', demo: true },
+      { id: 'f-demo2', name: '阿哲', phone: '139****3311', color: '#ffc46b', demo: true }
+    ];
+  }
+  function cmDemoReqs() {
+    return [{ id: 'r-demo1', name: '小满', phone: '137****2210', from: 'demo', color: '#8fb8ff', demo: true }];
+  }
+  function renderCmFriends() {
+    var box = XA.$('#cmPanelFriendList'); if (!box) return;
+    var saved = cmLoad(CM_FRIENDS, null);
+    var list = saved !== null ? saved : (cmRemoteFriends.length ? cmRemoteFriends : cmDemoFriends());
+    box.innerHTML = list.map(function (f) {
+      return '<div class="cm-friend">' + cmAvatar(f.name, f.color) +
+        '<span><b>' + esc(f.name) + '</b><small>' + esc(f.phone) + (f.demo ? ' · 演示' : '') + '</small></span>' +
+        '<em>已互加</em></div>';
+    }).join('') || '<div class="cm-empty">还没有好友 · 去「加好友」搜索对方手机号</div>';
+  }
+  function renderCmReqs() {
+    var box = XA.$('#cmPanelReqList'); if (!box) return;
+    var saved = cmLoad(CM_REQS, null);
+    var list = saved !== null ? saved : cmDemoReqs();
+    var incoming = list.filter(function (r) { return r.from !== 'me'; });
+    var outgoing = list.filter(function (r) { return r.from === 'me'; });
+    var html = incoming.map(function (r) {
+      return '<div class="cm-req">' + cmAvatar(r.name, r.color) +
+        '<span><b>' + esc(r.name) + '</b><small>' + esc(r.phone) + ' 想加你好友' + (r.demo ? ' · 演示' : '') + '</small></span>' +
+        '<button data-action="cm-req-accept" data-id="' + esc(r.id) + '">同意</button>' +
+        '<button data-action="cm-req-reject" data-id="' + esc(r.id) + '">忽略</button></div>';
+    }).join('');
+    html += outgoing.map(function (r) {
+      return '<div class="cm-req cm-req-out">' + cmAvatar(r.name, r.color) +
+        '<span><b>' + esc(r.name) + '</b><small>已请求添加 · 等待对方同意</small></span><em>等待中</em></div>';
+    }).join('');
+    box.innerHTML = html || '<div class="cm-empty">暂无好友请求</div>';
+  }
+  function cmLoadRemote() {
+    if (!XA_SOCIAL || !XA_SOCIAL.me || cmRemoteLoaded) return;
+    cmRemoteLoaded = true;
+    if (XA_SOCIAL.fetchPosts) XA_SOCIAL.fetchPosts().then(function (list) {
+      cmRemotePosts = list || []; renderCmFeed();
+    });
+    if (XA_SOCIAL.fetchFriends) XA_SOCIAL.fetchFriends().then(function (list) {
+      cmRemoteFriends = (list || []).map(function (f) {
+        return { id: f.peer.id, name: f.peer.nickname, phone: f.peer.phone, color: f.peer.avatar_color };
+      });
+      renderCmFriends();
+    });
+  }
+  XA.actions['cm-subtab'] = function (el) {
+    var key = el && el.dataset && el.dataset.cmSubtab; if (!key) return;
+    XA.$$('[data-cm-subtab]').forEach(function (b) { b.classList.toggle('active', b.dataset.cmSubtab === key); });
+    XA.$$('[data-cm-subpanel]').forEach(function (p) { p.classList.toggle('active', p.dataset.cmSubpanel === key); });
+  };
+  XA.actions['cm-add-search'] = function () {
+    var input = XA.$('#cmAddPhone'); if (!input) return;
+    var phone = input.value.replace(/\D/g, '');
+    if (!/^1\d{10}$/.test(phone)) { XA.toast('请输入对方完整手机号', 'warn'); return; }
+    var sb = XA_SOCIAL && XA_SOCIAL.sb && XA_SOCIAL.sb(), me = XA_SOCIAL && XA_SOCIAL.me;
+    if (sb && me) {
+      sb.from('profiles').select('id,phone,nickname,avatar_color').eq('phone', phone).then(function (r) {
+        var p = (r.data || [])[0];
+        if (!p) { XA.toast('该手机号还没有注册安星社交账号', 'warn'); return; }
+        if (p.id === me.id) { XA.toast('不能加自己为好友', 'warn'); return; }
+        sb.from('friend_requests').insert({ from_id: me.id, to_id: p.id }).then(function (r2) {
+          if (r2.error) { XA.toast('请求失败：' + r2.error.message, 'warn'); return; }
+          var out = XA.$('#cmAddResult');
+          if (out) out.innerHTML = '<div class="cm-req">' + cmAvatar(p.nickname, p.avatar_color) +
+            '<span><b>' + esc(p.nickname) + '</b><small>已发送好友请求 · 等待对方同意</small></span></div>';
+          XA.toast('已发送好友请求 · 等对方同意', 'success');
+        });
+      });
+      return;
+    }
+    var reqs = cmLoad(CM_REQS, null); if (reqs === null) reqs = cmDemoReqs();
+    reqs.push({ id: 'r-local-' + Date.now(), name: '用户 ' + phone.slice(-4), phone: phone, color: '#ff9aa8', from: 'me' });
+    cmSave(CM_REQS, reqs);
+    renderCmReqs();
+    var box = XA.$('#cmAddResult');
+    if (box) box.innerHTML = '<div class="cm-req cm-req-out">' + cmAvatar('?') +
+      '<span><b>用户 ' + esc(phone.slice(-4)) + '</b><small>已发送好友请求（本机演示）· 等待对方同意</small></span><em>等待中</em></div>';
+    XA.toast('已发送好友请求（本机演示）', 'success');
+  };
+  XA.actions['cm-req-accept'] = function (el) {
+    var id = el && el.dataset && el.dataset.id; if (!id) return;
+    var reqs = cmLoad(CM_REQS, null); if (reqs === null) reqs = cmDemoReqs();
+    var r = reqs.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+    var friends = cmLoad(CM_FRIENDS, null); if (friends === null) friends = cmDemoFriends();
+    if (!friends.some(function (f) { return f.name === r.name; })) {
+      friends.push({ id: 'f-' + Date.now(), name: r.name, phone: r.phone, color: r.color || '#7ff0d4', demo: r.demo });
+    }
+    cmSave(CM_FRIENDS, friends);
+    cmSave(CM_REQS, reqs.filter(function (x) { return x.id !== id; }));
+    renderCmFriends(); renderCmReqs(); XA.toast('已成为好友 · 对方同意后可聊天', 'success');
+  };
+  XA.actions['cm-req-reject'] = function (el) {
+    var id = el && el.dataset && el.dataset.id; if (!id) return;
+    var reqs = cmLoad(CM_REQS, null); if (reqs === null) reqs = cmDemoReqs();
+    cmSave(CM_REQS, reqs.filter(function (x) { return x.id !== id; }));
+    renderCmReqs(); XA.toast('已忽略好友请求', 'info');
   };
 
   /* 社区：顶部四色 tab 只切换下方内容面板（我的预约已并入安心搭） */

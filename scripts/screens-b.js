@@ -86,30 +86,38 @@ XA_SCREENS.community = `
 
   <div class="cm-panes">
     <section class="cm-pane active" data-cm-pane="night">
-      <div class="cm-zone">
-        <div class="cm-zone-head"><span class="cm-zone-title"><h3>夜行记</h3><small>真实用户 · 跨设备可见</small></span></div>
-        <p class="cm-zone-desc">写下你走过的夜路，真实的人在这里彼此照亮</p>
-        <button class="cm-primary" data-sc-goto="feed">进入夜行记 · 发帖 / 点赞 / 评论</button>
+      <div class="cm-feed-head">
+        <span>夜路见闻 · 功能建议 · 地图标记</span>
+        <button class="cm-compose-btn" data-action="cm-compose">${ic('plus')} 我要发帖</button>
       </div>
+      <div class="cm-feed-list" id="cmFeedList"></div>
     </section>
 
     <section class="cm-pane" data-cm-pane="shop">
-      <div class="cm-zone cm-zone-shop">
-        <div class="cm-zone-head"><span class="cm-zone-title"><h3>安心商城</h3><small>安心好物 · 品牌正品</small></span></div>
-        <div class="cm-benefit shop"><span>${ic('shield')}</span><div><b>正品保障 · 七天无理由退货</b><small>概念演示商城 · 不会产生真实订单或扣费</small></div></div>
-        <button class="cm-shop-entry" data-action="go-shop">
-          <span class="cm-shop-entry-ico">${ic('moon')}</span>
-          <span><b>进入安星商城</b><small>夜行装备与安全好物 · 独立页面</small></span>
-          ${ic('chevron')}
-        </button>
-      </div>
+      <div class="cm-benefit shop"><span>${ic('shield')}</span><div><b>正品保障 · 七天无理由退货</b><small>概念演示商城 · 不会产生真实订单或扣费</small></div></div>
+      <div class="cm-section-head"><h3>安心好物</h3><small>为夜行安全而生</small></div>
+      <div class="cm-goods" id="cmPanelGoods"></div>
+      <p class="cm-note">以上为概念演示商品，不会产生真实订单或扣费。</p>
     </section>
 
     <section class="cm-pane" data-cm-pane="friends">
-      <div class="cm-zone">
-        <div class="cm-zone-head"><span class="cm-zone-title"><h3>我的好友</h3><small>真实账号 · 真人聊天</small></span></div>
-        <p class="cm-zone-desc">手机号注册账号，搜号码加好友，一对一真实聊天</p>
-        <button class="cm-primary" data-sc-goto="friends">进入我的好友 · 加好友 / 聊天</button>
+      <div class="cm-subtabs">
+        <button class="cm-subtab active" data-action="cm-subtab" data-cm-subtab="list">我的好友</button>
+        <button class="cm-subtab" data-action="cm-subtab" data-cm-subtab="add">加好友</button>
+        <button class="cm-subtab" data-action="cm-subtab" data-cm-subtab="req">好友请求</button>
+      </div>
+      <div class="cm-subpanel active" data-cm-subpanel="list">
+        <div class="cm-friend-list" id="cmPanelFriendList"></div>
+      </div>
+      <div class="cm-subpanel" data-cm-subpanel="add">
+        <div class="cm-add-search">
+          <input id="cmAddPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="输入对方帐号或手机号搜索">
+          <button data-action="cm-add-search">搜索添加</button>
+        </div>
+        <div class="cm-add-result" id="cmAddResult"></div>
+      </div>
+      <div class="cm-subpanel" data-cm-subpanel="req">
+        <div class="cm-req-list" id="cmPanelReqList"></div>
       </div>
     </section>
 
