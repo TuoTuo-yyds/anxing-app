@@ -1655,6 +1655,27 @@ XA.bindPageEvents = function () {
       }).join('');
     }
     XA.renderVip();
+    if (XA.paintCommunityTab) XA.paintCommunityTab();
+  };
+
+  /* 社区：顶部四色 tab 只切换下方内容面板（我的预约已并入安心搭） */
+  XA.paintCommunityTab = function () {
+    var key = XA.cmTab || 'night';
+    XA.$$('[data-action="cm-tab"]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.cmTab === key);
+    });
+    XA.$$('[data-cm-pane]').forEach(function (p) {
+      p.classList.toggle('active', p.dataset.cmPane === key);
+    });
+  };
+  XA.actions['cm-tab'] = function (el) {
+    var key = el && el.dataset && el.dataset.cmTab;
+    if (!key) return;
+    XA.cmTab = key;
+    XA.paintCommunityTab();
+    if (XA.renderCommunity) XA.renderCommunity();
+    var scr = XA.$('[data-screen="community"]');
+    if (scr) scr.scrollTop = 0;
   };
 
   XA.actions['buddy-verify'] = function () {

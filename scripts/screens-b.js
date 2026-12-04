@@ -69,59 +69,63 @@ XA_SCREENS.community = `
     </header>
   </div>
 
-  <section class="cm-zone cm-zone-shop">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">01</span>
-      <span class="cm-zone-title"><h3>安星商城</h3><small>安心好物 · 品牌正品</small></span>
-    </div>
-    <button class="cm-shop-entry" data-action="go-shop">
-      <span class="cm-shop-entry-ico">${ic('moon')}</span>
-      <span><b>进入安星商城</b><small>夜行装备与安全好物 · 独立页面</small></span>
-      ${ic('chevron')}
+  <div class="cm-tabs" id="cmTabs">
+    <button class="cm-tab active" data-action="cm-tab" data-cm-tab="night" aria-label="夜行记">
+      <span class="cm-tab-ico">${ic('moon')}</span><b>夜行记</b>
     </button>
-  </section>
-  <div class="cm-zone-divider"></div>
+    <button class="cm-tab" data-action="cm-tab" data-cm-tab="shop" aria-label="安心商城">
+      <span class="cm-tab-ico">${ic('layers')}</span><b>安心商城</b>
+    </button>
+    <button class="cm-tab" data-action="cm-tab" data-cm-tab="friends" aria-label="我的好友">
+      <span class="cm-tab-ico">${ic('users')}</span><b>我的好友</b>
+    </button>
+    <button class="cm-tab" data-action="cm-tab" data-cm-tab="buddy" aria-label="安心搭">
+      <span class="cm-tab-ico">${ic('route')}</span><b>安心搭</b>
+    </button>
+  </div>
 
-  <section class="cm-zone">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">02</span>
-      <span class="cm-zone-title"><h3>夜行记</h3><small>真实用户 · 跨设备可见</small></span>
-    </div>
-    <p class="cm-zone-desc">写下你走过的夜路，真实的人在这里彼此照亮</p>
-    <button class="cm-primary" data-sc-goto="feed">进入夜行记 · 发帖 / 点赞 / 评论</button>
-  </section>
-  <div class="cm-zone-divider"></div>
+  <div class="cm-panes">
+    <section class="cm-pane active" data-cm-pane="night">
+      <div class="cm-zone">
+        <div class="cm-zone-head"><span class="cm-zone-title"><h3>夜行记</h3><small>真实用户 · 跨设备可见</small></span></div>
+        <p class="cm-zone-desc">写下你走过的夜路，真实的人在这里彼此照亮</p>
+        <button class="cm-primary" data-sc-goto="feed">进入夜行记 · 发帖 / 点赞 / 评论</button>
+      </div>
+    </section>
 
-  <section class="cm-zone">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">03</span>
-      <span class="cm-zone-title"><h3>我的好友</h3><small>真实账号 · 真人聊天</small></span>
-    </div>
-    <p class="cm-zone-desc">手机号注册账号，搜号码加好友，一对一真实聊天</p>
-    <button class="cm-primary" data-sc-goto="friends">进入我的好友 · 加好友 / 聊天</button>
-  </section>
-  <div class="cm-zone-divider"></div>
+    <section class="cm-pane" data-cm-pane="shop">
+      <div class="cm-zone cm-zone-shop">
+        <div class="cm-zone-head"><span class="cm-zone-title"><h3>安心商城</h3><small>安心好物 · 品牌正品</small></span></div>
+        <div class="cm-benefit shop"><span>${ic('shield')}</span><div><b>正品保障 · 七天无理由退货</b><small>概念演示商城 · 不会产生真实订单或扣费</small></div></div>
+        <button class="cm-shop-entry" data-action="go-shop">
+          <span class="cm-shop-entry-ico">${ic('moon')}</span>
+          <span><b>进入安星商城</b><small>夜行装备与安全好物 · 独立页面</small></span>
+          ${ic('chevron')}
+        </button>
+      </div>
+    </section>
 
-  <section class="cm-zone cm-zone-buddy" id="cmBuddy">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">04</span>
-      <span class="cm-zone-title"><h3>安心搭</h3><small id="cmQuota">免费体验 3 次</small></span>
-    </div>
-    <p class="cm-zone-desc">找夜路搭子，发布同行预约 · 提前预约，不是即时匹配</p>
-    <div id="cmVerify"></div>
-    <div class="cm-benefit"><span>${ic('shield')}</span><div><b>同路段 AI 匹配</b><small>匹配与你途经同一段路线的人，起点与终点不必完全一致</small></div></div>
-    <button class="cm-primary" data-action="buddy-publish">${ic('plus')} 发布夜路同行预约</button>
-  </section>
-  <div class="cm-zone-divider"></div>
+    <section class="cm-pane" data-cm-pane="friends">
+      <div class="cm-zone">
+        <div class="cm-zone-head"><span class="cm-zone-title"><h3>我的好友</h3><small>真实账号 · 真人聊天</small></span></div>
+        <p class="cm-zone-desc">手机号注册账号，搜号码加好友，一对一真实聊天</p>
+        <button class="cm-primary" data-sc-goto="friends">进入我的好友 · 加好友 / 聊天</button>
+      </div>
+    </section>
 
-  <section class="cm-zone cm-zone-res">
-    <div class="cm-zone-head">
-      <span class="cm-zone-no">05</span>
-      <span class="cm-zone-title"><h3>我的预约</h3><small>可查看 AI 匹配结果</small></span>
-    </div>
-    <div id="cmReservations"></div>
-    <p class="cm-note">导航、听歌、听书等基础伴行功能永久免费 · 找搭子含 <b>3 次免费体验</b>，用完后纳入 VIP 增值权益</p>
-  </section>
+    <section class="cm-pane" data-cm-pane="buddy">
+      <div class="cm-zone cm-zone-buddy" id="cmBuddy">
+        <div class="cm-zone-head"><span class="cm-zone-title"><h3>安心搭</h3><small id="cmQuota">免费体验 3 次</small></span></div>
+        <p class="cm-zone-desc">找夜路搭子，发布同行预约 · 提前预约，不是即时匹配</p>
+        <div id="cmVerify"></div>
+        <div class="cm-benefit"><span>${ic('shield')}</span><div><b>同路段 AI 匹配</b><small>匹配与你途经同一段路线的人，起点与终点不必完全一致</small></div></div>
+        <button class="cm-primary" data-action="buddy-publish">${ic('plus')} 发布夜路同行预约</button>
+        <div class="cm-sub-head"><h4>我的预约</h4><small>可查看 AI 匹配结果</small></div>
+        <div id="cmReservations"></div>
+        <p class="cm-note">导航、听歌、听书等基础伴行功能永久免费 · 找搭子含 <b>3 次免费体验</b>，用完后纳入 VIP 增值权益</p>
+      </div>
+    </section>
+  </div>
 </section>`;
 
 XA_SCREENS.buddyProfile = `
