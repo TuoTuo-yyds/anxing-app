@@ -422,8 +422,10 @@ XA.showSosConfirm = function () {
       '<li>倒计时结束才真正求助，不会立即拨号</li>' +
     '</ul></div>' +
     '<button class="sos-demo-toggle' + (demoOn ? ' on' : '') + '" id="sosDemoToggle">' + ic('glasses') + (demoOn ? '演示模式已开启 · 不会真实报警' : '开启演示模式 · 可安全体验流程') + '</button>' +
-    '<div class="confirm-ring"><button class="confirm-btn" id="sosConfirmBtn">确认求助</button></div>' +
-    '<button class="sos-with-siren" id="sosConfirmSirenBtn">' + ic('siren') + '确认求助并发出警报</button>' +
+    '<div class="sos-confirm-actions">' +
+      '<button class="sos-option quiet" id="sosConfirmBtn"><span class="so-ico">' + ic('check') + '</span><b>确认求助</b><small>静音 · 不响警报</small></button>' +
+      '<button class="sos-option siren" id="sosConfirmSirenBtn"><span class="so-ico">' + ic('siren') + '</span><b>确认求助并发出警报</b><small>鸣响警笛</small></button>' +
+    '</div>' +
     '<button class="cancel-hold" data-sos-cancel>取消 · 我不需要求助</button>' +
     '<p class="sos-cancel-tip">演示模式仅模拟流程 · 也可点空白处、下滑或按 Esc 取消</p>';
   XA.$('#phone').appendChild(box);
