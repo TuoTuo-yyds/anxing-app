@@ -1622,7 +1622,8 @@ html[data-scheme="light"] .score-ring[data-action="score-detail"] small{color:#3
 }
 
 /* 社区：顶部四色横排 tab + 点击后只显示对应面板（我的预约并入安心搭） */
-.cm-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px var(--safe) 14px}
+/* padding:0 覆盖旧 .cm-tabs 的 2px 18px 12px，四个按钮与帖子同宽 */
+.cm-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px var(--safe) 14px;padding:0}
 .cm-tab{
   --tone:#7ff0d4;--rgb:127,240,212;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -1696,6 +1697,11 @@ html[data-scheme="light"] [data-screen="community"] .cm-pane .cm-zone{background
 .cm-publish{width:auto;margin:0;min-width:110px}
 
 /* 安心商城：面板内直接显示商品网格，每件配产品图 */
+/* 商城内容统一与帖子同宽（覆盖旧规则里 18px / 2px 贴边） */
+.cm-pane[data-cm-pane="shop"] .cm-benefit,
+.cm-pane[data-cm-pane="shop"] .cm-section-head,
+.cm-pane[data-cm-pane="shop"] .cm-goods,
+.cm-pane[data-cm-pane="shop"] .cm-note{margin-left:var(--safe);margin-right:var(--safe)}
 .cm-good .cm-good-img{width:100%;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#101824;margin-bottom:2px}
 
 /* 我的好友：三个横排子入口 + 各自内容 */
