@@ -53,7 +53,8 @@ XA.I18N = {
     sourceDemoTip: '分享页链接不是音频文件，无法在 APP 内直接播放；请导入你拥有合法使用权的音频文件或填入音频直链。文件只保存在你的设备，不会上传或随网页公开。',
     sourceLocalOn: '已切换到安星本地歌单', sourceNeteaseOn: '正在唤起网易云音乐', sourceQQOn: '正在唤起 QQ 音乐',
     playlistNight: '伴行歌单', playlistRain: '雨夜白噪音', playlistHint: '导入音频后点击即可播放',
-    setWhiteNoise: '已切换为雨夜白噪音歌单', playTrack: '播放'
+    setWhiteNoise: '已切换为雨夜白噪音歌单', playTrack: '播放',
+    entMusic: '音乐', entBook: '听书', continueListening: '继续收听', continueHint: '选一本书，开始今晚的伴行', fanqieImport: '从番茄导入我的书架'
   },
   en: {
     nav: 'Navigate', entertainment: 'Companion', community: 'Community', profile: 'Me', sos: 'Emergency',
@@ -109,7 +110,8 @@ XA.I18N = {
     sourceDemoTip: 'Share-page links are web pages, not audio files, and cannot play in-app. Import audio you own or paste a direct audio URL. Files stay on your device and are never uploaded.',
     sourceLocalOn: 'Switched to Anxing local playlist', sourceNeteaseOn: 'Opening NetEase Cloud Music', sourceQQOn: 'Opening QQ Music',
     playlistNight: 'Companion playlist', playlistRain: 'Rainy night white noise', playlistHint: 'Import audio, then tap to play',
-    setWhiteNoise: 'Switched to rainy night white noise', playTrack: 'Play'
+    setWhiteNoise: 'Switched to rainy night white noise', playTrack: 'Play',
+    entMusic: 'Music', entBook: 'Audiobooks', continueListening: 'Continue listening', continueHint: 'Pick a book and start tonight’s walk', fanqieImport: 'Import my bookshelf from Fanqie'
   }
 };
 XA.lang = 'zh';
@@ -129,6 +131,8 @@ XA.applyI18n = function () {
   if (XA.renderAccount) XA.renderAccount();
   if (XA.renderFanqieAccount) XA.renderFanqieAccount();
   if (XA.renderFanqieBooks) XA.renderFanqieBooks();
+  if (XA.renderContinueCard) XA.renderContinueCard();
+  if (XA.paintEntTab) XA.paintEntTab();
   if (XA.updatePlayer) XA.updatePlayer();
   if (XA.renderPlaylistCards) XA.renderPlaylistCards();
 };
@@ -293,7 +297,16 @@ XA.books = [
 ];
 XA.bookOrder = XA.books.map(function (_, i) { return i; });
 XA.bookTab = 'featured';
+XA.entTab = 'music';
+XA.currentBookSource = 'featured';
+XA.currentBookSet = false;
+XA.continueBook = null;
 XA._bookFeed = XA.books.slice();
+XA.bookFeedFor = function (source) {
+  return source === 'favorites'
+    ? (XA.fanqieBooks || []).slice()
+    : XA.bookOrder.map(function (i) { return XA.books[i]; }).filter(Boolean);
+};
 XA.fanqie = { loggedIn: false, phone: '', nickname: '番茄用户', code: '' };
 XA.fanqieBooks = [];
 XA.fanqieBooksDemo = [
@@ -313,9 +326,12 @@ XA.loadFanqie = function () {
     if (d) Object.assign(XA.fanqie, d);
     var v = JSON.parse(localStorage.getItem('xa_fanqie_books'));
     if (Array.isArray(v)) XA.fanqieBooks = v.slice(0, 12);
+    var c = JSON.parse(localStorage.getItem('xa_continue_book'));
+    if (c && c.title) XA.continueBook = c;
   } catch (e) {}
   if (XA.renderFanqieAccount) XA.renderFanqieAccount();
   if (XA.renderFanqieBooks) XA.renderFanqieBooks();
+  if (XA.renderContinueCard) XA.renderContinueCard();
 };
 XA.saveFanqie = function () { try { localStorage.setItem('xa_fanqie', JSON.stringify(XA.fanqie)); } catch (e) {} };
 XA.saveFanqieBooks = function () { try { localStorage.setItem('xa_fanqie_books', JSON.stringify(XA.fanqieBooks)); } catch (e) {} };
@@ -332,11 +348,12 @@ XA.renderFanqieBooks = function () {
   var grid = XA.$('#fanqieBookGrid');
   if (!grid) return;
   var mine = XA.bookTab === 'favorites';
+  var source = mine ? 'favorites' : 'featured';
   /* tab 选中态必须先同步：空书架分支会提前 return，放在末尾会导致高亮停留在「番茄精选」 */
   XA.$$('[data-action="book-tab"]').forEach(function (el) {
     el.classList.toggle('active', el.dataset.tabType === XA.bookTab);
   });
-  var list = mine ? (XA.fanqieBooks || []) : XA.bookOrder.map(function (i) { return XA.books[i]; }).filter(Boolean);
+  var list = XA.bookFeedFor(source);
   XA._bookFeed = list;
   if (!list.length) {
     grid.innerHTML = '<button class="bk-empty" data-action="fanqie-add">' + ic('play') +
@@ -344,13 +361,20 @@ XA.renderFanqieBooks = function () {
     return;
   }
   grid.innerHTML = list.map(function (b, i) {
-    return '<button class="book-card" data-action="open-book" data-book="' + i + '" data-source="' + (mine ? 'favorites' : 'featured') + '">' +
+    var current = XA.currentBookSet && XA.currentBookSource === source && i === XA.currentBookIndex;
+    var progress = current ? Math.max(0, Math.min(100, Math.round(XA.bookProgress))) : 0;
+    return '<button class="book-card' + (current ? (XA.bookPlaying ? ' is-current' : ' is-current is-paused') : '') + '"' +
+      ' data-action="open-book" data-book="' + i + '" data-source="' + source + '"' +
+      (current ? ' aria-pressed="true"' : '') + '>' +
       '<span class="bk-cover ' + (b.coverClass || 'book-c1') + '"><span class="bk-cover-ico">' + ic(b.icon || 'play') + '</span>' +
       '<span class="bk-cover-word">' + fqEsc(b.coverWord || '伴行听书') + '</span></span>' +
-      '<span class="bk-play">' + ic('play') + '</span>' +
+      '<span class="bk-play">' + ic(current && XA.bookPlaying ? 'pause' : 'play') + '</span>' +
       '<span class="bk-info"><b>' + fqEsc(b.title) + '</b><small>' + fqEsc(b.tags || b.author || '') + '</small></span>' +
-      '<span class="bk-badge' + (mine ? ' mine' : '') + '">' + (mine ? XA.t('fanqieCustom') : XA.t('fanqieFeatured')) + '</span></button>';
+      '<span class="bk-badge' + (mine ? ' mine' : '') + '">' + (mine ? XA.t('fanqieCustom') : XA.t('fanqieFeatured')) + '</span>' +
+      '<span class="bk-progress"><i style="width:' + progress + '%"></i></span>' +
+      '<span class="bk-listen">' + (current ? (XA.bookPlaying ? XA.t('listening') : XA.t('paused')) + ' · ' + progress + '%' : '') + '</span></button>';
   }).join('');
+  if (XA.paintBookCards) XA.paintBookCards();
 };
 XA.refreshFeaturedBooks = function () {
   XA.bookOrder = XA.books.map(function (_, i) { return i; });
@@ -367,6 +391,75 @@ XA.bookPlaying = false;
 XA.bookProgress = 0;
 XA.bookSpeed = 1;
 XA.bookTimer = null;
+XA.paintEntTab = function () {
+  var tab = XA.entTab === 'book' ? 'book' : 'music';
+  XA.entTab = tab;
+  XA.$$('[data-action="ent-tab"]').forEach(function (el) {
+    var on = el.dataset.entTab === tab;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  XA.$$('[data-ent-pane]').forEach(function (el) {
+    el.classList.toggle('active', el.dataset.entPane === tab);
+  });
+  if (tab === 'book') {
+    if (XA.renderFanqieAccount) XA.renderFanqieAccount();
+    if (XA.renderContinueCard) XA.renderContinueCard();
+  } else if (XA.updatePlayer) XA.updatePlayer();
+};
+XA.paintBookCards = function () {
+  XA.$$('#fanqieBookGrid [data-action="open-book"]').forEach(function (card) {
+    var source = card.dataset.source || 'featured';
+    var index = Number(card.dataset.book) || 0;
+    var current = XA.currentBookSet && XA.currentBookSource === source && index === XA.currentBookIndex;
+    var progress = current ? Math.max(0, Math.min(100, Math.round(XA.bookProgress))) : 0;
+    card.classList.toggle('is-current', current);
+    card.classList.toggle('is-paused', current && !XA.bookPlaying);
+    if (current) card.setAttribute('aria-pressed', 'true'); else card.removeAttribute('aria-pressed');
+    var play = card.querySelector('.bk-play');
+    if (play) play.innerHTML = ic(current && XA.bookPlaying ? 'pause' : 'play');
+    var bar = card.querySelector('.bk-progress i');
+    if (bar) bar.style.width = progress + '%';
+    var listen = card.querySelector('.bk-listen');
+    if (listen) listen.textContent = current ? (XA.bookPlaying ? XA.t('listening') : XA.t('paused')) + ' · ' + progress + '%' : '';
+  });
+};
+XA.setContinueBook = function (book, source, chapter, progress) {
+  if (!book) return;
+  XA.continueBook = {
+    title: book.title, author: book.author || '', tags: book.tags || '',
+    coverClass: book.coverClass || 'book-c1', coverWord: book.coverWord || book.title,
+    icon: book.icon || 'play', source: source === 'favorites' ? 'favorites' : 'featured',
+    chapter: chapter || '', progress: Math.max(0, Math.min(100, Math.round(progress || 0)))
+  };
+  try { localStorage.setItem('xa_continue_book', JSON.stringify(XA.continueBook)); } catch (e) {}
+};
+XA.renderContinueCard = function () {
+  var card = XA.$('#continueBook');
+  if (!card) return;
+  var book = null;
+  if (XA.currentBookSet) book = (XA._bookFeed || [])[XA.currentBookIndex];
+  if (!book && XA.continueBook) book = XA.continueBook;
+  if (!book) book = XA.books[0];
+  if (!book) return;
+  var current = !!(XA.currentBookSet && book === (XA._bookFeed || [])[XA.currentBookIndex]);
+  var chapter = current && book.chapters && book.chapters[XA.currentChapterIndex]
+    ? book.chapters[XA.currentChapterIndex].title
+    : XA.continueBook && XA.continueBook.title === book.title ? XA.continueBook.chapter : '';
+  var progress = current ? Math.max(0, Math.min(100, Math.round(XA.bookProgress)))
+    : XA.continueBook && XA.continueBook.title === book.title ? XA.continueBook.progress : 0;
+  var title = XA.$('#continueTitle');
+  if (title) title.textContent = current ? book.title : XA.t('continueListening') + ' · ' + book.title;
+  var sub = XA.$('#continueSub');
+  if (sub) {
+    sub.textContent = current
+      ? (XA.bookPlaying ? XA.t('listening') : XA.t('paused')) + ' · ' + (chapter || XA.t('continueHint')) + ' · ' + progress + '%'
+      : (chapter ? XA.t('continueListening') + ' · ' + chapter + ' · ' + progress + '%' : XA.t('continueHint') + ' · ' + XA.t('readDuration'));
+  }
+  var ico = card.querySelector('.continue-ico');
+  if (ico) ico.innerHTML = ic(current && XA.bookPlaying ? 'pause' : 'play');
+  card.classList.toggle('is-active', current);
+};
 XA.stopBookPlayback = function () {
   XA.bookPlaying = false;
   if (XA.bookTimer) { clearInterval(XA.bookTimer); XA.bookTimer = null; }
@@ -412,15 +505,22 @@ XA.paintBookPlayer = function () {
   XA.$$('[data-book-speed]').forEach(function (el) {
     el.classList.toggle('active', Number(el.dataset.bookSpeed) === XA.bookSpeed);
   });
+  if (XA.currentBookSet) XA.setContinueBook(book, XA.currentBookSource, chapter.title, XA.bookProgress);
+  if (XA.paintBookCards) XA.paintBookCards();
+  if (XA.renderContinueCard) XA.renderContinueCard();
 };
-XA.openBookPlayer = function (index) {
-  var list = XA._bookFeed || XA.books;
+XA.openBookPlayer = function (index, source) {
+  var src = source === 'favorites' || source === 'featured' ? source : (XA.currentBookSource || XA.bookTab);
+  XA.currentBookSource = src === 'favorites' ? 'favorites' : 'featured';
+  var list = XA.bookFeedFor(XA.currentBookSource);
+  XA._bookFeed = list;
   var i = Math.max(0, Math.min(list.length - 1, Number(index) || 0));
   var book = list[i];
   if (!book) return;
   XA.currentBookIndex = i;
   XA.currentChapterIndex = 0;
   XA.bookProgress = 0;
+  XA.currentBookSet = true;
   XA.stopBookPlayback();
   XA.openSheet('<div class="book-safety">' + ic('shield') + '<span data-i18n="bookSafety">导航中 · 安全分 92 · 感知开启</span><span class="book-live">LIVE</span></div>' +
     '<div class="book-cover-lg ' + (book.coverClass || 'book-c1') + '"><span class="bk-cover-ico">' + ic(book.icon || 'play') + '</span><b>' + fqEsc(book.coverWord || book.title) + '</b></div>' +
@@ -1147,13 +1247,62 @@ XA.actions = {
       setTimeout(function () { XA.openExternalMusic(source); }, 260);
     }
   },
+  'ent-tab': function (el) {
+    XA.entTab = (el && el.dataset.entTab === 'book') ? 'book' : 'music';
+    XA.paintEntTab();
+    var screen = XA.$('[data-screen="entertainment"]');
+    if (screen && screen.scrollTop !== undefined) screen.scrollTop = 0;
+  },
+  'continue-book': function () {
+    if (!XA.fanqie.loggedIn) {
+      XA.toast(XA.t('fanqieLoginRequired'));
+      XA.actions['fanqie-login']();
+      return;
+    }
+    var c = XA.continueBook;
+    var source = c && c.source === 'favorites' ? 'favorites' : 'featured';
+    if (XA.currentBookSet) {
+      var idx = XA.currentBookIndex, chapter = XA.currentChapterIndex, progress = XA.bookProgress;
+      XA.openBookPlayer(idx, XA.currentBookSource);
+      XA.currentChapterIndex = chapter;
+      XA.bookProgress = progress;
+      XA.bookPlaying = true;
+      XA.paintBookPlayer();
+      XA.speakCurrentChapter();
+      XA.startBookTimer();
+      return;
+    }
+    XA.bookTab = source;
+    XA.entTab = 'book';
+    XA.paintEntTab();
+    XA.renderFanqieBooks();
+    var list = XA._bookFeed || [];
+    var found = -1;
+    for (var i = 0; i < list.length; i++) { if (c && list[i].title === c.title) { found = i; break; } }
+    if (found < 0) found = 0;
+    XA.openBookPlayer(found, source);
+    if (c && (c.chapter || c.progress)) {
+      var book = (XA._bookFeed || [])[found];
+      if (book && c.chapter) {
+        for (var j = 0; j < book.chapters.length; j++) {
+          if (book.chapters[j].title === c.chapter) { XA.currentChapterIndex = j; break; }
+        }
+      }
+      XA.bookProgress = Math.max(0, Math.min(100, c.progress || 0));
+      XA.bookPlaying = true;
+      XA.paintBookPlayer();
+      XA.speakCurrentChapter();
+      XA.startBookTimer();
+    }
+  },
   'open-book': function (el) {
     if (!XA.fanqie.loggedIn) {
       XA.toast(XA.t('fanqieLoginRequired'));
       XA.actions['fanqie-login']();
       return;
     }
-    XA.openBookPlayer(parseInt((el && el.dataset.book) || '0', 10));
+    var source = (el && el.dataset.source === 'favorites') ? 'favorites' : 'featured';
+    XA.openBookPlayer(parseInt((el && el.dataset.book) || '0', 10), source);
   },
   'book-tab': function (el) {
     XA.bookTab = (el && el.dataset.tabType === 'favorites') ? 'favorites' : 'featured';
@@ -2488,6 +2637,8 @@ if (!window.XA_DEFER_INIT) XA.init();
     XA.toast('漫游模式 · 随机播放，每首播完自动换一首');
   };
   XA.actions['my-likes'] = function () {
+    XA.entTab = 'book';
+    if (XA.paintEntTab) XA.paintEntTab();
     XA.bookTab = 'favorites';
     if (XA.renderFanqieBooks) XA.renderFanqieBooks();
     var grid = XA.$('#fanqieBookGrid');

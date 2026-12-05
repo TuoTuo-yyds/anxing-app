@@ -4,55 +4,67 @@ XA_SCREENS.entertainment = `
     <div class="head-title left"><h2 data-i18n="entertainment">伴行</h2><small data-i18n="entertainmentSub">夜路很长，让声音陪你走</small></div>
   </header>
 
-  <div class="quick-modes">
-    <button class="mode-tile mode-roam" data-action="roam-mode">
-      <span class="mode-ico">${ic('navigation')}</span>
-      <b>漫游模式</b><small>随机播放</small>
-    </button>
-    <button class="mode-tile mode-like" data-action="my-likes">
-      <span class="mode-ico">${ic('heart')}</span>
-      <b>我的喜欢</b><small>收藏的声音</small>
-    </button>
-    <button class="mode-tile mode-list" data-action="open-playlist" data-playlist="night">
-      <span class="mode-ico">${ic('music')}</span>
-      <b>伴行歌单</b><small>3 首 · 夜路</small>
-    </button>
+  <div class="ent-tabs">
+    <button class="ent-tab active" data-action="ent-tab" data-ent-tab="music" aria-pressed="true">${ic('music')}<span data-i18n="entMusic">音乐</span></button>
+    <button class="ent-tab" data-action="ent-tab" data-ent-tab="book" aria-pressed="false">${ic('clock')}<span data-i18n="entBook">听书</span></button>
   </div>
 
-  <div class="player-card glass">
-    <div class="player-top"><span class="playing-tag" id="playingTag">${ic('music')} <span id="playingTagText">未播放</span></span><span class="hires">HI-RES</span></div>
-    <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">导入音频以直接播放</span>${ic('chevron')}</button>
-    <div class="track-row">
-      <div class="track-info"><h3 id="trackTitle">果宝特攻DJ(管弦版)</h3><small id="trackArtist">汽水音乐 · 完整歌曲</small><em id="trackSubtitle">导入音频后点播放即出声</em><div class="lyric-marquee"><span id="trackLyric">《果宝特攻DJ(管弦版)》待导入音频 · 在「音源」导入后点播放即出声</span></div></div>
-      <div class="vinyl cover-fruity" id="vinyl"><span><b>果宝DJ</b><small>伴行歌单</small></span></div>
+  <div class="ent-pane active" data-ent-pane="music">
+    <div class="quick-modes">
+      <button class="mode-tile mode-roam" data-action="roam-mode">
+        <span class="mode-ico">${ic('navigation')}</span>
+        <b>漫游模式</b><small>随机播放</small>
+      </button>
+      <button class="mode-tile mode-like" data-action="my-likes">
+        <span class="mode-ico">${ic('heart')}</span>
+        <b>我的喜欢</b><small>收藏的声音</small>
+      </button>
+      <button class="mode-tile mode-list" data-action="open-playlist" data-playlist="night">
+        <span class="mode-ico">${ic('music')}</span>
+        <b>伴行歌单</b><small>3 首 · 夜路</small>
+      </button>
     </div>
-    <div class="progress"><span id="trackProgress" style="width:0%"></span></div>
-    <div class="progress-time"><span id="trackCurrent">0:00</span><span id="trackDuration">--:--</span></div>
-    <div class="player-controls">
-      <button data-action="prev">${ic('prev')}</button>
-      <button class="play-btn" data-action="play">${ic('play')}</button>
-      <button data-action="next">${ic('next')}</button>
-      <button class="vol-btn" data-action="volume">${ic('volume')}</button>
+
+    <div class="player-card glass">
+      <div class="player-top"><span class="playing-tag" id="playingTag">${ic('music')} <span id="playingTagText">未播放</span></span><span class="hires">本地音源</span></div>
+      <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">点击导入音频 · 已就绪 3/3 首</span></button>
+      <div class="track-row">
+        <div class="track-info"><h3 id="trackTitle">果宝特攻DJ(管弦版)</h3><small id="trackArtist">汽水音乐 · 完整歌曲</small><em id="trackSubtitle">导入音频后点播放即出声</em><div class="lyric-marquee"><span id="trackLyric">《果宝特攻DJ(管弦版)》待导入音频 · 在「音源」导入后点播放即出声</span></div></div>
+        <div class="vinyl cover-fruity" id="vinyl"><span><b>果宝DJ</b><small>伴行歌单</small></span></div>
+      </div>
+      <div class="progress"><span id="trackProgress" style="width:0%"></span></div>
+      <div class="progress-time"><span id="trackCurrent">0:00</span><span id="trackDuration">--:--</span></div>
+      <div class="player-controls">
+        <button data-action="prev">${ic('prev')}</button>
+        <button class="play-btn" data-action="play">${ic('play')}</button>
+        <button data-action="next">${ic('next')}</button>
+        <button class="vol-btn" data-action="volume">${ic('volume')}</button>
+      </div>
+      <div class="volume-row" id="volumeRow"><span>音量</span><input type="range" min="0" max="100" value="60" id="volumeSlider"></div>
     </div>
-    <div class="volume-row" id="volumeRow"><span>音量</span><input type="range" min="0" max="100" value="60" id="volumeSlider"></div>
+
+    <div class="playlists">
+      <button class="playlist p1 active" data-playlist-card="night" data-action="open-playlist" data-playlist="night"><span>${ic('music')}</span><b data-i18n="playlistNight">伴行歌单</b><small>3 首 · 果宝特攻 / 熊出没 / 军歌</small>${ic('chevron')}</button>
+      <button class="playlist p2" data-playlist-card="rain" data-action="open-playlist" data-playlist="rain"><span>${ic('glasses')}</span><b data-i18n="playlistRain">雨夜白噪音</b><small>白噪音歌单 · 2 段环境声</small>${ic('chevron')}</button>
+    </div>
   </div>
 
-  <div class="section-title"><h3 data-i18n="audioBook">伴行听书</h3><small data-i18n="bookSubtitle">接入番茄小说开放能力，APP 内沉浸式听书，不离开安星</small></div>
-  <div class="fanqie-account glass">
-    <span class="fq-logo">${ic('play')}</span>
-    <span><b data-i18n="fanqieQuickLogin">番茄小说快捷登录入口</b><small id="fanqieAccountSub" data-i18n="fanqieLoginSub">登录后可收听番茄精选小说</small></span>
-    <button id="fanqieAccountBtn" data-action="fanqie-login" data-i18n="fanqieLogin">登录番茄小说账号</button>
-  </div>
-  <div class="book-toolbar">
-    <div class="bk-tabs"><button class="active" data-action="book-tab" data-tab-type="featured" data-i18n="fanqieFeatured">番茄精选</button><button data-action="book-tab" data-tab-type="favorites" data-i18n="fanqieCustom">我的书架</button></div>
-    <button class="bk-refresh" data-action="book-refresh">${ic('settings')}<span data-i18n="refreshBooks">换一批</span></button>
-  </div>
-  <div class="book-grid" id="fanqieBookGrid"></div>
-  <button class="fanqie-add" data-action="fanqie-add">${ic('plus')}<span data-i18n="fanqieAdd">同步我的书架</span>${ic('chevron')}</button>
-
-  <div class="playlists">
-    <button class="playlist p1 active" data-playlist-card="night" data-action="open-playlist" data-playlist="night"><span>${ic('music')}</span><b data-i18n="playlistNight">伴行歌单</b><small>3 首 · 果宝特攻 / 熊出没 / 军歌</small>${ic('chevron')}</button>
-    <button class="playlist p2" data-playlist-card="rain" data-action="open-playlist" data-playlist="rain"><span>${ic('glasses')}</span><b data-i18n="playlistRain">雨夜白噪音</b><small>白噪音歌单 · 2 段环境声</small>${ic('chevron')}</button>
+  <div class="ent-pane" data-ent-pane="book">
+    <div class="fq-login-mini">
+      <span>${ic('play')} <span id="fanqieAccountSub">登录番茄小说账号后可收听完整小说</span></span>
+      <button id="fanqieAccountBtn" data-action="fanqie-login">登录</button>
+    </div>
+    <button class="continue-card" data-action="continue-book" id="continueBook">
+      <span class="continue-ico">${ic('play')}</span>
+      <span class="continue-copy"><b id="continueTitle" data-i18n="continueListening">继续收听</b><small id="continueSub" data-i18n="continueHint">选一本书，开始今晚的伴行</small></span>
+      ${ic('chevron')}
+    </button>
+    <div class="book-toolbar">
+      <div class="bk-tabs"><button class="active" data-action="book-tab" data-tab-type="featured" data-i18n="fanqieFeatured">番茄精选</button><button data-action="book-tab" data-tab-type="favorites" data-i18n="fanqieCustom">我的书架</button></div>
+      <button class="bk-refresh" data-action="book-refresh">${ic('settings')}<span data-i18n="refreshBooks">换一批</span></button>
+    </div>
+    <div class="book-grid" id="fanqieBookGrid"></div>
+    <button class="fanqie-add" data-action="fanqie-add">${ic('plus')}<span data-i18n="fanqieImport">从番茄导入我的书架</span>${ic('chevron')}</button>
   </div>
 </section>`;
 
