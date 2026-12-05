@@ -1,8 +1,9 @@
 /* 04 智能伴行 */
 [data-screen="entertainment"]{padding-left:var(--safe);padding-right:var(--safe);background:radial-gradient(420px 260px at 90% 0%,rgba(88,47,34,.22),transparent 70%),#05070d}
 [data-screen="entertainment"] .page-head{padding-left:0;padding-right:0}
+[data-screen="entertainment"] .page-head.flat{padding-top:14px;padding-bottom:10px}
 /* 音乐 / 听书同层切换：用户一眼知道伴行页只有两个主任务，不用上下反复找 */
-.ent-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 12px;padding:4px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.ent-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:2px 0 9px;padding:4px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
 .ent-tab{height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--dim);border:1px solid transparent;background:transparent;transition:background .2s,color .2s,border-color .2s}
 .ent-tab .ico{width:15px;height:15px}
 .ent-tab.active{color:var(--text);background:rgba(255,255,255,.06);border-color:var(--line)}
@@ -26,7 +27,7 @@ html[data-scheme="light"] .ent-tab[data-ent-tab="book"].active{color:#0a7a66;bac
 .glasses-card .online-dot{width:5px;height:5px}
 .g-modes{display:flex;align-items:center;gap:3px;font-size:10px;color:#a7b2c1;border:1px solid var(--line);padding:6px 8px;border-radius:10px}
 .g-modes .ico{width:10px;height:10px}
-.player-card{position:relative;overflow:hidden;margin-top:12px;border-radius:22px;padding:14px;background:linear-gradient(150deg,rgba(38,33,49,.9),rgba(14,16,28,.94))}
+.player-card{position:relative;overflow:hidden;margin-top:12px;border-radius:22px;padding:12px;background:linear-gradient(150deg,rgba(38,33,49,.9),rgba(14,16,28,.94))}
 .player-card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 150px at 88% 12%,rgba(255,196,107,.16),transparent 70%);pointer-events:none}
 .player-card>*{position:relative;z-index:1}
 .player-top{display:flex;justify-content:space-between;align-items:center}
@@ -71,7 +72,7 @@ html[data-scheme="light"] .ent-tab[data-ent-tab="book"].active{color:#0a7a66;bac
 .progress{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#ffe0ad);border-radius:3px;transition:width .4s linear}
 .progress-time{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:5px}
-.player-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:11px}
 .player-controls button{width:40px;height:40px;border-radius:13px;color:#d6dee8;display:flex;align-items:center;justify-content:center;transition:transform .14s,background .18s}
 .player-controls button:active{transform:scale(.94)}
 .player-controls .ico{width:19px;height:19px}
@@ -193,8 +194,8 @@ html[data-scheme="light"] .fanqie-add{background:#dff7f0;color:#0a7a66;border-co
 .fanqie-qr{width:150px;height:150px;margin:12px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border-radius:14px;background:#fff}
 .fanqie-qr i{background:#111;border-radius:3px}
 .fanqie-qr i:nth-child(2),.fanqie-qr i:nth-child(4),.fanqie-qr i:nth-child(9){background:#fff;border:2px solid #111}
-.playlists{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-.playlist{border-radius:16px;padding:11px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative;border:1px solid var(--line);height:92px}
+.playlists{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.playlist{border-radius:16px;padding:11px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative;border:1px solid var(--line);height:89px}
 .playlist.p1{background:linear-gradient(135deg,rgba(255,120,100,.2),rgba(255,180,120,.05))}
 .playlist.p2{background:linear-gradient(135deg,rgba(80,190,200,.22),rgba(80,140,190,.05))}
 .playlist>span:first-child{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
@@ -367,10 +368,10 @@ html[data-scheme="light"] .fanqie-add{background:#dff7f0;color:#0a7a66;border-co
 .logout-confirm-btn{display:block;width:100%;height:48px;border-radius:16px;background:linear-gradient(100deg,#ff8b82,#e64a3f);color:#fff;font-weight:700;font-size:13px;margin-top:14px;box-shadow:0 8px 22px rgba(230,74,63,.22)}
 
 /* 09 伴行页：三入口快捷卡（替代 AR 眼镜卡片，去掉冗余入口后保持视觉重心） */
-.quick-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 14px}
+.quick-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 11px}
 .mode-tile{
   display:flex;flex-direction:column;align-items:flex-start;gap:5px;
-  min-height:102px;padding:12px 10px;border-radius:16px;text-align:left;
+  min-height:96px;padding:11px 10px;border-radius:16px;text-align:left;
   border:1px solid var(--line);background:rgba(255,255,255,.035);
   color:var(--text);position:relative;overflow:hidden;
   transition:transform .16s ease,border-color .2s,box-shadow .2s;
