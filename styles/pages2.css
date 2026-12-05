@@ -37,54 +37,49 @@ html[data-scheme="light"] .ent-tab[data-ent-tab="book"].active{color:#0a7a66;bac
 .source-row>span:first-child{display:flex;align-items:center;gap:5px;color:#c8d3df}
 .source-row .ico{width:11px;height:11px}
 .source-row #musicSourceLabel{flex:1;text-align:right;color:var(--mint)}
-.track-row{display:flex;align-items:center;gap:8px;margin-top:12px}
-.track-info{flex:1;min-width:0}
-/* 歌名单行省略，不再被唱片挤成两行 */
-.track-info h3{font-size:22px;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 主视觉回到唱片：大尺寸唱片 + 唱臂 + 曲目信息，填满播放卡片 */
+.track-hero{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:150px}
+.vinyl-stage{position:relative;width:154px;height:154px;flex:none}
+.vinyl{--progress:32%;position:absolute;left:8px;top:7px;width:138px;height:138px;border-radius:50%;background:conic-gradient(from -90deg,var(--amber) var(--progress),rgba(255,255,255,.1) 0);box-shadow:0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
+.vinyl::before{content:"";position:absolute;inset:7px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.vinyl::after{content:"";position:absolute;inset:7px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 3px,rgba(255,255,255,.045) 3px 4px);pointer-events:none}
+.vinyl.cover-night::before{background:radial-gradient(circle at 65% 25%,rgba(255,208,150,.5),transparent 38%),linear-gradient(155deg,#8b6b82,#4a3b65 55%,#1d2541)}
+.vinyl.cover-city-glow::before{background:radial-gradient(circle at 40% 28%,rgba(127,240,212,.4),transparent 42%),linear-gradient(155deg,#4c7d86,#31546a 55%,#1a2a3d)}
+.vinyl.cover-rain::before{background:radial-gradient(circle at 70% 25%,rgba(174,220,255,.35),transparent 42%),linear-gradient(155deg,#56748a,#354c66 55%,#1d2a3c)}
+/* 伴行歌单三首歌的专属唱片配色 */
+.vinyl.cover-fruity::before{background:radial-gradient(circle at 62% 24%,rgba(255,196,107,.55),transparent 40%),linear-gradient(155deg,#d98a2b,#a44f3a 55%,#3a2438)}
+.vinyl.cover-forest::before{background:radial-gradient(circle at 40% 28%,rgba(180,235,150,.45),transparent 42%),linear-gradient(155deg,#4d8b5a,#2c6149 55%,#16322f)}
+.vinyl.cover-march::before{background:radial-gradient(circle at 66% 26%,rgba(255,138,120,.4),transparent 40%),linear-gradient(155deg,#9c3b3b,#612b3f 55%,#231d33)}
+.vinyl.playing{box-shadow:0 0 26px rgba(255,196,107,.2),0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.12)}
+.vinyl.playing::before{animation:spinVinyl 7s linear infinite}
+.vinyl-label{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(8,9,16,.76);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backdrop-filter:blur(4px)}
+.vinyl-label b{font-size:9px;max-width:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.vinyl-label small{font-size:7px;color:#c4b0b5}
+.tonearm{position:absolute;z-index:4;right:-1px;top:12px;width:7px;height:70px;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,#d6dee8,#7f8b99);transform-origin:top center;transform:rotate(24deg);box-shadow:0 4px 10px rgba(0,0,0,.34)}
+.tonearm::before{content:"";position:absolute;right:-3px;top:-4px;width:13px;height:13px;border-radius:50%;background:#aab5c2}
+.tonearm::after{content:"";position:absolute;left:-3px;bottom:-4px;width:13px;height:13px;border-radius:50%;background:#f5e6cd}
+.track-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.track-channel{align-self:flex-start;font-size:9px;color:#ffd9a3;border:1px solid rgba(255,196,107,.25);background:rgba(255,196,107,.08);border-radius:8px;padding:3px 6px;letter-spacing:.04em}
+.track-info h3{font-size:20px;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .track-info small{font-size:10px;color:var(--muted)}
-.track-info em{display:block;font-size:10px;font-style:normal;color:#aab6c5;margin-top:3px}
-.lyric-marquee{width:100%;margin-top:11px;overflow:hidden;white-space:nowrap;font-size:10px;color:#d7c3aa;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track-info em{display:block;font-size:10px;font-style:normal;color:#aab6c5;margin-top:2px}
+.lyric-marquee{width:100%;margin-top:8px;overflow:hidden;white-space:nowrap;font-size:10px;color:#d7c3aa;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .lyric-marquee span{display:inline-block;padding-left:100%;animation:lyricScroll 12s linear infinite paused}
 .lyric-marquee.playing span{animation-play-state:running}
 @keyframes lyricScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-/* 主视觉改为方形动态封面：夜路光晕 + 声波 + 进度，不再用单一唱片 */
-.cover-art{--progress:0%;width:104px;height:104px;border-radius:18px;flex:none;position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.05)}
-.cover-art::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(155deg,#8b6b82,#4a3b65 55%,#1d2541)}
-.cover-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 36%,rgba(4,7,12,.72))}
-.cover-art.cover-night::before{background:radial-gradient(circle at 65% 24%,rgba(255,208,150,.55),transparent 38%),linear-gradient(155deg,#8b6b82,#4a3b65 55%,#1d2541)}
-.cover-art.cover-city-glow::before{background:radial-gradient(circle at 40% 24%,rgba(127,240,212,.48),transparent 42%),linear-gradient(155deg,#4c7d86,#31546a 55%,#1a2a3d)}
-.cover-art.cover-rain::before{background:radial-gradient(circle at 70% 22%,rgba(174,220,255,.42),transparent 42%),linear-gradient(155deg,#56748a,#354c66 55%,#1d2a3c)}
-/* 伴行歌单三首歌的专属封面配色 */
-.cover-art.cover-fruity::before{background:radial-gradient(circle at 62% 22%,rgba(255,213,145,.62),transparent 40%),linear-gradient(155deg,#d98a2b,#a44f3a 55%,#3a2438)}
-.cover-art.cover-forest::before{background:radial-gradient(circle at 40% 24%,rgba(180,235,150,.5),transparent 42%),linear-gradient(155deg,#4d8b5a,#2c6149 55%,#16322f)}
-.cover-art.cover-march::before{background:radial-gradient(circle at 66% 22%,rgba(255,138,120,.46),transparent 40%),linear-gradient(155deg,#9c3b3b,#612b3f 55%,#231d33)}
-.cover-shine{position:absolute;z-index:2;width:118px;height:118px;right:-44px;top:-46px;border-radius:50%;background:rgba(255,224,173,.3);filter:blur(3px)}
-.cover-road{position:absolute;z-index:2;left:-24px;right:-24px;bottom:-34px;height:58px;transform:rotate(-14deg);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.4));border-top:1px solid rgba(255,255,255,.18)}
-.cover-road::after{content:"";position:absolute;left:50%;top:8px;width:2px;height:52px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,rgba(255,224,173,.75) 0 6px,transparent 6px 12px)}
-.cover-grid{position:absolute;z-index:2;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(180deg,#000,transparent 72%);opacity:.45}
-.cover-wave{position:absolute;z-index:4;right:9px;top:9px;display:flex;align-items:flex-end;gap:2px;height:14px}
-.cover-wave i{width:2px;border-radius:2px;background:rgba(255,255,255,.78);animation:coverWave 1s ease-in-out infinite paused}
-.cover-wave i:nth-child(1){height:5px;animation-delay:0s}.cover-wave i:nth-child(2){height:11px;animation-delay:.18s}
-.cover-wave i:nth-child(3){height:7px;animation-delay:.36s}.cover-wave i:nth-child(4){height:13px;animation-delay:.12s}.cover-wave i:nth-child(5){height:6px;animation-delay:.3s}
-.cover-art.playing .cover-wave i{animation-play-state:running}
-.cover-art.playing .cover-shine{animation:coverGlow 2.4s ease-in-out infinite}
-.cover-copy{position:absolute;z-index:4;left:9px;bottom:12px;display:flex;flex-direction:column;gap:3px;max-width:82px}
-.cover-copy b{font-size:10px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cover-copy small{font-size:8px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cover-progress{position:absolute;z-index:5;left:0;bottom:0;height:3px;width:var(--progress);background:linear-gradient(90deg,var(--amber),#ffe0ad);transition:width .4s linear}
-@keyframes coverWave{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1.25)}}
-@keyframes coverGlow{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes spinVinyl{to{transform:rotate(360deg)}}
 .progress{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#ffe0ad);border-radius:3px;transition:width .4s linear}
 .progress-time{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:5px}
-.player-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:10px}
-.player-controls button{color:#d6dee8;display:flex;align-items:center;justify-content:center}
-.player-controls .ico{width:20px;height:20px}
-.player-controls .play-btn{width:46px;height:46px;border-radius:50%;background:#f5e6cd;color:#241b16;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.player-controls .play-btn .ico{width:20px;height:20px;fill:currentColor;stroke:none}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.player-controls button{width:40px;height:40px;border-radius:13px;color:#d6dee8;display:flex;align-items:center;justify-content:center;transition:transform .14s,background .18s}
+.player-controls button:active{transform:scale(.94)}
+.player-controls .ico{width:19px;height:19px}
+.player-controls .play-btn{width:54px;height:54px;border-radius:50%;background:#f5e6cd;color:#241b16;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.player-controls .play-btn .ico{width:22px;height:22px;fill:currentColor;stroke:none}
 /* 播放中显示 pause（两条竖线），必须用描边才看得见；play 三角形继续用填充 */
 .player-controls .play-btn.is-playing .ico{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.player-controls .vol-btn{margin-left:2px;color:var(--dim)}
+.player-controls .vol-btn{color:var(--dim)}
 .volume-row{display:none;align-items:center;gap:10px;margin:10px 2px 0;font-size:10px;color:var(--dim)}
 .volume-row.show{display:flex}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--amber) 60%,rgba(255,255,255,.12) 60%);outline:none}

@@ -589,17 +589,17 @@ XA.updatePlayer = function () {
   set('#trackDuration', metaDur ? fmt(dur) : '--:--');
   var bar = XA.$('#trackProgress');
   if (bar) bar.style.width = pct + '%';
-  var art = XA.$('#coverArt');
-  if (art) {
-    art.style.setProperty('--progress', pct + '%');
-    art.className = 'cover-art ' + (t.coverClass || 'cover-night') + (XA.playing ? ' playing' : '');
+  var vinyl = XA.$('#vinyl');
+  if (vinyl) {
+    vinyl.style.setProperty('--progress', pct + '%');
+    vinyl.className = 'vinyl ' + (t.coverClass || 'cover-night') + (XA.playing ? ' playing' : '');
   }
   var marquee = XA.$('.lyric-marquee');
   if (marquee) marquee.classList.toggle('playing', XA.playing);
-  var coverShort = XA.$('#coverShort');
-  if (coverShort) coverShort.textContent = t.short || t.title;
-  var coverSub = XA.$('#coverSub');
-  if (coverSub) coverSub.textContent = XA.activePlaylist === 'rain' ? '雨夜白噪音' : '夜行电台 · ' + String(XA.trackIndex + 1).padStart(2, '0');
+  var vinylShort = XA.$('#vinylShort');
+  if (vinylShort) vinylShort.textContent = t.short || t.title;
+  var channel = XA.$('#trackChannel');
+  if (channel) channel.textContent = XA.activePlaylist === 'rain' ? '雨夜白噪音' : '夜行电台 · ' + String(XA.trackIndex + 1).padStart(2, '0');
   var source = XA.$('#musicSourceLabel');
   if (source) {
     var n = XA.audioReadyCount();

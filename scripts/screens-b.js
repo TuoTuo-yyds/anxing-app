@@ -28,13 +28,19 @@ XA_SCREENS.entertainment = `
     <div class="player-card glass">
       <div class="player-top"><span class="playing-tag" id="playingTag">${ic('music')} <span id="playingTagText">未播放</span></span><span class="hires">本地音源</span></div>
       <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">点击导入音频 · 已就绪 3/3 首</span></button>
-      <div class="track-row">
-        <div class="track-info"><h3 id="trackTitle">果宝特攻DJ(管弦版)</h3><small id="trackArtist">汽水音乐 · 完整歌曲</small><em id="trackSubtitle">导入音频后点播放即出声</em><div class="lyric-marquee"><span id="trackLyric">《果宝特攻DJ(管弦版)》待导入音频 · 在「音源」导入后点播放即出声</span></div></div>
-        <div class="cover-art cover-fruity" id="coverArt" aria-hidden="true">
-          <span class="cover-shine"></span><span class="cover-road"></span><span class="cover-grid"></span>
-          <span class="cover-wave"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="cover-copy"><b id="coverShort">果宝DJ</b><small id="coverSub">夜行电台 · 01</small></span>
-          <span class="cover-progress"></span>
+      <div class="track-hero">
+        <div class="vinyl-stage">
+          <div class="vinyl cover-fruity" id="vinyl">
+            <span class="vinyl-label"><b id="vinylShort">果宝DJ</b><small>伴行歌单</small></span>
+          </div>
+          <span class="tonearm" aria-hidden="true"></span>
+        </div>
+        <div class="track-info">
+          <span class="track-channel" id="trackChannel">夜行电台 · 01</span>
+          <h3 id="trackTitle">果宝特攻DJ(管弦版)</h3>
+          <small id="trackArtist">汽水音乐 · 完整歌曲</small>
+          <em id="trackSubtitle">导入音频后点播放即出声</em>
+          <div class="lyric-marquee"><span id="trackLyric">《果宝特攻DJ(管弦版)》待导入音频 · 在「音源」导入后点播放即出声</span></div>
         </div>
       </div>
       <div class="progress"><span id="trackProgress" style="width:0%"></span></div>
