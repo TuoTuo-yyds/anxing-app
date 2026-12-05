@@ -30,7 +30,12 @@ XA_SCREENS.entertainment = `
       <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">点击导入音频 · 已就绪 3/3 首</span></button>
       <div class="track-row">
         <div class="track-info"><h3 id="trackTitle">果宝特攻DJ(管弦版)</h3><small id="trackArtist">汽水音乐 · 完整歌曲</small><em id="trackSubtitle">导入音频后点播放即出声</em><div class="lyric-marquee"><span id="trackLyric">《果宝特攻DJ(管弦版)》待导入音频 · 在「音源」导入后点播放即出声</span></div></div>
-        <div class="vinyl cover-fruity" id="vinyl"><span><b>果宝DJ</b><small>伴行歌单</small></span></div>
+        <div class="cover-art cover-fruity" id="coverArt" aria-hidden="true">
+          <span class="cover-shine"></span><span class="cover-road"></span><span class="cover-grid"></span>
+          <span class="cover-wave"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="cover-copy"><b id="coverShort">果宝DJ</b><small id="coverSub">夜行电台 · 01</small></span>
+          <span class="cover-progress"></span>
+        </div>
       </div>
       <div class="progress"><span id="trackProgress" style="width:0%"></span></div>
       <div class="progress-time"><span id="trackCurrent">0:00</span><span id="trackDuration">--:--</span></div>

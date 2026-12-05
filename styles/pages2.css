@@ -26,7 +26,9 @@ html[data-scheme="light"] .ent-tab[data-ent-tab="book"].active{color:#0a7a66;bac
 .glasses-card .online-dot{width:5px;height:5px}
 .g-modes{display:flex;align-items:center;gap:3px;font-size:10px;color:#a7b2c1;border:1px solid var(--line);padding:6px 8px;border-radius:10px}
 .g-modes .ico{width:10px;height:10px}
-.player-card{margin-top:12px;border-radius:22px;padding:14px;background:linear-gradient(150deg,rgba(38,33,49,.9),rgba(14,16,28,.94))}
+.player-card{position:relative;overflow:hidden;margin-top:12px;border-radius:22px;padding:14px;background:linear-gradient(150deg,rgba(38,33,49,.9),rgba(14,16,28,.94))}
+.player-card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 150px at 88% 12%,rgba(255,196,107,.16),transparent 70%);pointer-events:none}
+.player-card>*{position:relative;z-index:1}
 .player-top{display:flex;justify-content:space-between;align-items:center}
 .playing-tag{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--amber)}
 .playing-tag .ico{width:11px;height:11px}
@@ -45,20 +47,33 @@ html[data-scheme="light"] .ent-tab[data-ent-tab="book"].active{color:#0a7a66;bac
 .lyric-marquee span{display:inline-block;padding-left:100%;animation:lyricScroll 12s linear infinite paused}
 .lyric-marquee.playing span{animation-play-state:running}
 @keyframes lyricScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-/* 唱片缩小为点缀，把空间还给歌名 */
-.vinyl{--progress:32%;width:92px;height:92px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from -90deg,var(--amber) var(--progress),rgba(255,255,255,.1) 0);box-shadow:0 0 22px rgba(255,150,110,.14),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
-.vinyl::before{content:"";position:absolute;inset:5px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.vinyl.cover-night::before{background:radial-gradient(circle at 65% 25%,rgba(255,208,150,.5),transparent 38%),linear-gradient(155deg,#8b6b82,#4a3b65 55%,#1d2541)}
-.vinyl.cover-city-glow::before{background:radial-gradient(circle at 40% 30%,rgba(127,240,212,.4),transparent 42%),linear-gradient(155deg,#4c7d86,#31546a 55%,#1a2a3d)}
-.vinyl.cover-rain::before{background:radial-gradient(circle at 70% 25%,rgba(174,220,255,.35),transparent 42%),linear-gradient(155deg,#56748a,#354c66 55%,#1d2a3c)}
-/* 伴行歌单三首歌的专属唱片配色 */
-.vinyl.cover-fruity::before{background:radial-gradient(circle at 62% 24%,rgba(255,196,107,.55),transparent 40%),linear-gradient(155deg,#d98a2b,#a44f3a 55%,#3a2438)}
-.vinyl.cover-forest::before{background:radial-gradient(circle at 40% 28%,rgba(180,235,150,.45),transparent 42%),linear-gradient(155deg,#4d8b5a,#2c6149 55%,#16322f)}
-.vinyl.cover-march::before{background:radial-gradient(circle at 66% 26%,rgba(255,138,120,.4),transparent 40%),linear-gradient(155deg,#9c3b3b,#612b3f 55%,#231d33)}
-.vinyl::after{content:"";position:absolute;inset:26px;border-radius:50%;background:rgba(8,9,16,.72);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12)}
-.vinyl>span{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column}
-.vinyl>span b{font-size:9px;max-width:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vinyl>span small{font-size:8px;color:#c4b0b5}
-@keyframes spinVinyl{to{transform:rotate(360deg)}}
+/* 主视觉改为方形动态封面：夜路光晕 + 声波 + 进度，不再用单一唱片 */
+.cover-art{--progress:0%;width:104px;height:104px;border-radius:18px;flex:none;position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.05)}
+.cover-art::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(155deg,#8b6b82,#4a3b65 55%,#1d2541)}
+.cover-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 36%,rgba(4,7,12,.72))}
+.cover-art.cover-night::before{background:radial-gradient(circle at 65% 24%,rgba(255,208,150,.55),transparent 38%),linear-gradient(155deg,#8b6b82,#4a3b65 55%,#1d2541)}
+.cover-art.cover-city-glow::before{background:radial-gradient(circle at 40% 24%,rgba(127,240,212,.48),transparent 42%),linear-gradient(155deg,#4c7d86,#31546a 55%,#1a2a3d)}
+.cover-art.cover-rain::before{background:radial-gradient(circle at 70% 22%,rgba(174,220,255,.42),transparent 42%),linear-gradient(155deg,#56748a,#354c66 55%,#1d2a3c)}
+/* 伴行歌单三首歌的专属封面配色 */
+.cover-art.cover-fruity::before{background:radial-gradient(circle at 62% 22%,rgba(255,213,145,.62),transparent 40%),linear-gradient(155deg,#d98a2b,#a44f3a 55%,#3a2438)}
+.cover-art.cover-forest::before{background:radial-gradient(circle at 40% 24%,rgba(180,235,150,.5),transparent 42%),linear-gradient(155deg,#4d8b5a,#2c6149 55%,#16322f)}
+.cover-art.cover-march::before{background:radial-gradient(circle at 66% 22%,rgba(255,138,120,.46),transparent 40%),linear-gradient(155deg,#9c3b3b,#612b3f 55%,#231d33)}
+.cover-shine{position:absolute;z-index:2;width:118px;height:118px;right:-44px;top:-46px;border-radius:50%;background:rgba(255,224,173,.3);filter:blur(3px)}
+.cover-road{position:absolute;z-index:2;left:-24px;right:-24px;bottom:-34px;height:58px;transform:rotate(-14deg);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.4));border-top:1px solid rgba(255,255,255,.18)}
+.cover-road::after{content:"";position:absolute;left:50%;top:8px;width:2px;height:52px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,rgba(255,224,173,.75) 0 6px,transparent 6px 12px)}
+.cover-grid{position:absolute;z-index:2;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(180deg,#000,transparent 72%);opacity:.45}
+.cover-wave{position:absolute;z-index:4;right:9px;top:9px;display:flex;align-items:flex-end;gap:2px;height:14px}
+.cover-wave i{width:2px;border-radius:2px;background:rgba(255,255,255,.78);animation:coverWave 1s ease-in-out infinite paused}
+.cover-wave i:nth-child(1){height:5px;animation-delay:0s}.cover-wave i:nth-child(2){height:11px;animation-delay:.18s}
+.cover-wave i:nth-child(3){height:7px;animation-delay:.36s}.cover-wave i:nth-child(4){height:13px;animation-delay:.12s}.cover-wave i:nth-child(5){height:6px;animation-delay:.3s}
+.cover-art.playing .cover-wave i{animation-play-state:running}
+.cover-art.playing .cover-shine{animation:coverGlow 2.4s ease-in-out infinite}
+.cover-copy{position:absolute;z-index:4;left:9px;bottom:12px;display:flex;flex-direction:column;gap:3px;max-width:82px}
+.cover-copy b{font-size:10px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover-copy small{font-size:8px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover-progress{position:absolute;z-index:5;left:0;bottom:0;height:3px;width:var(--progress);background:linear-gradient(90deg,var(--amber),#ffe0ad);transition:width .4s linear}
+@keyframes coverWave{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1.25)}}
+@keyframes coverGlow{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
 .progress{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#ffe0ad);border-radius:3px;transition:width .4s linear}
 .progress-time{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:5px}
