@@ -626,6 +626,9 @@
     refresh: refreshAll,
     goFeed: function () { XA.go('feed'); fetchPosts(); },
     goFriends: function () { XA.go('friends'); fetchFriends(); },
+    /* 供社区页内嵌面板读取同一份真实数据（登录后） */
+    fetchPosts: fetchPosts,
+    fetchFriends: fetchFriends,
     openChat: openChat,
     authSheet: authSheet,
     sb: function () { return sb; },
