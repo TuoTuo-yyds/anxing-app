@@ -1817,6 +1817,11 @@ XA.bindPageEvents = function () {
   /* ===== 社区面板：夜行记帖子流 / 安心商城商品 / 我的好友关系 ===== */
   var CM_POSTS = 'anxing_cm_posts', CM_FRIENDS = 'anxing_cm_friends',
       CM_REQS = 'anxing_cm_requests', CM_LIKES = 'anxing_cm_likes';
+  var FEED_IMAGES = [
+    'assets/feed/street-lights.png', 'assets/feed/tactile-shadow.png',
+    'assets/feed/warm-path.png', 'assets/feed/tree-walk.png',
+    'assets/feed/city-lights.png', 'assets/feed/blue-sidewalk.png'
+  ];
   var cmRemotePosts = [], cmRemoteFriends = [], cmRemoteLoaded = false;
   function cmLoad(k, dft) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : dft; } catch (e) { return dft; } }
   function cmSave(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -1852,9 +1857,13 @@ XA.bindPageEvents = function () {
     if (!cmRemotePosts.length) list = list.concat(cmDemoPosts()).sort(function (a, b) {
       return new Date(b.created_at) - new Date(a.created_at);
     });
-    box.innerHTML = list.map(function (p) {
+    box.innerHTML = list.map(function (p, idx) {
       var mine = p.mine || (XA_SOCIAL && XA_SOCIAL.me && p.author_id === XA_SOCIAL.me.id);
-      var imgs = (p.image_urls || []).map(function (u) {
+      var start = (idx * 2) % FEED_IMAGES.length;
+      var urls = p.image_urls && p.image_urls.length
+        ? p.image_urls
+        : [FEED_IMAGES[start], FEED_IMAGES[(start + 1) % FEED_IMAGES.length]];
+      var imgs = urls.map(function (u) {
         return '<img class="cm-post-img" src="' + esc(u) + '" alt="帖子配图">';
       }).join('');
       var likeCount = (p.likes && p.likes.length) || p.likes || 0;
@@ -1864,7 +1873,7 @@ XA.bindPageEvents = function () {
         '<small>' + cmAgo(p.created_at) + (p.road ? ' · ' + esc(p.road) : '') + (p.demo ? ' · 演示内容' : '') + '</small></div>' +
         (mine && String(p.id).indexOf('demo') !== 0 ? '<button class="cm-post-del" data-action="cm-del-post" data-id="' + esc(p.id) + '">删除</button>' : '') +
         '</div><p class="cm-post-text">' + esc(p.content) + '</p>' +
-        (imgs ? '<div class="cm-post-imgs">' + imgs + '</div>' : '') +
+        (imgs ? '<div class="cm-post-imgs' + (urls.length === 1 ? ' single' : urls.length === 2 ? ' two' : '') + '">' + imgs + '</div>' : '') +
         '<div class="cm-post-bar">' +
           '<button data-action="cm-like" data-id="' + esc(p.id) + '" class="' + (liked[p.id] ? 'on' : '') + '">' + (liked[p.id] ? '♥' : '♡') + ' ' + likeCount + '</button>' +
           '<button data-action="cm-comment" data-id="' + esc(p.id) + '">💬 ' + ((p.comments && p.comments.length) || p.cmts || 0) + '</button>' +
