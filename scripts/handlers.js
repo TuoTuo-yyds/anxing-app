@@ -1721,33 +1721,15 @@ XA.bindPageEvents = function () {
 
   var PLANS = { month: ['月包', '¥12', '适合临时夜行'], quarter: ['季包', '¥30', '省 ¥6 · 最受欢迎'], year: ['年包', '¥98', '省 ¥46 · 长期守护'] };
   var SKUS = [
-    { id: 'ar', name: '安星 AR 眼镜 XA-0281', desc: '3D 导航 · 夜视增强 · 开放式音频', price: '¥1,299', icon: 'glasses', tag: '品牌旗舰', art: 'glasses', c1: '#3a5a9a', c2: '#12203c', specs: ['曜石黑', '月光银', '星蓝限定'] },
-    { id: 'alarm', name: '随行声光报警器', desc: '120dB · 一键鸣响 · 可挂背包', price: '¥199', icon: 'siren', tag: '热销', art: 'siren', c1: '#a84343', c2: '#37151b', specs: ['标准版', '挂绳套装'] },
-    { id: 'light', name: '夜行强光手电', desc: 'IPX7 防水 · 爆闪求救模式', price: '¥129', icon: 'moon', tag: '新品', art: 'light', c1: '#a88432', c2: '#31270d', specs: ['标准版', '礼盒版'] },
-    { id: 'spray', name: '个人防护喷雾', desc: '合规便携 · 含防误触锁扣', price: '¥89', icon: 'shield', tag: '防护', art: 'spray', c1: '#2f8b6b', c2: '#0c2a20', specs: ['单支装', '双支装'] },
-    { id: 'bag', name: '反光夜行双肩包', desc: '360° 反光条 · 隐藏 SOS 按钮', price: '¥169', icon: 'users', tag: '实用', art: 'bag', c1: '#5a6c9e', c2: '#1c2440', specs: ['石墨黑', '星夜蓝'] },
-    { id: 'battery', name: '磁吸应急充电宝', desc: '10000mAh · 夜间应急照明', price: '¥149', icon: 'plus', tag: '热销', art: 'battery', c1: '#9a6a3c', c2: '#35210f', specs: ['标准版', '带线版'] },
-    { id: 'vest', name: '高可视反光背心', desc: '夜间高危路段可见距离提升', price: '¥59', icon: 'shield', tag: '防护', art: 'vest', c1: '#9b8a2f', c2: '#2d2608', specs: ['均码', '加大码'] },
-    { id: 'camera', name: '夜行者记录仪', desc: '1080P 夜视 · 一键留存证据', price: '¥259', icon: 'lock', tag: '新品', art: 'camera', c1: '#4b7d8c', c2: '#102c35', specs: ['标准版', '32G 套装'] }
+    { id: 'ar', name: '安星 AR 眼镜 XA-0281', desc: '3D 导航 · 夜视增强 · 开放式音频', price: '¥1,299', icon: 'glasses', tag: '品牌旗舰', img: 'assets/shop/ar-glasses.png', specs: ['曜石黑', '月光银', '星蓝限定'] },
+    { id: 'alarm', name: '随行声光报警器', desc: '120dB · 一键鸣响 · 可挂背包', price: '¥199', icon: 'siren', tag: '热销', img: 'assets/shop/alarm.png', specs: ['标准版', '挂绳套装'] },
+    { id: 'light', name: '夜行强光手电', desc: 'IPX7 防水 · 爆闪求救模式', price: '¥129', icon: 'moon', tag: '新品', img: 'assets/shop/flashlight.png', specs: ['标准版', '礼盒版'] },
+    { id: 'spray', name: '个人防护喷雾', desc: '合规便携 · 含防误触锁扣', price: '¥89', icon: 'shield', tag: '防护', img: 'assets/shop/spray.png', specs: ['单支装', '双支装'] },
+    { id: 'bag', name: '反光夜行双肩包', desc: '360° 反光条 · 隐藏 SOS 按钮', price: '¥169', icon: 'users', tag: '实用', img: 'assets/shop/backpack.png', specs: ['石墨黑', '星夜蓝'] },
+    { id: 'battery', name: '磁吸应急充电宝', desc: '10000mAh · 夜间应急照明', price: '¥149', icon: 'plus', tag: '热销', img: 'assets/shop/powerbank.png', specs: ['标准版', '带线版'] },
+    { id: 'vest', name: '高可视反光背心', desc: '夜间高危路段可见距离提升', price: '¥59', icon: 'shield', tag: '防护', img: 'assets/shop/vest.png', specs: ['均码', '加大码'] },
+    { id: 'camera', name: '夜行者记录仪', desc: '1080P 夜视 · 一键留存证据', price: '¥259', icon: 'lock', tag: '新品', img: 'assets/shop/recorder.png', specs: ['标准版', '32G 套装'] }
   ];
-  /* 概念商品插画：每件商品独立图案 + 独立渐变，风格统一、离线可用 */
-  function productArt(s) {
-    var arts = {
-      glasses: '<circle cx="38" cy="62" r="16"/><circle cx="82" cy="62" r="16"/><path d="M54 60q6-8 12 0M22 56l-8-8M98 56l8-8"/>',
-      siren: '<path d="M42 84h36l-5-30H47zM60 54V34M43 34h34"/><path d="M34 90h52"/>',
-      light: '<path d="M50 46h20v40H50zM50 46l-8-12h36l-8 12M44 88h32"/>',
-      spray: '<path d="M50 50h20v40H50zM57 50V38h6v12M52 38h16"/><path d="M44 92h32"/>',
-      bag: '<rect x="34" y="46" width="52" height="46" rx="9"/><path d="M48 46v-8a12 12 0 0 1 24 0v8M34 68h52"/>',
-      battery: '<rect x="34" y="36" width="52" height="54" rx="9"/><rect x="52" y="28" width="16" height="8" rx="2"/><path d="M64 48l-12 20h12l-6 18"/>',
-      vest: '<path d="M46 30h28l14 14-8 14-6-6v38H46V52l-6 6-8-14z"/><path d="M46 52h28"/>',
-      camera: '<rect x="28" y="44" width="64" height="38" rx="8"/><circle cx="60" cy="63" r="12"/><path d="M42 44l6-8h24l6 8"/>'
-    };
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + s.c1 + '"/><stop offset="1" stop-color="' + s.c2 + '"/></linearGradient></defs>' +
-      '<rect width="120" height="120" rx="26" fill="url(#g)"/>' +
-      '<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".9">' + (arts[s.art] || arts.spray) + '</g></svg>';
-    return 'data:image/svg+xml,' + encodeURIComponent(svg);
-  }
   var BUDDY_POOL = [
     { name: '林晚', time: '21:30', roads: ['栗庙路', '藏龙大道', '光谷大道'], dest: '藏龙东街地铁站', note: '夜行 3 年 · 已实名' },
     { name: '阿哲', time: '22:00', roads: ['藏龙大道', '夜宵街'], dest: '藏龙东街地铁站', note: 'AR 眼镜体验官 · 已实名' },
@@ -1952,7 +1934,7 @@ XA.bindPageEvents = function () {
     return SKUS.map(function (s) {
       return '<button class="cm-good" data-action="shop-buy" data-sku="' + s.id + '">' +
         '<span class="cm-good-tag">' + s.tag + '</span>' +
-        '<img class="cm-good-ico cm-good-img" src="' + productArt(s) + '" alt="' + esc(s.name) + '产品图">' +
+        '<img class="cm-good-ico cm-good-img" src="' + s.img + '" alt="' + esc(s.name) + '产品图">' +
         '<b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' +
         '<span class="cm-good-price">' + s.price + '<em>单独付费</em></span></button>';
     }).join('');
