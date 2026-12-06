@@ -1706,8 +1706,8 @@ html[data-scheme="light"] [data-screen="community"] .cm-pane .cm-zone{background
 .cm-pane[data-cm-pane="shop"] .cm-goods,
 .cm-pane[data-cm-pane="shop"] .cm-note{margin-left:var(--safe);margin-right:var(--safe)}
 /* 12px 统一节奏：分类 → 正品保障 → 安心好物 → 商品网格，避免忽大忽小 */
-.cm-pane[data-cm-pane="shop"] .cm-benefit{margin-top:0;margin-bottom:12px}
-.cm-pane[data-cm-pane="shop"] .cm-section-head{margin-top:0;margin-bottom:12px}
+.cm-pane[data-cm-pane="shop"] .cm-benefit{margin-top:0;margin-bottom:4px}
+.cm-pane[data-cm-pane="shop"] .cm-section-head{margin-top:0;margin-bottom:4px}
 .cm-pane[data-cm-pane="shop"] .cm-goods{gap:12px}
 .cm-pane[data-cm-pane="shop"] .cm-note{margin-top:14px;margin-bottom:6px}
 .cm-good{min-height:0;padding:10px;gap:6px;border-radius:18px}
