@@ -143,6 +143,23 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .sos-confirm .cancel-hold:active{transform:scale(.96);background:rgba(255,255,255,.22)}
 .sos-confirm .cancel-hold .hold-fill{position:absolute;inset:0 auto 0 0;width:0;background:rgba(255,255,255,.13)}
 .sos-confirm .sos-cancel-tip{color:#c99a97;font-size:10px;letter-spacing:.04em;margin-top:12px}
+/* 两种求助方式：两个横向并排的圆角按钮（左=静音求助，右=发出警报） */
+.sos-confirm-actions{display:flex;gap:10px;width:min(320px,86%);margin:26px 0 16px}
+.sos-confirm .sos-option{
+  flex:1;min-height:92px;border-radius:18px;padding:12px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  transition:transform .15s,background .18s,box-shadow .18s;
+}
+.sos-confirm .sos-option b{font-size:12px;font-weight:800;letter-spacing:.01em;line-height:1.25;text-align:center;color:#fff}
+.sos-confirm .sos-option small{font-size:9px;letter-spacing:.03em;color:rgba(255,255,255,.62)}
+.sos-confirm .sos-option .so-ico{width:26px;height:26px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;margin-bottom:1px}
+.sos-confirm .sos-option .so-ico .ico{width:14px;height:14px;fill:none;stroke:currentColor}
+.sos-confirm .sos-option:active{transform:scale(.96)}
+.sos-confirm .sos-option.quiet{background:radial-gradient(circle at 35% 25%,#ff7d72,#e02f27);box-shadow:0 8px 22px rgba(230,74,63,.32)}
+.sos-confirm .sos-option.quiet .so-ico{background:rgba(255,255,255,.18);color:#fff}
+.sos-confirm .sos-option.siren{border:1px solid rgba(255,140,120,.55);background:rgba(255,91,82,.12)}
+.sos-confirm .sos-option.siren b{color:#ffd0c8}
+.sos-confirm .sos-option.siren .so-ico{background:rgba(255,140,120,.16);color:#ffd0c8}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes blink{50%{opacity:.25}}
 .live-dot,.pulse-dot,.online-dot,.synced-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
