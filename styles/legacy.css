@@ -2040,3 +2040,88 @@ html:not([data-scheme="light"]) .risk-popover{
 
 /* ===== 社区顶栏只保留标题，移除右上角用户入口 ===== */
 [data-screen="community"] .cm-top-band .cm-profile-card{display:none!important}
+
+/* ===== 启动加载页：黑紫霓虹玻璃 ===== */
+.splash{
+  background:radial-gradient(620px 460px at 50% 28%,rgba(122,72,255,.28),transparent 68%),
+             radial-gradient(520px 420px at 86% 82%,rgba(255,95,174,.18),transparent 66%),
+             linear-gradient(160deg,#100d22,#080614 72%);
+}
+.splash-glow{background:radial-gradient(circle,rgba(169,123,255,.22),transparent 70%);filter:blur(2px)}
+.splash-logo{
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(140deg,rgba(255,255,255,.1),transparent 42%),rgba(34,27,62,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.2),0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(169,123,255,.28);
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+}
+.splash-brand{color:var(--text);text-shadow:0 0 18px rgba(169,123,255,.24)}
+.splash-brand span{color:var(--dim)}
+.splash-title{color:#d8c9ff}
+.splash-progress{height:4px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.splash-progress i{
+  background:linear-gradient(90deg,var(--violet2),var(--neon) 58%,var(--pinkglow));
+  box-shadow:0 0 14px rgba(169,123,255,.55);
+}
+.splash-status{color:var(--dim)}
+
+/* ===== 登录/注册页：黑紫霓虹玻璃 ===== */
+.login-screen{
+  background:radial-gradient(520px 420px at 18% 10%,rgba(122,72,255,.26),transparent 68%),
+             radial-gradient(520px 420px at 88% 88%,rgba(255,95,174,.16),transparent 66%),
+             linear-gradient(160deg,#100d22,#080614 72%);
+}
+.login-screen .login-logo{
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(140deg,rgba(255,255,255,.1),transparent 42%),rgba(34,27,62,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.2),0 18px 44px rgba(0,0,0,.5),0 0 34px rgba(169,123,255,.24);
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+}
+.login-screen .login-title{color:var(--text);text-shadow:0 0 22px rgba(169,123,255,.28)}
+.login-screen .login-sub{color:var(--muted)}
+.login-screen .login-label{color:var(--muted)}
+.login-screen .login-input{
+  color:var(--text);
+  background:linear-gradient(140deg,rgba(255,255,255,.1),transparent 38%),rgba(30,21,56,.76);
+  border:1px solid rgba(210,190,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -2px 0 rgba(0,0,0,.2),0 10px 22px rgba(0,0,0,.24);
+  backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+  transition:border-color .2s,box-shadow .2s;
+}
+.login-screen .login-input::placeholder{color:var(--dim)}
+.login-screen .login-input:focus{
+  border-color:rgba(169,123,255,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 3px rgba(169,123,255,.12),0 12px 26px rgba(0,0,0,.3);
+}
+.login-screen .login-code-hint{color:#d8c4ff}
+html .login-screen .code-btn{
+  color:#e4d1ff;border:1px solid rgba(210,190,255,.28);
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 42%,rgba(0,0,0,.08)),linear-gradient(135deg,rgba(122,72,255,.28),rgba(255,95,174,.16));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.26),0 5px 0 rgba(8,4,18,.5),0 12px 24px rgba(0,0,0,.28);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  transition:transform .15s,box-shadow .15s;
+}
+html .login-screen .code-btn:active{transform:translateY(2px) scale(.98);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.24),0 3px 0 rgba(8,4,18,.5),0 8px 16px rgba(0,0,0,.26)}
+html .login-screen .code-btn:disabled{opacity:.55;cursor:default;color:var(--dim);border-color:rgba(210,190,255,.12);background:rgba(255,255,255,.03);box-shadow:none;transform:none;backdrop-filter:none}
+html .login-screen .login-btn{
+  color:#fff;border:1px solid rgba(255,255,255,.22);
+  background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 44%),linear-gradient(100deg,var(--violet2),var(--neon) 58%,var(--pinkglow));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(0,0,0,.16),0 5px 0 rgba(32,8,64,.5),0 16px 34px rgba(116,72,255,.34);
+  backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);
+  transition:transform .15s,box-shadow .15s;
+}
+html .login-screen .login-btn:active{transform:translateY(2px) scale(.99);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(0,0,0,.18),0 3px 0 rgba(32,8,64,.5),0 10px 22px rgba(116,72,255,.3)}
+.login-screen .login-skip{
+  color:var(--muted);border:1px solid rgba(210,190,255,.16);
+  background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 46%),rgba(30,21,56,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.2),0 4px 0 rgba(8,4,18,.45),0 10px 20px rgba(0,0,0,.22);
+  backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  padding:10px 14px;border-radius:13px;transition:transform .15s,box-shadow .15s;
+}
+.login-screen .login-skip:active{transform:translateY(2px) scale(.99);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 0 rgba(8,4,18,.45),0 6px 14px rgba(0,0,0,.2)}
+.login-screen .login-foot{
+  color:var(--dim);text-shadow:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 42%),rgba(30,21,56,.56);
+  border:1px solid rgba(210,190,255,.14);border-radius:14px;padding:12px 14px;
+  backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.22);
+}
