@@ -269,9 +269,9 @@
         '<div class="ng-bubble" id="ngBubble">' +
           '<div class="ng-body"><span class="ng-count" id="ngCount"></span>' +
           '<h3 id="ngTitle"></h3><p id="ngDesc"></p>' +
+          '<div class="ng-dots" id="ngDots"></div>' +
           '<button class="ng-next" data-action="next-guide" id="ngNext">下一步</button></div>' +
         '</div>' +
-        '<div class="ng-dots" id="ngDots"></div>' +
         '<button class="ng-skip" data-action="skip-guide">跳过引导</button>' +
       '</div>');
     XA.ngStep = 0;

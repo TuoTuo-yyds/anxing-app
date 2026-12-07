@@ -2609,7 +2609,7 @@ html .login-screen .code-btn{
 .ng-arrow{position:absolute;z-index:3;width:0;height:0;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent}
 .ng-arrow.down{border-top:10px solid #7ef6ff}
 .ng-arrow.up{border-bottom:10px solid #7ef6ff}
-.ng-dots{position:absolute;left:0;right:0;bottom:calc(var(--tabh) + var(--sab) + var(--tab-gap) + 86px);z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.ng-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 11px;pointer-events:none}
 .ng-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.32);transition:width .2s}
 .ng-dots i.on{width:18px;border-radius:99px;background:#7ef6ff}
 .ng-skip{position:absolute;top:calc(var(--sab) + 16px);right:16px;z-index:3;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700}
