@@ -492,28 +492,10 @@
     var h = XA.$('#guideHint'); if (h) h.classList.add('is-hidden');
     if (!XA.guideDismissed) { XA.guideShown = false; XA.guidePending = true; }
   }
-  function showGuideHint() {
-    if (XA.guideDismissed) return;
-    var h = XA.$('#guideHint');
-    if (h) { h.classList.remove('is-hidden'); XA.guideShown = true; return; }
-    /* 兜底：模板缺失时才动态创建 */
-    var phone = XA.$('#phone'); if (!phone) return;
-    phone.insertAdjacentHTML('beforeend',
-      '<div class="guide-hint" id="guideHint" role="status">' +
-      '<span class="guide-hint-ico">' + ic('glasses') + '</span>' +
-      '<span class="guide-hint-copy"><b>第一次来安星？</b><small>5 步看懂真实定位 · 真实地点 · 分级求救</small></span>' +
-      '<button class="guide-hint-go" data-action="open-guide">查看</button>' +
-      '<button class="guide-hint-x" data-action="dismiss-guide-hint" aria-label="关闭引导提示">' + ic('close') + '</button></div>');
-    XA.guideShown = true;
-  }
-  XA.maybeStartGuide = function () {
-    if (XA.guideDismissed) return;
-    if (XA.current !== 'home') return;
-    XA.guidePending = false;
-    showGuideHint();
-  };
-  XA.actions['dismiss-guide-hint'] = function () { XA.dismissGuideHint(); };
-  function scheduleGuideHint() { XA.guidePending = true; XA.maybeStartGuide(); }
+  function showGuideHint() {}
+  XA.maybeStartGuide = function () {};
+  XA.actions['dismiss-guide-hint'] = function () {};
+  function scheduleGuideHint() {}
   XA.scheduleGuideHint = scheduleGuideHint;
   function closeLogin() {
     var el = XA.$('#loginScreen');
@@ -1695,8 +1677,7 @@
   };
   XA.paintShareState();
 
-  /* 无论是否已登录，都独立安排一次新版使用引导提示（内容更新后老用户也能看到） */
-  if (XA.scheduleGuideHint) XA.scheduleGuideHint();
+  /* 已按用户要求移除使用引导提示与教程，不再自动弹出 */
   var profileCard = XA.$('[data-screen="profile"] .profile-card');
   if (profileCard) profileCard.addEventListener('click', function () { XA.actions['open-login'](); });
   document.addEventListener('click', function (e) {

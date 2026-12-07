@@ -2586,3 +2586,6 @@ html .login-screen .code-btn{
 .gm-route-line{display:none!important}
 .gm-screen{height:176px}
 .gm-status{height:18px;flex:none;display:flex;align-items:center}
+
+/* 已按用户要求移除首次引导与教程界面 */
+.guide-hint,.guide-layer,[data-action="open-guide"]{display:none!important}

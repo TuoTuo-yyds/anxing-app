@@ -262,7 +262,6 @@ XA_SCREENS.profile = `
   <div class="section-title profile-section"><h3 data-i18n="settings">设置</h3><small data-i18n="settingsSub">守护偏好与账号</small></div>
   <div class="menu-group">
     <button data-action="settings"><span class="menu-ico mint">${ic('settings')}</span><span data-i18n="settings">设置</span><small data-i18n="settingsPageSub">个性、安全与设备</small>${ic('chevron')}</button>
-    <button data-action="open-guide"><span class="menu-ico blue">${ic('glasses')}</span><span>使用指南</span><small>功能说明与操作演示</small>${ic('chevron')}</button>
   </div>
   <div class="menu-group">
     <button data-action="feedback"><span class="menu-ico amber">${ic('comment')}</span><span data-i18n="feedback">问题反馈</span><small data-i18n="feedbackSub">联系客服</small>${ic('chevron')}</button>

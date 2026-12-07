@@ -413,9 +413,9 @@
     XA.toast('目的地已设置 · 点击【开始导航】出发');
   };
   XA.actions.recenter = recenter;
-  XA.actions['open-guide'] = guide;
-  XA.actions['skip-guide'] = endGuide;
-  XA.actions['next-guide'] = function () { if (XA.guideStep >= GUIDE_STEPS.length) endGuide(); else { XA.guideStep++; renderGuide(); } };
+  XA.actions['open-guide'] = function () {};
+  XA.actions['skip-guide'] = function () {};
+  XA.actions['next-guide'] = function () {};
   var ROUTE_INFO = { A: ['栗庙路主线', '92', '86%', '12 处', '+3 分钟'], B: ['藏龙支路捷径', '78', '61%', '8 处', '+0 分钟'], C: ['藏龙大道夜市', '64', '43%', '5 处', '-3 分钟'] };
   XA.actions['route-detail'] = function (el) {
     var k = el && el.dataset.route ? el.dataset.route : 'A';
