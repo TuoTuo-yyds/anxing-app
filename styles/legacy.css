@@ -2619,3 +2619,25 @@ html[data-scheme=light] .ng-bubble p{color:rgba(20,36,61,.72)}
 html[data-scheme=light] .ng-dots i{background:rgba(20,36,61,.26)}
 html[data-scheme=light] .ng-dots i.on{background:#1a9fd4}
 html[data-scheme=light] .ng-skip{color:#23405e;border-color:rgba(20,64,110,.2);background:rgba(255,255,255,.72)}
+
+/* ============ 伴行音乐主视觉：霓虹艺术人像唱片 ============ */
+.vinyl.cover-night::before,
+.vinyl.cover-city-glow::before,
+.vinyl.cover-rain::before,
+.vinyl.cover-fruity::before,
+.vinyl.cover-forest::before,
+.vinyl.cover-march::before{
+  background-image:url('../assets/music/neon-portrait.jpg')!important;
+  background-size:150%!important;
+  background-position:center 26%!important;
+}
+.vinyl.cover-night::before{filter:hue-rotate(18deg) saturate(1.05)}
+.vinyl.cover-city-glow::before{filter:hue-rotate(-32deg) saturate(1.1)}
+.vinyl.cover-rain::before{filter:hue-rotate(-58deg) saturate(.95)}
+.vinyl.cover-forest::before{filter:hue-rotate(92deg) saturate(.9)}
+.vinyl.cover-march::before{filter:hue-rotate(-14deg) saturate(1.15)}
+/* 中心标签缩小，让人像充分露出 */
+.vinyl-label{width:38px;height:38px;background:rgba(9,8,22,.58);border-color:rgba(255,255,255,.24);gap:1px}
+.vinyl-label b{font-size:8px;max-width:32px}
+.vinyl-label small{font-size:6px}
+html:not([data-scheme="light"]) .vinyl-label{background:rgba(9,8,22,.5)}
