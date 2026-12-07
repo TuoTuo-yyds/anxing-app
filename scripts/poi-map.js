@@ -287,10 +287,14 @@
     var target = XA.$(s.sel);
     if (!target) { XA.ngStep++; return ngRender(); }
     var pr = phone.getBoundingClientRect(), tr = target.getBoundingClientRect();
+    /* 电脑端手机边框可能被 transform:scale 缩放：getBoundingClientRect 拿到的是
+       屏幕像素，而这里写入的是 #phone 内部未缩放的 CSS 像素，必须先除回缩放比。 */
+    var scale = phone.offsetWidth ? (pr.width / phone.offsetWidth) : 1;
+    if (!scale || !isFinite(scale) || scale <= 0) scale = 1;
     var round = /sos-tab|\.tab\[/.test(s.sel);
     var pad = round ? 9 : 6;
-    var l = tr.left - pr.left - pad, t = tr.top - pr.top - pad;
-    var w = tr.width + pad * 2, h = tr.height + pad * 2;
+    var l = (tr.left - pr.left) / scale - pad, t = (tr.top - pr.top) / scale - pad;
+    var w = tr.width / scale + pad * 2, h = tr.height / scale + pad * 2;
     hole.style.left = l + 'px'; hole.style.top = t + 'px';
     hole.style.width = w + 'px'; hole.style.height = h + 'px';
     hole.style.borderRadius = round ? '50%' : (getComputedStyle(target).borderRadius || '16px');
@@ -306,11 +310,12 @@
       dots.innerHTML = d;
     }
     var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var pw = phone.offsetWidth, ph = phone.offsetHeight;
     var cx = l + w / 2;
-    var bl = Math.max(10, Math.min(cx - bw / 2, pr.width - bw - 10));
+    var bl = Math.max(10, Math.min(cx - bw / 2, pw - bw - 10));
     var bt = s.pos === 'below' ? t + h + 16 : t - bh - 16;
     if (bt < 10) bt = t + h + 16;
-    if (bt + bh > pr.height - 10) bt = t - bh - 16;
+    if (bt + bh > ph - 10) bt = t - bh - 16;
     bubble.style.left = bl + 'px'; bubble.style.top = bt + 'px';
     var above = bt < t;
     arrow.style.left = cx + 'px';
