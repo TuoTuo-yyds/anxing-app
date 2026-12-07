@@ -255,17 +255,6 @@
     { sel: '.tab[data-tab="profile"]', title: '你的守护都在「我的」',
       desc: '紧急联系人、夜行记录、使用指南和设置都集中在这里，随时找得到。', pos: 'above' }
   ];
-  var NG_MASCOT = '<svg class="ng-mascot-svg" viewBox="0 0 64 64" aria-hidden="true">' +
-    '<defs><linearGradient id="ngStarG" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffdc55"/><stop offset="1" stop-color="#ffab2e"/>' +
-    '</linearGradient></defs>' +
-    '<path d="M32 4 L39 22 L59 23 L43 36 L48 55 L32 44 L16 55 L21 36 L5 23 L25 22 Z" fill="url(#ngStarG)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>' +
-    '<ellipse cx="25.5" cy="30" rx="2.5" ry="3.2" fill="#39280e"/>' +
-    '<ellipse cx="38.5" cy="30" rx="2.5" ry="3.2" fill="#39280e"/>' +
-    '<path d="M27.5 36.5 Q32 41 36.5 36.5" fill="none" stroke="#39280e" stroke-width="2.2" stroke-linecap="round"/>' +
-    '<circle cx="19" cy="35" r="3" fill="#ff8b8b" opacity=".55"/>' +
-    '<circle cx="45" cy="35" r="3" fill="#ff8b8b" opacity=".55"/>' +
-    '</svg>';
   function ngOpen() {
     XA.guideShown = true;
     var hint = XA.$('#guideHint'); if (hint) hint.classList.add('is-hidden');
@@ -278,13 +267,12 @@
         '<div class="ng-hole" id="ngHole"></div>' +
         '<div class="ng-arrow" id="ngArrow"></div>' +
         '<div class="ng-bubble" id="ngBubble">' +
-          '<div class="ng-mascot">' + NG_MASCOT + '</div>' +
           '<div class="ng-body"><span class="ng-count" id="ngCount"></span>' +
           '<h3 id="ngTitle"></h3><p id="ngDesc"></p>' +
-          '<button class="ng-next" data-action="ng-next" id="ngNext">下一步</button></div>' +
+          '<button class="ng-next" data-action="next-guide" id="ngNext">下一步</button></div>' +
         '</div>' +
         '<div class="ng-dots" id="ngDots"></div>' +
-        '<button class="ng-skip" data-action="ng-skip">跳过引导</button>' +
+        '<button class="ng-skip" data-action="skip-guide">跳过引导</button>' +
       '</div>');
     XA.ngStep = 0;
     ngRender();
