@@ -2708,3 +2708,6 @@ html[data-scheme=light] .shop-buy-row .shop-buy-opt.on{color:#14243d}
 .shop-order-foot em{font-style:normal;font-size:10px;color:var(--mint)}
 .shop-viewer{margin:10px 0 4px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:12px}
 .shop-viewer img{display:block;width:100%;max-height:360px;object-fit:contain}
+/* 商城标题去掉 h3 默认上下外边距，压缩“安心好物”上方空白 */
+.cm-pane[data-cm-pane="shop"] .cm-section-head h3,
+#cmShop .cm-section-head h3{margin:0}
