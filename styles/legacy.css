@@ -2554,3 +2554,20 @@ html .login-screen .code-btn{
 .gm-cm-card em,.gm-pf-row em{font-style:normal;color:var(--cyan)}
 .gm-cm-btn{height:20px;flex:none;margin-top:auto;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;background:linear-gradient(100deg,var(--aqua),var(--orchid))}
 .gm-pf-card{background:linear-gradient(100deg,rgba(255,211,107,.16),rgba(255,123,216,.16));border-color:rgba(255,211,107,.3)}
+
+/* 社区 / 伴行 / 我的：标题顶端、左安全距离与字号字重完全统一 */
+[data-screen="entertainment"] .page-head.flat,
+[data-screen="community"] .page-head.flat,
+[data-screen="profile"] .page-head.flat{padding-top:18px;padding-bottom:12px}
+[data-screen="community"] .page-head,
+.cm-top-band .page-head{padding-left:var(--safe);padding-right:var(--safe)}
+[data-screen="entertainment"] .head-title.left,
+[data-screen="community"] .head-title.left,
+[data-screen="profile"] .head-title.left{flex:1;min-width:0}
+[data-screen="entertainment"] .head-title h2,
+[data-screen="community"] .head-title h2,
+[data-screen="profile"] .head-title h2{font-size:28px;font-weight:700;line-height:43.4px;letter-spacing:.02em}
+[data-screen="entertainment"] .head-title small,
+[data-screen="community"] .head-title small,
+[data-screen="profile"] .head-title small{font-size:9px;font-weight:400;line-height:13.95px}
+[data-screen="community"] .head-title.left h2{font-weight:700}
