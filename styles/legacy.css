@@ -1840,3 +1840,84 @@ html:not([data-scheme="light"]) [data-screen="entertainment"] .vinyl.playing{
 html:not([data-scheme="light"]) [data-screen="entertainment"] .track-channel{
   color:#e4d1ff;border-color:rgba(169,123,255,.32);background:rgba(169,123,255,.1);
 }
+
+/* ===== 3D 玻璃按钮：所有主操作/次级按钮统一高光、厚度和按压反馈 ===== */
+html:not([data-scheme="light"]) .icon-btn,
+html:not([data-scheme="light"]) .square-btn,
+html:not([data-scheme="light"]) .chip,
+html:not([data-scheme="light"]) .option-row,
+html:not([data-scheme="light"]) .cm-post-bar button,
+html:not([data-scheme="light"]) .cm-req button,
+html:not([data-scheme="light"]) .cm-add-search button,
+html:not([data-scheme="light"]) .cm-compose-btn,
+html:not([data-scheme="light"]) .player-controls button,
+html:not([data-scheme="light"]) .fq-login-mini button,
+html:not([data-scheme="light"]) .fanqie-add,
+html:not([data-scheme="light"]) [data-action="book-tab"],
+html:not([data-scheme="light"]) [data-book-speed],
+html:not([data-scheme="light"]) .book-controls button,
+html:not([data-scheme="light"]) .bk-tabs button,
+html:not([data-scheme="light"]) .menu-group button,
+html:not([data-scheme="light"]) .side-drawer>button,
+html:not([data-scheme="light"]) .sheet-close,
+html:not([data-scheme="light"]) .float-btn,
+html:not([data-scheme="light"]) .loc-btn,
+html:not([data-scheme="light"]) .sync-btn,
+html:not([data-scheme="light"]) .shortcuts button,
+html:not([data-scheme="light"]) .ai-chip,
+html:not([data-scheme="light"]) .sc-compose-bar button,
+html:not([data-scheme="light"]) .sc-search button,
+html:not([data-scheme="light"]) .sc-chat-bar button,
+html:not([data-scheme="light"]) .sc-cmt-input button,
+html:not([data-scheme="light"]) .sc-req button,
+html:not([data-scheme="light"]) .sc-post-bar button{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.02) 38%,rgba(0,0,0,.08)),radial-gradient(100% 80% at 18% 0,rgba(169,123,255,.15),transparent 70%);
+  background-color:rgba(30,21,56,.72);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.26),0 5px 0 rgba(8,4,18,.5),0 12px 24px rgba(0,0,0,.28),0 0 16px rgba(169,123,255,.08);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+}
+html:not([data-scheme="light"]) .primary-btn,
+html:not([data-scheme="light"]) .home-search-btn,
+html:not([data-scheme="light"]) .player-controls .play-btn{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.24),transparent 42%),linear-gradient(100deg,var(--violet2),var(--neon) 58%,var(--pinkglow));
+  background-color:transparent;color:#fff;
+  border-color:rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(55,15,100,.38),0 6px 0 rgba(32,8,64,.5),0 14px 30px rgba(116,72,255,.34);
+}
+html:not([data-scheme="light"]) .cm-tab,
+html:not([data-scheme="light"]) .cm-subtab,
+html:not([data-scheme="light"]) .ent-tab,
+html:not([data-scheme="light"]) .mode-tile,
+html:not([data-scheme="light"]) .playlist,
+html:not([data-scheme="light"]) .book-card,
+html:not([data-scheme="light"]) .continue-card,
+html:not([data-scheme="light"]) .bs-tab,
+html:not([data-scheme="light"]) .poi-item,
+html:not([data-scheme="light"]) .route-card{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.13),transparent 42%),radial-gradient(110% 80% at 16% 0,rgba(169,123,255,.13),transparent 72%);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.22),0 5px 0 rgba(10,5,20,.42),0 12px 26px rgba(0,0,0,.28);
+  backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25);
+}
+html:not([data-scheme="light"]) .tab.active{
+  background-color:rgba(34,24,62,.62);border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.24),0 4px 0 rgba(8,4,18,.42),0 10px 22px rgba(0,0,0,.26);
+}
+html:not([data-scheme="light"]) .cm-tab.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.22),0 5px 0 rgba(10,5,20,.4),0 10px 24px rgba(var(--rgb),.2),0 0 18px rgba(var(--rgb),.22)}
+html:not([data-scheme="light"]) .cm-post-bar button.on{background-color:rgba(255,143,143,.14);border-color:rgba(255,143,143,.46)}
+html:not([data-scheme="light"]) .chip.active{background-color:rgba(127,240,212,.12);border-color:rgba(127,240,212,.5)}
+html:not([data-scheme="light"]) .book-card.is-current{border-color:rgba(127,240,212,.55)}
+html:not([data-scheme="light"]) .icon-btn:active,
+html:not([data-scheme="light"]) .square-btn:active,
+html:not([data-scheme="light"]) .primary-btn:active,
+html:not([data-scheme="light"]) .home-search-btn:active,
+html:not([data-scheme="light"]) .player-controls button:active,
+html:not([data-scheme="light"]) .cm-tab:active,
+html:not([data-scheme="light"]) .ent-tab:active,
+html:not([data-scheme="light"]) .mode-tile:active,
+html:not([data-scheme="light"]) .playlist:active,
+html:not([data-scheme="light"]) .cm-post-bar button:active{
+  transform:translateY(2px) scale(.98);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.36),0 1px 0 rgba(8,4,18,.5),0 5px 12px rgba(0,0,0,.24);
+}
