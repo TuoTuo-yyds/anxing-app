@@ -2571,3 +2571,18 @@ html .login-screen .code-btn{
 [data-screen="community"] .head-title small,
 [data-screen="profile"] .head-title small{font-size:9px;font-weight:400;line-height:13.95px}
 [data-screen="community"] .head-title.left h2{font-weight:700}
+
+/* 教程箭头：精确三角 + 短连接线，避免文字字形和装饰折线造成“歪”的观感 */
+.gm-arrow{
+  width:0;height:0;font-size:0;line-height:0;background:none;text-shadow:none;
+  border-left:7px solid transparent;border-right:7px solid transparent;
+  filter:drop-shadow(0 0 6px rgba(125,249,255,.8));
+}
+.gm-arrow.above{border-top:10px solid var(--cyan);border-bottom:0;transform:translate(-50%,-100%)!important}
+.gm-arrow.below{border-bottom:10px solid var(--cyan);border-top:0;transform:translate(-50%,0)!important}
+.gm-arrow::after{content:'';position:absolute;left:-1px;width:2px;height:4px;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.gm-arrow.above::after{top:100%}
+.gm-arrow.below::after{bottom:100%}
+.gm-route-line{display:none!important}
+.gm-screen{height:176px}
+.gm-status{height:18px;flex:none;display:flex;align-items:center}

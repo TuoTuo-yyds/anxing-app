@@ -289,12 +289,12 @@
         '<span class="gm-pf-row">设置 · 使用指南<em>进入</em></span>' +
       '</span>';
     } else {
-      inner = '<span class="gm-search" data-gm="search">' + ic('search') + '输入地点或品牌<span class="gm-search-btn">搜索</span></span>' +
+      inner = '<span class="gm-status">安星 · 夜行守护</span>' +
+        '<span class="gm-search" data-gm="search">' + ic('search') + '输入地点或品牌<span class="gm-search-btn">搜索</span></span>' +
         '<span class="gm-map">' +
           '<span class="gm-nearby" data-gm="nearby"><i></i>附近 12 人</span>' +
           '<span class="gm-float" data-gm="risk">' + ic('warning') + '</span>' +
           '<span class="gm-locate" data-gm="locate">' + ic('pin') + '</span>' +
-          '<span class="gm-route-line"></span>' +
           '<span class="gm-me">' + ic('navigation') + '</span>' +
         '</span>' +
         '<span class="gm-route" data-gm="route">推荐路线 A　【开始导航】</span>';
@@ -308,7 +308,7 @@
         '<i data-gm="tab-profile">' + ic('user') + '</i>' +
       '</span>' +
       '<span class="gm-spot" id="gmSpot"></span>' +
-      '<span class="gm-arrow" id="gmArrow">↓</span>' +
+      '<span class="gm-arrow" id="gmArrow"></span>' +
       '</div><small>界面示意图 · 已圈出「' + esc(s.label) + '」</small></div>';
   }
   /* 关键修复：不再用百分比猜位置。渲染完成后实测目标元素相对示意图的
@@ -328,12 +328,10 @@
     spot.style.left = l + 'px'; spot.style.top = top + 'px';
     spot.style.width = w + 'px'; spot.style.height = h + 'px';
     spot.style.borderRadius = s.shape === 'round' ? '50%' : Math.round(Math.min(w, h) / 2) + 'px';
-    /* 箭头在框上方；若上方空间不足则移到框下方并翻转方向 */
-    var above = top > 26;
+    /* 箭头统一放在高亮框上方，向下指向目标，避免方向不一致 */
     arrow.style.left = (l + w / 2) + 'px';
-    arrow.style.top = above ? (top - 3) + 'px' : (top + h + 3) + 'px';
-    arrow.textContent = above ? '↓' : '↑';
-    arrow.classList.toggle('below', !above);
+    arrow.style.top = (top - 4) + 'px';
+    arrow.className = 'gm-arrow above';
   }
   function clearGuideHl() { XA.$$('.guide-hl').forEach(function (el) { el.classList.remove('guide-hl'); }); }
   function guide() {
