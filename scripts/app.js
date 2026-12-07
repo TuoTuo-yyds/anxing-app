@@ -300,7 +300,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
   if (XA.$('.sos-confirm.open') && XA._sosCancel) { XA._sosCancel(); return; }
   if (XA.$('#modalLayer.open')) { XA.closeModal(); return; }
-  if (XA.$('#guideLayer') && XA.actions['skip-guide']) { XA.actions['skip-guide'](); return; }
+  if ((XA.$('#ngLayer') || XA.$('#guideLayer')) && XA.actions['skip-guide']) { XA.actions['skip-guide'](); return; }
   var rp = XA.$('#riskPopover.open'); if (rp && XA.actions['close-risk']) XA.actions['close-risk']();
 });
 

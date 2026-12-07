@@ -60,6 +60,14 @@ XA_SCREENS.home = `
     <button data-action="open-ar">${ic('glasses')}AR 眼镜</button>
     <button data-tab="profile">${ic('user')}我的</button>
   </div>
+
+  <!-- 首次使用引导提示：点「去看看」进入星宝聚光灯功能引导 -->
+  <div class="guide-hint" id="guideHint" role="status">
+    <span class="guide-hint-ico">${ic('shield')}</span>
+    <span class="guide-hint-copy"><b>第一次来安星？</b><small>花 30 秒看看怎么用</small></span>
+    <button class="guide-hint-go" data-action="open-guide">去看看</button>
+    <button class="guide-hint-x" data-action="dismiss-guide-hint" aria-label="关闭引导提示">${ic('close')}</button>
+  </div>
 </section>`;
 
 XA_SCREENS.route = `

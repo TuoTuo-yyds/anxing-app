@@ -238,139 +238,100 @@
     XA.go('home');
     setTimeout(function () { var i = XA.$('#homeSearchInput'); if (i) { i.focus(); renderSuggest(i.value); } }, 120);
   }
-  /* ---------- 使用指南：按当前 3.0 真实交互重写七步 ----------
-     每条含：标题、说明（做什么）、原则（为什么这么设计）、示意图目标元素 gm、
-     以及真实界面里的高亮 target。文案遵循八大原则，术语与实际界面完全一致。 */
-  var GUIDE_STEPS = [
-    { title: '搜索真实地点',
-      tip: '顶部输入地铁站、店铺、小区或景点，搜索框下方直接列出真实地点与距离；点其中一条就直接看到该地点的地址、类别、坐标，并可立即选择路线导航。',
-      why: '易学性 · 效率：一步到位，不用在两层列表之间来回点。',
-      gm: 'search', label: '顶部搜索框', target: '.home-search', shape: 'pill' },
-    { title: '看清身边的守护信息',
-      tip: '「附近 12 人」是演示数据，用来展示同路段夜行者的呈现方式；右侧按钮切换风险点位，状态会明确写着「已隐藏 / 已显示」；定位按钮随时回到你的真实位置。',
-      why: '可见性 · 反馈：信息常驻可见，每次操作都有明确回应。',
-      gm: 'nearby', label: '附近同行者', target: '.nearby-chip', shape: 'pill' },
-    { title: '沿真实路线出发',
-      tip: '选好地点后比较安全分、路灯与监控，点「开始导航」；地图上会出现沿道路的引导线与橙色终点，缩放拖动都跟着走，右下角可一键回到完整路线。',
-      why: '一致性 · 用户控制：路线与终点始终跟着地图，随时可退出。',
-      gm: 'route', label: '开始导航', target: '.route-start[data-action="start-nav"]', shape: 'pill' },
-    { title: '夜路有声音陪着',
-      tip: '伴行页有音乐、听书与 AR 眼镜入口。不想被打扰时随时切回导航，声音不会挡住任何安全操作。',
-      why: '容错 · 美观：陪伴是可选的，不打断主任务。',
-      gm: 'tab-music', label: '伴行标签', target: '.tab[data-tab="entertainment"]', shape: 'round' },
-    { title: '按危险程度求救',
-      tip: '中央「求救」分两级：有点不安先「共享实时位置」（不报警、不打扰警方）；确认危险才进 SOS，确认后仍有可取消的倒计时。',
-      why: '容错 · 用户控制：不必小题大做，误触也来得及取消。',
-      gm: 'tab-help', label: '求救按钮', target: '.sos-tab', shape: 'round' },
-    { title: '在社区交换夜行经验',
-      tip: '社区可看夜行动态、安全提醒和商城好物；看到有用的路线经验先收藏，路上不要边走边操作。',
-      why: '社会证明 · 克制：信息可浏览，但不打断主任务。',
-      gm: 'tab-community', label: '社区标签', target: '.tab[data-tab="community"]', shape: 'round' },
-    { title: '在我的里管理守护',
-      tip: '「我的」集中管理守护联系人、夜行记录、使用指南与设置；需要帮助时从这里快速回到安全工具。',
-      why: '一致性 · 可回溯：设置与记录集中在一处，随时找得到。',
-      gm: 'tab-profile', label: '我的标签', target: '.tab[data-tab="profile"]', shape: 'round' }
+  /* ---------- 功能引导：星宝聚光灯（全新设计） ----------
+     真实界面变暗 + 聚光灯圈出目标 + 吉祥物气泡讲解 + 下一步，
+     取代原先的模拟小屏教程。 */
+  var NG_STEPS = [
+    { sel: '.home-search', title: '先搜一搜，去哪儿都方便',
+      desc: '输入地点或品牌，下方直接列出真实地点和距离。点一条就能看详情、规划路线。', pos: 'below' },
+    { sel: '.nearby-chip', title: '看看谁在你附近',
+      desc: '这里展示同路段的夜行伙伴与守护资源，夜里赶路也能知道身边有人。', pos: 'above' },
+    { sel: '.tab[data-tab="entertainment"]', title: '夜路有「伴行」',
+      desc: '切到伴行，音乐和听书陪你走完这段路，声音不会挡住任何安全操作。', pos: 'above' },
+    { sel: '.sos-tab', title: '紧急时一键求救',
+      desc: '有点不安先共享实时位置；真遇到危险再进 SOS，确认后还有可取消的倒计时。', pos: 'above' },
+    { sel: '.tab[data-tab="community"]', title: '来社区聊聊夜行',
+      desc: '看看大家的路线经验与安全提醒，觉得有用的先收藏，路上别边走边操作。', pos: 'above' },
+    { sel: '.tab[data-tab="profile"]', title: '你的守护都在「我的」',
+      desc: '紧急联系人、夜行记录、使用指南和设置都集中在这里，随时找得到。', pos: 'above' }
   ];
-  /* 示意图：每个可指向元素带 data-gm，圆圈由 positionSpot() 实测坐标后精确套住 */
-  function mockHtml(s) {
-    var inner;
-    if (s.gm === 'tab-community') {
-      inner = '<span class="gm-community">' +
-        '<span class="gm-cm-head">夜行社区<em>12 人在线</em></span>' +
-        '<span class="gm-cm-card">同路段夜行分享<em>已收藏</em></span>' +
-        '<span class="gm-cm-card">安全提醒 · 路灯维修<em>查看</em></span>' +
-        '<span class="gm-cm-btn">安心商城 · 夜行装备</span>' +
-      '</span>';
-    } else if (s.gm === 'tab-profile') {
-      inner = '<span class="gm-profile">' +
-        '<span class="gm-pf-card">安星用户<em>VIP</em></span>' +
-        '<span class="gm-pf-row">守护管理<em>3 人</em></span>' +
-        '<span class="gm-pf-row">夜行记录<em>12 条</em></span>' +
-        '<span class="gm-pf-row">设置 · 使用指南<em>进入</em></span>' +
-      '</span>';
-    } else {
-      inner = '<span class="gm-status">安星 · 夜行守护</span>' +
-        '<span class="gm-search" data-gm="search">' + ic('search') + '输入地点或品牌<span class="gm-search-btn">搜索</span></span>' +
-        '<span class="gm-map">' +
-          '<span class="gm-nearby" data-gm="nearby"><i></i>附近 12 人</span>' +
-          '<span class="gm-float" data-gm="risk">' + ic('warning') + '</span>' +
-          '<span class="gm-locate" data-gm="locate">' + ic('pin') + '</span>' +
-          '<span class="gm-me">' + ic('navigation') + '</span>' +
-        '</span>' +
-        '<span class="gm-route" data-gm="route">推荐路线 A　【开始导航】</span>';
-    }
-    return '<div class="guide-mock"><div class="gm-screen" id="gmScreen">' + inner +
-      '<span class="gm-tabs">' +
-        '<i data-gm="tab-nav">' + ic('navigation') + '</i>' +
-        '<i data-gm="tab-music">' + ic('music') + '</i>' +
-        '<i class="gm-help" data-gm="tab-help">求救</i>' +
-        '<i data-gm="tab-community">' + ic('users') + '</i>' +
-        '<i data-gm="tab-profile">' + ic('user') + '</i>' +
-      '</span>' +
-      '<span class="gm-spot" id="gmSpot"></span>' +
-      '<span class="gm-arrow" id="gmArrow"></span>' +
-      '</div><small>界面示意图 · 已圈出「' + esc(s.label) + '」</small></div>';
-  }
-  /* 关键修复：不再用百分比猜位置。渲染完成后实测目标元素相对示意图的
-     真实矩形，按原尺寸外扩 padding 套框，保证圆圈完整、端正地包住目标。 */
-  function positionSpot(s) {
-    var screen = XA.$('#gmScreen'), spot = XA.$('#gmSpot'), arrow = XA.$('#gmArrow');
-    if (!screen || !spot || !arrow) return;
-    var t = XA.$('[data-gm="' + s.gm + '"]', screen);
-    if (!t) return;
-    var sr = screen.getBoundingClientRect(), tr = t.getBoundingClientRect();
-    if (!tr.width || !tr.height) return;
-    var cs = getComputedStyle(screen);
-    var bl = parseFloat(cs.borderLeftWidth) || 0, bt = parseFloat(cs.borderTopWidth) || 0;
-    var pad = s.shape === 'round' ? 6 : 5;
-    var w = tr.width + pad * 2, h = tr.height + pad * 2;
-    var l = tr.left - sr.left - bl - pad, top = tr.top - sr.top - bt - pad;
-    spot.style.left = l + 'px'; spot.style.top = top + 'px';
-    spot.style.width = w + 'px'; spot.style.height = h + 'px';
-    spot.style.borderRadius = s.shape === 'round' ? '50%' : Math.round(Math.min(w, h) / 2) + 'px';
-    /* 箭头统一放在高亮框上方，向下指向目标，避免方向不一致 */
-    arrow.style.left = (l + w / 2) + 'px';
-    arrow.style.top = (top - 4) + 'px';
-    arrow.className = 'gm-arrow above';
-  }
-  function clearGuideHl() { XA.$$('.guide-hl').forEach(function (el) { el.classList.remove('guide-hl'); }); }
-  function guide() {
-    /* 「我的 → 使用指南」是显式入口，任何时候都必须能打开，
-       不受"已看过/已关闭"状态影响；打开时收起底部提示栏避免重叠。 */
+  var NG_MASCOT = '<svg class="ng-mascot-svg" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<defs><linearGradient id="ngStarG" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffdc55"/><stop offset="1" stop-color="#ffab2e"/>' +
+    '</linearGradient></defs>' +
+    '<path d="M32 4 L39 22 L59 23 L43 36 L48 55 L32 44 L16 55 L21 36 L5 23 L25 22 Z" fill="url(#ngStarG)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<ellipse cx="25.5" cy="30" rx="2.5" ry="3.2" fill="#39280e"/>' +
+    '<ellipse cx="38.5" cy="30" rx="2.5" ry="3.2" fill="#39280e"/>' +
+    '<path d="M27.5 36.5 Q32 41 36.5 36.5" fill="none" stroke="#39280e" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<circle cx="19" cy="35" r="3" fill="#ff8b8b" opacity=".55"/>' +
+    '<circle cx="45" cy="35" r="3" fill="#ff8b8b" opacity=".55"/>' +
+    '</svg>';
+  function ngOpen() {
     XA.guideShown = true;
     var hint = XA.$('#guideHint'); if (hint) hint.classList.add('is-hidden');
     var phone = XA.$('#phone'); if (!phone) return;
-    var old = XA.$('#guideLayer'); if (old) old.remove();
-    phone.insertAdjacentHTML('beforeend', '<div class="guide-layer" id="guideLayer"><div class="guide-card"><span class="guide-step" id="guideStep">1 / ' + GUIDE_STEPS.length + '</span><div id="guideBody"></div><div class="guide-actions"><button data-action="skip-guide">跳过</button><button class="primary-btn" data-action="next-guide" id="guideNext">下一步</button></div></div></div>');
-    XA.guideStep = 1; renderGuide();
+    var old = XA.$('#ngLayer'); if (old) old.remove();
+    var active = XA.$('.screen.active');
+    if (!active || active.dataset.screen !== 'home') XA.go('home');
+    phone.insertAdjacentHTML('beforeend',
+      '<div class="ng-layer" id="ngLayer">' +
+        '<div class="ng-hole" id="ngHole"></div>' +
+        '<div class="ng-arrow" id="ngArrow"></div>' +
+        '<div class="ng-bubble" id="ngBubble">' +
+          '<div class="ng-mascot">' + NG_MASCOT + '</div>' +
+          '<div class="ng-body"><span class="ng-count" id="ngCount"></span>' +
+          '<h3 id="ngTitle"></h3><p id="ngDesc"></p>' +
+          '<button class="ng-next" data-action="ng-next" id="ngNext">下一步</button></div>' +
+        '</div>' +
+        '<div class="ng-dots" id="ngDots"></div>' +
+        '<button class="ng-skip" data-action="ng-skip">跳过引导</button>' +
+      '</div>');
+    XA.ngStep = 0;
+    ngRender();
+    if (XA._ngResize) window.removeEventListener('resize', XA._ngResize);
+    XA._ngResize = function () { ngRender(); };
+    window.addEventListener('resize', XA._ngResize);
   }
-  function renderGuide() {
-    var s = GUIDE_STEPS[XA.guideStep - 1]; if (!s) return;
-    clearGuideHl();
-    var el = XA.$(s.target);
-    if (el) el.classList.add('guide-hl');
-    var stepEl = XA.$('#guideStep'), body = XA.$('#guideBody'), next = XA.$('#guideNext');
-    if (stepEl) stepEl.textContent = XA.guideStep + ' / ' + GUIDE_STEPS.length;
-    if (body) {
-      body.innerHTML = '<h2>' + s.title + '</h2><p>' + s.tip + '</p>' +
-        '<div class="guide-why">' + ic('shield') + '<span>' + s.why + '</span></div>' + mockHtml(s);
+  function ngRender() {
+    var s = NG_STEPS[XA.ngStep]; if (!s) return ngClose();
+    var phone = XA.$('#phone'), hole = XA.$('#ngHole'), bubble = XA.$('#ngBubble'), arrow = XA.$('#ngArrow');
+    if (!phone || !hole || !bubble || !arrow) return;
+    var target = XA.$(s.sel);
+    if (!target) { XA.ngStep++; return ngRender(); }
+    var pr = phone.getBoundingClientRect(), tr = target.getBoundingClientRect();
+    var round = /sos-tab|\.tab\[/.test(s.sel);
+    var pad = round ? 9 : 6;
+    var l = tr.left - pr.left - pad, t = tr.top - pr.top - pad;
+    var w = tr.width + pad * 2, h = tr.height + pad * 2;
+    hole.style.left = l + 'px'; hole.style.top = t + 'px';
+    hole.style.width = w + 'px'; hole.style.height = h + 'px';
+    hole.style.borderRadius = round ? '50%' : (getComputedStyle(target).borderRadius || '16px');
+    var count = XA.$('#ngCount'), title = XA.$('#ngTitle'), desc = XA.$('#ngDesc'), next = XA.$('#ngNext');
+    if (count) count.textContent = (XA.ngStep + 1) + ' / ' + NG_STEPS.length;
+    if (title) title.textContent = s.title;
+    if (desc) desc.textContent = s.desc;
+    if (next) next.textContent = XA.ngStep === NG_STEPS.length - 1 ? '开始体验' : '下一步';
+    var dots = XA.$('#ngDots');
+    if (dots) {
+      var d = '';
+      for (var i = 0; i < NG_STEPS.length; i++) d += '<i' + (i === XA.ngStep ? ' class="on"' : '') + '></i>';
+      dots.innerHTML = d;
     }
-    if (next) next.textContent = XA.guideStep === GUIDE_STEPS.length ? '开始体验' : '下一步';
-    /* innerHTML 后直接同步实测（读取 rect 会强制浏览器完成布局），
-       再用 rAF 兜底一次；不依赖动画帧，任何环境下都精确。 */
-    positionSpot(s);
-    requestAnimationFrame(function () { positionSpot(s); });
-    setTimeout(function () { positionSpot(s); }, 80);
-    if (XA._guideResize) window.removeEventListener('resize', XA._guideResize);
-    XA._guideResize = function () { positionSpot(GUIDE_STEPS[XA.guideStep - 1] || {}); };
-    window.addEventListener('resize', XA._guideResize);
+    var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var cx = l + w / 2;
+    var bl = Math.max(10, Math.min(cx - bw / 2, pr.width - bw - 10));
+    var bt = s.pos === 'below' ? t + h + 16 : t - bh - 16;
+    if (bt < 10) bt = t + h + 16;
+    if (bt + bh > pr.height - 10) bt = t - bh - 16;
+    bubble.style.left = bl + 'px'; bubble.style.top = bt + 'px';
+    var above = bt < t;
+    arrow.style.left = cx + 'px';
+    arrow.style.top = (above ? bt + bh : bt) + 'px';
+    arrow.className = 'ng-arrow ' + (above ? 'down' : 'up');
   }
-  function endGuide() {
-    clearGuideHl();
-    if (XA._guideResize) { window.removeEventListener('resize', XA._guideResize); XA._guideResize = null; }
-    var l = XA.$('#guideLayer'); if (l) l.remove();
-    /* 看完 / 跳过教程后，底部引导提示栏本次收起，
-       并明确提示可随时从「我的 → 使用指南」重新打开；下次打开会重新出现。 */
+  function ngClose() {
+    var l = XA.$('#ngLayer'); if (l) l.remove();
+    if (XA._ngResize) { window.removeEventListener('resize', XA._ngResize); XA._ngResize = null; }
     if (XA.dismissGuideHint) XA.dismissGuideHint();
   }
 
@@ -413,9 +374,12 @@
     XA.toast('目的地已设置 · 点击【开始导航】出发');
   };
   XA.actions.recenter = recenter;
-  XA.actions['open-guide'] = function () {};
-  XA.actions['skip-guide'] = function () {};
-  XA.actions['next-guide'] = function () {};
+  XA.actions['open-guide'] = ngOpen;
+  XA.actions['skip-guide'] = ngClose;
+  XA.actions['next-guide'] = function () {
+    if (XA.ngStep < NG_STEPS.length - 1) { XA.ngStep++; ngRender(); }
+    else ngClose();
+  };
   var ROUTE_INFO = { A: ['栗庙路主线', '92', '86%', '12 处', '+3 分钟'], B: ['藏龙支路捷径', '78', '61%', '8 处', '+0 分钟'], C: ['藏龙大道夜市', '64', '43%', '5 处', '-3 分钟'] };
   XA.actions['route-detail'] = function (el) {
     var k = el && el.dataset.route ? el.dataset.route : 'A';

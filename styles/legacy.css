@@ -2587,8 +2587,37 @@ html .login-screen .code-btn{
 .gm-screen{height:176px}
 .gm-status{height:18px;flex:none;display:flex;align-items:center}
 
-/* 已按用户要求移除首次引导与教程界面 */
-.guide-hint,.guide-layer,[data-action="open-guide"]{display:none!important}
+/* 旧模拟小屏教程已停用，仅保留隐藏兜底；新版引导使用 .ng-* 独立样式 */
+.guide-layer,.guide-mock,.gm-screen,.gm-spot,.gm-arrow{display:none!important}
 
 /* 求救按钮下移，与其余四个标签的中心对齐 */
 .tabbar .sos-tab{margin-top:-7px!important}
+
+/* ============ 功能引导：星宝聚光灯 ============ */
+.ng-layer{position:absolute;inset:0;z-index:215;overflow:hidden}
+.ng-layer::before{content:'';position:absolute;inset:0;z-index:0}
+.ng-hole{position:absolute;z-index:1;pointer-events:none;box-shadow:0 0 0 9999px rgba(8,6,22,.76),0 0 0 2px rgba(126,246,255,.92),0 0 22px 6px rgba(94,224,255,.42);animation:ngPulse 1.8s ease-in-out infinite}
+@keyframes ngPulse{0%,100%{box-shadow:0 0 0 9999px rgba(8,6,22,.76),0 0 0 2px rgba(126,246,255,.92),0 0 18px 4px rgba(94,224,255,.36)}50%{box-shadow:0 0 0 9999px rgba(8,6,22,.76),0 0 0 3px rgba(126,246,255,1),0 0 28px 9px rgba(94,224,255,.55)}}
+.ng-bubble{position:absolute;z-index:3;width:min(268px,calc(100% - 32px));border-radius:20px;padding:15px 16px 14px;background:linear-gradient(150deg,#243c60,#14233f 72%);border:1px solid rgba(126,246,255,.34);box-shadow:0 18px 46px rgba(0,0,0,.55);color:#fff;animation:ngIn .24s ease-out}
+@keyframes ngIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.ng-mascot{position:absolute;top:-30px;left:-10px;width:58px;height:58px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.ng-mascot-svg{width:100%;height:100%;display:block}
+.ng-body{padding-top:6px}
+.ng-count{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#7ef6ff;background:rgba(126,246,255,.12);border:1px solid rgba(126,246,255,.3);border-radius:99px;padding:2px 9px;margin-bottom:8px}
+.ng-bubble h3{margin:0 0 6px;font-size:16px;line-height:1.35;font-weight:800;color:#fff}
+.ng-bubble p{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:rgba(233,242,255,.84)}
+.ng-next{display:block;width:100%;height:38px;border:0;border-radius:12px;background:linear-gradient(100deg,#7ef6ff,#59b9ff);color:#08213a;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(89,185,255,.32)}
+.ng-next:active{transform:translateY(1px)}
+.ng-arrow{position:absolute;z-index:3;width:0;height:0;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent}
+.ng-arrow.down{border-top:10px solid #7ef6ff}
+.ng-arrow.up{border-bottom:10px solid #7ef6ff}
+.ng-dots{position:absolute;left:0;right:0;bottom:calc(var(--tabh) + var(--sab) + var(--tab-gap) + 86px);z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.ng-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.32);transition:width .2s}
+.ng-dots i.on{width:18px;border-radius:99px;background:#7ef6ff}
+.ng-skip{position:absolute;top:calc(var(--sab) + 16px);right:16px;z-index:3;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700}
+html[data-scheme=light] .ng-bubble{background:linear-gradient(150deg,#fff,#f1f7ff);border-color:rgba(20,90,150,.18);color:#14243d}
+html[data-scheme=light] .ng-bubble h3{color:#14243d}
+html[data-scheme=light] .ng-bubble p{color:rgba(20,36,61,.72)}
+html[data-scheme=light] .ng-dots i{background:rgba(20,36,61,.26)}
+html[data-scheme=light] .ng-dots i.on{background:#1a9fd4}
+html[data-scheme=light] .ng-skip{color:#23405e;border-color:rgba(20,64,110,.2);background:rgba(255,255,255,.72)}

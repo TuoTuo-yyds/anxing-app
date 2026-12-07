@@ -492,10 +492,22 @@
     var h = XA.$('#guideHint'); if (h) h.classList.add('is-hidden');
     if (!XA.guideDismissed) { XA.guideShown = false; XA.guidePending = true; }
   }
-  function showGuideHint() {}
-  XA.maybeStartGuide = function () {};
-  XA.actions['dismiss-guide-hint'] = function () {};
-  function scheduleGuideHint() {}
+  function showGuideHint() {
+    var h = XA.$('#guideHint'); if (!h || XA.guideDismissed) return;
+    h.classList.remove('is-hidden');
+    XA.guideShown = true;
+    XA.guidePending = false;
+  }
+  XA.maybeStartGuide = function () {
+    if (XA.guideDismissed || XA.guideShown) return;
+    if (XA.$('#ngLayer')) return;
+    showGuideHint();
+  };
+  XA.actions['dismiss-guide-hint'] = function () { XA.dismissGuideHint(); };
+  function scheduleGuideHint() {
+    if (XA._guideHintTimer) clearTimeout(XA._guideHintTimer);
+    XA._guideHintTimer = setTimeout(function () { XA.maybeStartGuide(); }, 2800);
+  }
   XA.scheduleGuideHint = scheduleGuideHint;
   function closeLogin() {
     var el = XA.$('#loginScreen');
