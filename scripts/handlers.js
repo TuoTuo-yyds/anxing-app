@@ -2218,9 +2218,9 @@ XA.bindPageEvents = function () {
         return '<button data-spec="' + i + '" class="' + (i === 0 ? 'on' : '') + '">' + sp + '</button>';
       }).join('') + '</div>' +
       '<div class="shop-services">' + ic('check') + '正品保障' + ic('check') + '七天无理由' + ic('check') + '顺丰包邮' + ic('check') + '一年质保</div>' +
-      '<div class="shop-buy-row">' +
-        '<button class="ghost-btn" data-action="shop-confirm" data-sku="' + s.id + '">加入购物车</button>' +
-        '<button class="primary-btn" data-action="shop-order" data-sku="' + s.id + '">立即购买</button>' +
+      '<div class="shop-buy-row" role="group" aria-label="购买选项">' +
+        '<button class="shop-buy-opt" data-action="shop-confirm" data-sku="' + s.id + '">' + ic('plus') + '加入购物车</button>' +
+        '<button class="shop-buy-opt on" data-action="shop-order" data-sku="' + s.id + '">' + ic('check') + '立即购买</button>' +
       '</div>');
   };
   XA.actions['shop-video'] = function (el) {

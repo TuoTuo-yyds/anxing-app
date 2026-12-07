@@ -2670,5 +2670,14 @@ html[data-scheme=light] .cm-compose-editor textarea::placeholder{color:rgba(20,3
 .shop-video img{filter:brightness(.82) saturate(.95);object-fit:contain;background:rgba(8,12,20,.5);animation:shopShow 6s ease-in-out infinite alternate}
 @keyframes shopShow{from{transform:scale(1)}to{transform:scale(1.12) translateY(-2%)}}
 .shop-viewer img{animation:shopShow 8s ease-in-out infinite alternate}
+
+/* 商品详情底部：等宽分段选项按钮，优先级靠高亮而非大小差异 */
+.shop-buy-row{display:flex;gap:6px;margin-top:14px;padding:4px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.shop-buy-row .shop-buy-opt{flex:1;height:44px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s,border-color .2s}
+.shop-buy-row .shop-buy-opt .ico{width:14px;height:14px}
+.shop-buy-row .shop-buy-opt:active{transform:scale(.97)}
+.shop-buy-row .shop-buy-opt.on{color:#fff;border-color:rgba(125,249,255,.3);background:linear-gradient(100deg,rgba(125,249,255,.24),rgba(255,123,216,.24));box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.shop-buy-row .shop-buy-opt:not(.on):hover{background:rgba(255,255,255,.06);color:var(--text)}
+html[data-scheme=light] .shop-buy-row .shop-buy-opt.on{color:#14243d}
 .shop-viewer{margin:10px 0 4px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:12px}
 .shop-viewer img{display:block;width:100%;max-height:360px;object-fit:contain}
