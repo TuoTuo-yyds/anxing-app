@@ -238,7 +238,7 @@
     XA.go('home');
     setTimeout(function () { var i = XA.$('#homeSearchInput'); if (i) { i.focus(); renderSuggest(i.value); } }, 120);
   }
-  /* ---------- 使用指南：按当前 3.0 真实交互重写五步 ----------
+  /* ---------- 使用指南：按当前 3.0 真实交互重写七步 ----------
      每条含：标题、说明（做什么）、原则（为什么这么设计）、示意图目标元素 gm、
      以及真实界面里的高亮 target。文案遵循八大原则，术语与实际界面完全一致。 */
   var GUIDE_STEPS = [
@@ -261,21 +261,45 @@
     { title: '按危险程度求救',
       tip: '中央「求救」分两级：有点不安先「共享实时位置」（不报警、不打扰警方）；确认危险才进 SOS，确认后仍有可取消的倒计时。',
       why: '容错 · 用户控制：不必小题大做，误触也来得及取消。',
-      gm: 'tab-help', label: '求救按钮', target: '.sos-tab', shape: 'round' }
+      gm: 'tab-help', label: '求救按钮', target: '.sos-tab', shape: 'round' },
+    { title: '在社区交换夜行经验',
+      tip: '社区可看夜行动态、安全提醒和商城好物；看到有用的路线经验先收藏，路上不要边走边操作。',
+      why: '社会证明 · 克制：信息可浏览，但不打断主任务。',
+      gm: 'tab-community', label: '社区标签', target: '.tab[data-tab="community"]', shape: 'round' },
+    { title: '在我的里管理守护',
+      tip: '「我的」集中管理守护联系人、夜行记录、使用指南与设置；需要帮助时从这里快速回到安全工具。',
+      why: '一致性 · 可回溯：设置与记录集中在一处，随时找得到。',
+      gm: 'tab-profile', label: '我的标签', target: '.tab[data-tab="profile"]', shape: 'round' }
   ];
   /* 示意图：每个可指向元素带 data-gm，圆圈由 positionSpot() 实测坐标后精确套住 */
   function mockHtml(s) {
-    return '<div class="guide-mock"><div class="gm-screen" id="gmScreen">' +
-      '' +
-      '<span class="gm-search" data-gm="search">' + ic('search') + '输入地点或品牌<span class="gm-search-btn">搜索</span></span>' +
-      '<span class="gm-map">' +
-        '<span class="gm-nearby" data-gm="nearby"><i></i>附近 12 人</span>' +
-        '<span class="gm-float" data-gm="risk">' + ic('warning') + '</span>' +
-        '<span class="gm-locate" data-gm="locate">' + ic('pin') + '</span>' +
-        '<span class="gm-route-line"></span>' +
-        '<span class="gm-me">' + ic('navigation') + '</span>' +
-      '</span>' +
-      '<span class="gm-route" data-gm="route">推荐路线 A　【开始导航】</span>' +
+    var inner;
+    if (s.gm === 'tab-community') {
+      inner = '<span class="gm-community">' +
+        '<span class="gm-cm-head">夜行社区<em>12 人在线</em></span>' +
+        '<span class="gm-cm-card">同路段夜行分享<em>已收藏</em></span>' +
+        '<span class="gm-cm-card">安全提醒 · 路灯维修<em>查看</em></span>' +
+        '<span class="gm-cm-btn">安心商城 · 夜行装备</span>' +
+      '</span>';
+    } else if (s.gm === 'tab-profile') {
+      inner = '<span class="gm-profile">' +
+        '<span class="gm-pf-card">安星用户<em>VIP</em></span>' +
+        '<span class="gm-pf-row">守护管理<em>3 人</em></span>' +
+        '<span class="gm-pf-row">夜行记录<em>12 条</em></span>' +
+        '<span class="gm-pf-row">设置 · 使用指南<em>进入</em></span>' +
+      '</span>';
+    } else {
+      inner = '<span class="gm-search" data-gm="search">' + ic('search') + '输入地点或品牌<span class="gm-search-btn">搜索</span></span>' +
+        '<span class="gm-map">' +
+          '<span class="gm-nearby" data-gm="nearby"><i></i>附近 12 人</span>' +
+          '<span class="gm-float" data-gm="risk">' + ic('warning') + '</span>' +
+          '<span class="gm-locate" data-gm="locate">' + ic('pin') + '</span>' +
+          '<span class="gm-route-line"></span>' +
+          '<span class="gm-me">' + ic('navigation') + '</span>' +
+        '</span>' +
+        '<span class="gm-route" data-gm="route">推荐路线 A　【开始导航】</span>';
+    }
+    return '<div class="guide-mock"><div class="gm-screen" id="gmScreen">' + inner +
       '<span class="gm-tabs">' +
         '<i data-gm="tab-nav">' + ic('navigation') + '</i>' +
         '<i data-gm="tab-music">' + ic('music') + '</i>' +
@@ -296,9 +320,11 @@
     if (!t) return;
     var sr = screen.getBoundingClientRect(), tr = t.getBoundingClientRect();
     if (!tr.width || !tr.height) return;
+    var cs = getComputedStyle(screen);
+    var bl = parseFloat(cs.borderLeftWidth) || 0, bt = parseFloat(cs.borderTopWidth) || 0;
     var pad = s.shape === 'round' ? 6 : 5;
     var w = tr.width + pad * 2, h = tr.height + pad * 2;
-    var l = tr.left - sr.left - pad, top = tr.top - sr.top - pad;
+    var l = tr.left - sr.left - bl - pad, top = tr.top - sr.top - bt - pad;
     spot.style.left = l + 'px'; spot.style.top = top + 'px';
     spot.style.width = w + 'px'; spot.style.height = h + 'px';
     spot.style.borderRadius = s.shape === 'round' ? '50%' : Math.round(Math.min(w, h) / 2) + 'px';
@@ -336,6 +362,7 @@
        再用 rAF 兜底一次；不依赖动画帧，任何环境下都精确。 */
     positionSpot(s);
     requestAnimationFrame(function () { positionSpot(s); });
+    setTimeout(function () { positionSpot(s); }, 80);
     if (XA._guideResize) window.removeEventListener('resize', XA._guideResize);
     XA._guideResize = function () { positionSpot(GUIDE_STEPS[XA.guideStep - 1] || {}); };
     window.addEventListener('resize', XA._guideResize);

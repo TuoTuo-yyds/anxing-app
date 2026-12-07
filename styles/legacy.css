@@ -2536,3 +2536,21 @@ html .login-screen .code-btn{
 .toast--info{--toast-accent:var(--cyan)}
 .toast--warn{--toast-accent:var(--sun)}
 .toast--error{--toast-accent:var(--orchid)}
+
+/* toast 下移到提示条与底栏之间，既不挡“第一次来安星”，也不压底栏 */
+.toast{bottom:calc(var(--tabh) + var(--sab) + var(--tab-gap) + 4px)!important}
+
+/* 教程高亮框/箭头：用实测矩形定位，修正歪斜 */
+.gm-spot{transform:none!important;box-sizing:border-box;z-index:5}
+.gm-arrow{z-index:6;transform:translate(-50%,-100%)!important}
+.gm-arrow.below{transform:translate(-50%,0)!important}
+.gm-tabs{position:relative;z-index:2;margin-top:auto}
+
+/* 教程新增：社区 / 我的 界面示意 */
+.gm-community,.gm-profile{position:absolute;left:8px;right:8px;top:8px;bottom:30px;display:flex;flex-direction:column;gap:5px;z-index:1}
+.gm-cm-head,.gm-pf-card{height:22px;flex:none;border-radius:7px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:800;color:#e4fbff;background:linear-gradient(100deg,rgba(125,249,255,.18),rgba(255,123,216,.14));border:1px solid rgba(125,249,255,.3)}
+.gm-cm-head em,.gm-pf-card em{font-style:normal;font-size:8px;padding:2px 5px;border-radius:6px;background:rgba(255,123,216,.25);color:#ffd9f3}
+.gm-cm-card,.gm-pf-row{height:20px;flex:none;border-radius:6px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;font-size:8px;color:#cfe6f2;background:rgba(255,255,255,.06);border:1px solid rgba(210,238,255,.12)}
+.gm-cm-card em,.gm-pf-row em{font-style:normal;color:var(--cyan)}
+.gm-cm-btn{height:20px;flex:none;margin-top:auto;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;background:linear-gradient(100deg,var(--aqua),var(--orchid))}
+.gm-pf-card{background:linear-gradient(100deg,rgba(255,211,107,.16),rgba(255,123,216,.16));border-color:rgba(255,211,107,.3)}
