@@ -1882,17 +1882,52 @@ XA.bindPageEvents = function () {
   }
   XA.actions['cm-compose'] = function () {
     var logged = !!(XA_SOCIAL && XA_SOCIAL.me);
+    XA._cmComposeFile = null;
     XA.openSheet(
       '<h3>写一条夜行记</h3>' +
       '<div class="sheet-sub">' + (logged ? '发布后大家都能看到 · 最新帖子排在最前' : '尚未登录社交账号 · 帖子仅保存在本机，登录后可与大家同步') + '</div>' +
-      '<div class="form-row"><textarea id="cmComposeText" rows="5" maxlength="500" placeholder="写下走过的夜路、发现的问题，或希望安星加的功能、地图上的标记…"></textarea></div>' +
-      '<div class="form-row"><label>路段（选填）</label><input id="cmComposeRoad" maxlength="40" placeholder="如：藏龙东街 → 美院南门"></div>' +
-      '<div class="cm-compose-foot"><label class="cm-attach">+ 配图<input type="file" id="cmComposeImg" accept="image/*" hidden></label>' +
+      '<div class="cm-compose-editor">' +
+      '<textarea id="cmComposeText" rows="4" maxlength="500" placeholder="写下走过的夜路、发现的问题，或希望安星加的功能、地图上的标记…"></textarea>' +
+      '<div class="cm-compose-editor-foot"><span>点击空白处即可输入</span><span id="cmComposeCount">0 / 500</span></div>' +
+      '</div>' +
+      '<div class="form-row cm-compose-road"><label>路段（选填）</label><input id="cmComposeRoad" maxlength="40" placeholder="如：藏龙东街 → 美院南门"></div>' +
+      '<div class="cm-compose-preview" id="cmComposePreview"></div>' +
+      '<div class="cm-pick" id="cmPick" hidden>' +
+      '<button data-action="cm-pick-camera">拍照</button>' +
+      '<button data-action="cm-pick-gallery">从相册选择</button>' +
+      '<input type="file" id="cmComposeCamera" accept="image/*" capture="environment" hidden>' +
+      '<input type="file" id="cmComposeGallery" accept="image/*" hidden>' +
+      '</div>' +
+      '<div class="cm-compose-foot"><button class="cm-attach" data-action="cm-toggle-pick">＋ 配图</button>' +
       '<button class="primary-btn cm-publish" data-action="cm-publish">发布</button></div>'
     );
+    var t = XA.$('#cmComposeText'), c = XA.$('#cmComposeCount');
+    if (t && c) t.addEventListener('input', function () { c.textContent = t.value.length + ' / 500'; });
+    ['cmComposeCamera', 'cmComposeGallery'].forEach(function (id) {
+      var f = XA.$('#' + id); if (!f) return;
+      f.addEventListener('change', function () { if (f.files && f.files[0]) cmAttachImage(f.files[0]); });
+    });
+  };
+  function cmAttachImage(file) {
+    XA._cmComposeFile = file;
+    var box = XA.$('#cmComposePreview'), pick = XA.$('#cmPick');
+    if (pick) pick.hidden = true;
+    if (!box) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      box.innerHTML = '<div class="cm-img-preview"><img src="' + String(reader.result) + '" alt="配图预览"><button data-action="cm-clear-image">移除</button></div>';
+    };
+    reader.readAsDataURL(file);
+  }
+  XA.actions['cm-toggle-pick'] = function () { var p = XA.$('#cmPick'); if (p) p.hidden = !p.hidden; };
+  XA.actions['cm-pick-camera'] = function () { var i = XA.$('#cmComposeCamera'); if (i) i.click(); };
+  XA.actions['cm-pick-gallery'] = function () { var i = XA.$('#cmComposeGallery'); if (i) i.click(); };
+  XA.actions['cm-clear-image'] = function () {
+    XA._cmComposeFile = null;
+    var b = XA.$('#cmComposePreview'); if (b) b.innerHTML = '';
   };
   XA.actions['cm-publish'] = function () {
-    var t = XA.$('#cmComposeText'), r = XA.$('#cmComposeRoad'), f = XA.$('#cmComposeImg');
+    var t = XA.$('#cmComposeText'), r = XA.$('#cmComposeRoad');
     var text = (t && t.value || '').trim();
     if (!text) { XA.toast('写点内容再发布', 'warn'); return; }
     var post = {
@@ -1904,7 +1939,8 @@ XA.bindPageEvents = function () {
       var arr = cmLoad(CM_POSTS, []); arr.push(post); cmSave(CM_POSTS, arr);
       XA.closeModal(); renderCmFeed(); XA.toast('已发布 · 你的帖子排在最上面', 'success');
     }
-    var file = f && f.files && f.files[0];
+    var file = XA._cmComposeFile;
+    XA._cmComposeFile = null;
     if (!file) { finish([]); return; }
     var reader = new FileReader();
     reader.onload = function () {
@@ -2164,17 +2200,18 @@ XA.bindPageEvents = function () {
   XA.actions['shop-buy'] = function (el) {
     var s = SKUS.filter(function (x) { return x.id === el.dataset.sku; })[0]; if (!s) return;
     XA.openSheet(
+      '<div class="shop-top-gap"></div>' +
       '<div class="shop-hero" style="background:' + s.grad + '">' +
-        '<span class="shop-hero-ico">' + ic(s.icon) + '</span>' +
+        '<img class="shop-hero-img" src="' + s.img + '" alt="' + s.name + '">' +
         '<span class="shop-hero-badge">' + s.tag + '</span>' +
       '</div>' +
       '<h3>' + s.name + '</h3><div class="sheet-sub">' + s.desc + '</div>' +
       '<div class="shop-price">' + s.price + '<em>单独付费 · 概念演示</em></div>' +
-      '<button class="shop-video" data-action="shop-video">' +
-        '<img src="assets/video-night.jpg" alt="商品演示视频">' +
+      '<button class="shop-video" data-action="shop-video" data-sku="' + s.id + '">' +
+        '<img src="' + s.img + '" alt="商品展示图">' +
         '<span class="shop-video-mask"></span>' +
         '<span class="shop-video-play">▶</span>' +
-        '<small>商品演示视频 · 00:32</small>' +
+        '<small>商品展示动效 · 点击查看大图</small>' +
       '</button>' +
       '<div class="setting-line"><span><b>选择规格</b><small>不同规格价格一致（演示）</small></span></div>' +
       '<div class="seg" id="shopSpecs">' + s.specs.map(function (sp, i) {
@@ -2186,7 +2223,13 @@ XA.bindPageEvents = function () {
         '<button class="primary-btn" data-action="shop-order" data-sku="' + s.id + '">立即购买</button>' +
       '</div>');
   };
-  XA.actions['shop-video'] = function () { XA.toast('演示视频 · 概念原型暂无真实播放'); };
+  XA.actions['shop-video'] = function (el) {
+    var s = SKUS.filter(function (x) { return x.id === (el && el.dataset && el.dataset.sku); })[0];
+    if (!s) return;
+    XA.openSheet('<div class="shop-top-gap"></div><h3>' + s.name + '</h3><div class="sheet-sub">商品高清展示图 · 概念原型</div>' +
+      '<div class="shop-viewer"><img src="' + s.img + '" alt="' + s.name + '"></div>' +
+      '<div class="shop-services">' + ic('check') + '图片来自本地素材 · 无外部网络依赖</div>');
+  };
   XA.actions['shop-order'] = function (el) {
     var s = SKUS.filter(function (x) { return x.id === el.dataset.sku; })[0]; if (!s) return;
     XA.closeModal();

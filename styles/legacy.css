@@ -2641,3 +2641,34 @@ html[data-scheme=light] .ng-skip{color:#23405e;border-color:rgba(20,64,110,.2);b
 .vinyl-label b{font-size:8px;max-width:32px}
 .vinyl-label small{font-size:6px}
 html:not([data-scheme="light"]) .vinyl-label{background:rgba(9,8,22,.5)}
+
+/* ============ 写夜行记：朋友圈式深色编辑器 ============ */
+.cm-compose-editor{margin:2px 0 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);overflow:hidden}
+.cm-compose-editor textarea{display:block;width:100%;min-height:96px;padding:13px 14px 6px;border:0;outline:0;resize:vertical;background:transparent;color:var(--text);font-size:13px;line-height:1.7}
+.cm-compose-editor textarea::placeholder{color:var(--dim)}
+.cm-compose-editor-foot{display:flex;justify-content:space-between;padding:0 14px 10px;font-size:10px;color:var(--dim)}
+.cm-compose-road{margin-top:0}
+.cm-compose-preview{margin-top:10px}
+.cm-img-preview{position:relative;display:inline-block;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cm-img-preview img{display:block;width:96px;height:96px;object-fit:cover}
+.cm-img-preview button{position:absolute;right:5px;top:5px;border:0;border-radius:9px;padding:3px 7px;background:rgba(6,9,15,.7);color:#fff;font-size:9px}
+.cm-pick{display:flex;gap:8px;margin-top:10px}
+.cm-pick[hidden]{display:none}
+.cm-pick button{flex:1;height:40px;border-radius:12px;border:1px solid rgba(127,240,212,.3);background:rgba(127,240,212,.10);color:var(--mint);font-size:12px;font-weight:700}
+.cm-pick button:active{transform:scale(.98)}
+.cm-compose-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.cm-attach{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 16px;border:1px dashed rgba(127,240,212,.38);border-radius:12px;background:rgba(127,240,212,.05);color:var(--mint);font-size:12px;font-weight:700}
+html[data-scheme=light] .cm-compose-editor{background:rgba(20,40,70,.03)}
+html[data-scheme=light] .cm-compose-editor textarea{color:var(--text)}
+html[data-scheme=light] .cm-compose-editor textarea::placeholder{color:rgba(20,36,61,.45)}
+
+/* ============ 安心商城详情：真实商品图 / 大图查看 / 关闭按钮留白 ============ */
+.shop-top-gap{height:18px}
+.shop-hero{background-size:cover;background-position:center}
+.shop-hero-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:10px 30px 8px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.shop-hero-badge{z-index:2;top:auto;bottom:10px}
+.shop-video img{filter:brightness(.82) saturate(.95);object-fit:contain;background:rgba(8,12,20,.5);animation:shopShow 6s ease-in-out infinite alternate}
+@keyframes shopShow{from{transform:scale(1)}to{transform:scale(1.12) translateY(-2%)}}
+.shop-viewer img{animation:shopShow 8s ease-in-out infinite alternate}
+.shop-viewer{margin:10px 0 4px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:12px}
+.shop-viewer img{display:block;width:100%;max-height:360px;object-fit:contain}
