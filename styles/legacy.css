@@ -1921,3 +1921,47 @@ html:not([data-scheme="light"]) .cm-post-bar button:active{
   transform:translateY(2px) scale(.98);
   box-shadow:inset 0 2px 6px rgba(0,0,0,.36),0 1px 0 rgba(8,4,18,.5),0 5px 12px rgba(0,0,0,.24);
 }
+
+/* ===== 我的页：守护管理 / 设置改成柔和玻璃列表，去掉厚重横条 ===== */
+html:not([data-scheme="light"]) [data-screen="profile"] .profile-divider{
+  margin:22px var(--safe) 11px;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.08);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .profile-divider b,
+html:not([data-scheme="light"]) [data-screen="profile"] .section-title h3{
+  font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--text);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .profile-divider small,
+html:not([data-scheme="light"]) [data-screen="profile"] .section-title small{
+  font-size:10px;color:var(--dim);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .section-title.profile-section{
+  margin:20px var(--safe) 10px;
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group{
+  margin:0 var(--safe) 12px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 35%),radial-gradient(110% 80% at 0 0,rgba(169,123,255,.11),transparent 66%),rgba(24,18,44,.64);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 32px rgba(0,0,0,.22);
+  backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group button{
+  height:52px;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.06);
+  background:transparent;box-shadow:none;backdrop-filter:none;transform:none;
+  color:var(--text);font-size:12px;
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group button:last-child{border-bottom:0}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group button:active{
+  background:rgba(169,123,255,.09);transform:scale(.99);box-shadow:none;
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-ico{
+  width:30px;height:30px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%),rgba(169,123,255,.1);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.2);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-ico .ico{width:15px;height:15px}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group button>small{margin-left:auto;color:var(--dim);font-size:10px}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group button>.ico:last-child{width:12px;height:12px;color:rgba(255,255,255,.42);margin-left:10px}
+html:not([data-scheme="light"]) [data-screen="profile"] .logout-row{color:#ff9a92}
+html:not([data-scheme="light"]) [data-screen="profile"] .logout-row .menu-ico{background:rgba(255,91,82,.12);border-color:rgba(255,91,82,.22);color:var(--coral)}
+html:not([data-scheme="light"]) [data-screen="profile"] .version{margin-top:18px;color:var(--dim);font-size:9px}
