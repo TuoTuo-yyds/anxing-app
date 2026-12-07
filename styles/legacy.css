@@ -1965,3 +1965,62 @@ html:not([data-scheme="light"]) [data-screen="profile"] .menu-group button>.ico:
 html:not([data-scheme="light"]) [data-screen="profile"] .logout-row{color:#ff9a92}
 html:not([data-scheme="light"]) [data-screen="profile"] .logout-row .menu-ico{background:rgba(255,91,82,.12);border-color:rgba(255,91,82,.22);color:var(--coral)}
 html:not([data-scheme="light"]) [data-screen="profile"] .version{margin-top:18px;color:var(--dim);font-size:9px}
+
+/* ===== 我的页宽度对齐：父容器已有 --safe 内边距，子块不能再加 margin ===== */
+html:not([data-scheme="light"]) [data-screen="profile"] .profile-divider,
+html:not([data-scheme="light"]) [data-screen="profile"] .section-title.profile-section{margin-left:0;margin-right:0}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-group{margin-left:0;margin-right:0;width:100%}
+
+/* ===== 首页搜索安全距离：与其他页面标题起点一致（安全区 + 6px） ===== */
+.home-search{top:calc(6px + var(--sat))}
+.loc-status{top:calc(62px + var(--sat))}
+.nearby-chip{top:calc(104px + var(--sat))}
+.home-floats{top:calc(62px + var(--sat))}
+
+/* ===== 首页浮层统一为黑紫玻璃材质 ===== */
+html:not([data-scheme="light"]) .home-search{
+  background:linear-gradient(140deg,rgba(255,255,255,.1),transparent 38%),linear-gradient(135deg,rgba(42,31,76,.82),rgba(12,9,28,.9));
+  border-color:rgba(210,190,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.32),0 0 18px rgba(169,123,255,.08);
+  backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+}
+html:not([data-scheme="light"]) .home-search>.ico{color:var(--violet)}
+html:not([data-scheme="light"]) .loc-status,
+html:not([data-scheme="light"]) .nearby-chip{
+  background:linear-gradient(140deg,rgba(255,255,255,.1),transparent 36%),linear-gradient(135deg,rgba(40,29,74,.88),rgba(11,8,26,.92));
+  border-color:rgba(190,156,255,.26);color:#f5f1ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.2),0 12px 30px rgba(0,0,0,.34),0 0 16px rgba(169,123,255,.08);
+  backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);
+}
+html:not([data-scheme="light"]) .loc-status .loc-dot,
+html:not([data-scheme="light"]) .nearby-pulse{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+html:not([data-scheme="light"]) .nearby-pulse::after{border-color:var(--violet)}
+html:not([data-scheme="light"]) .loc-status .loc-retry,
+html:not([data-scheme="light"]) .nearby-cta{color:#d8c4ff}
+html:not([data-scheme="light"]) .loc-status.ok{border-color:rgba(190,156,255,.3)}
+html:not([data-scheme="light"]) .home-floats .float-btn{
+  background:linear-gradient(150deg,rgba(255,255,255,.1),transparent 46%),rgba(34,24,62,.82);
+  border-color:rgba(210,190,255,.18);color:#e4d8ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.3);
+  backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+}
+html:not([data-scheme="light"]) .home-floats .float-btn.active{color:#e4d1ff;border-color:rgba(169,123,255,.5)}
+html:not([data-scheme="light"]) .float-state{
+  background:rgba(34,24,62,.84);border-color:rgba(190,156,255,.2);color:#d8c4ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px rgba(0,0,0,.3);
+}
+html:not([data-scheme="light"]) .guide-hint{
+  background:linear-gradient(140deg,rgba(255,255,255,.1),transparent 38%),rgba(34,24,62,.92);
+  border-color:rgba(190,156,255,.24);color:#f5f1ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 16px 38px rgba(0,0,0,.4),0 0 18px rgba(169,123,255,.08);
+  backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+}
+html:not([data-scheme="light"]) .guide-hint-ico{background:rgba(169,123,255,.16);color:var(--violet);border:1px solid rgba(169,123,255,.24)}
+html:not([data-scheme="light"]) .guide-hint-go{
+  background:linear-gradient(100deg,var(--violet2),var(--neon) 58%,var(--pinkglow));color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 0 rgba(32,8,64,.5),0 10px 22px rgba(116,72,255,.32);
+}
+html:not([data-scheme="light"]) .risk-popover{
+  background:linear-gradient(140deg,rgba(255,255,255,.09),transparent 36%),rgba(30,21,56,.94);
+  border-color:rgba(190,156,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 44px rgba(0,0,0,.5);
+  backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+}
