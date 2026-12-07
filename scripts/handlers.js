@@ -1717,7 +1717,10 @@ XA.bindPageEvents = function () {
   if (typeof XA.buddy.freeLeft !== 'number') XA.buddy.freeLeft = 3;
   if (!Array.isArray(XA.buddy.reservations)) XA.buddy.reservations = [];
   XA.vip = load('xa_vip', { plan: null, since: 0 });
-  XA.shopCart = [];
+  XA.shopCart = load('xa_shop_cart', []);
+  XA.shopOrders = load('xa_shop_orders', []);
+  if (!Array.isArray(XA.shopCart)) XA.shopCart = [];
+  if (!Array.isArray(XA.shopOrders)) XA.shopOrders = [];
 
   var PLANS = { month: ['月包', '¥12', '适合临时夜行'], quarter: ['季包', '¥30', '省 ¥6 · 最受欢迎'], year: ['年包', '¥98', '省 ¥46 · 长期守护'] };
   var SKUS = [
@@ -2230,14 +2233,79 @@ XA.bindPageEvents = function () {
       '<div class="shop-viewer"><img src="' + s.img + '" alt="' + s.name + '"></div>' +
       '<div class="shop-services">' + ic('check') + '图片来自本地素材 · 无外部网络依赖</div>');
   };
+  function shopSyncCounts() {
+    save('xa_shop_cart', XA.shopCart);
+    save('xa_shop_orders', XA.shopOrders);
+    XA.$$('.shop-cart-count').forEach(function (e) { e.textContent = XA.shopCart.length; });
+    XA.$$('.shop-order-count').forEach(function (e) { e.textContent = XA.shopOrders.length; });
+  }
+  function shopRow(s, extra) {
+    return '<div class="shop-list-row"><img src="' + s.img + '" alt="' + esc(s.name) + '">' +
+      '<span><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small><em>' + s.price + '</em></span>' + (extra || '') + '</div>';
+  }
+  function shopPriceNum(s) { return Number(String(s.price).replace(/[^\d.]/g, '')) || 0; }
+  function shopOpenCart() {
+    var html = '<h3>我的购物车</h3><div class="sheet-sub">演示商品 · 不会产生真实订单或扣费</div>';
+    if (!XA.shopCart.length) html += '<div class="shop-empty">' + ic('plus') + '<b>购物车还是空的</b><small>去安心好物看看夜行装备吧</small></div>';
+    else {
+      html += '<div class="shop-list">' + XA.shopCart.map(function (id, i) {
+        var s = SKUS.filter(function (x) { return x.id === id; })[0]; if (!s) return '';
+        return shopRow(s, '<button class="shop-row-del" data-action="shop-cart-remove" data-index="' + i + '">移除</button>');
+      }).join('') + '</div>';
+      var total = XA.shopCart.reduce(function (n, id) {
+        var s = SKUS.filter(function (x) { return x.id === id; })[0]; return n + (s ? shopPriceNum(s) : 0);
+      }, 0);
+      html += '<div class="shop-total"><span>合计</span><b>¥' + total.toLocaleString() + '</b></div>' +
+        '<button class="primary-btn" data-action="shop-cart-checkout">结算并生成演示订单</button>';
+    }
+    XA.openSheet(html);
+  }
+  function shopOpenOrders() {
+    var html = '<h3>我的订单</h3><div class="sheet-sub">仅保存在本机 · 概念演示订单</div>';
+    if (!XA.shopOrders.length) html += '<div class="shop-empty">' + ic('clock') + '<b>还没有订单</b><small>购买或结算后，订单会显示在这里</small></div>';
+    else {
+      html += '<div class="shop-list">' + XA.shopOrders.map(function (o) {
+        return '<div class="shop-order-row"><div class="shop-order-head"><b>订单 ' + esc(o.id) + '</b><span>' + esc(o.time) + '</span></div>' +
+          '<small>' + esc(o.names) + '</small><div class="shop-order-foot"><b>' + o.total + '</b><em>' + esc(o.status) + '</em></div></div>';
+      }).join('') + '</div><button class="ghost-btn" data-action="shop-orders-clear">清空演示订单</button>';
+    }
+    XA.openSheet(html);
+  }
+  function shopMakeOrder(ids, fromCart) {
+    var items = ids.map(function (id) { return SKUS.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    if (!items.length) return;
+    var total = items.reduce(function (n, s) { return n + shopPriceNum(s); }, 0);
+    var order = { id: 'AX' + Date.now().toString().slice(-8), time: new Date().toLocaleString('zh-CN'),
+      names: items.map(function (s) { return s.name; }).join('、'), total: '¥' + total.toLocaleString(), status: '演示订单 · 未付款' };
+    XA.shopOrders.unshift(order);
+    if (fromCart) XA.shopCart = [];
+    shopSyncCounts();
+    XA.openSheet('<h3>已生成演示订单</h3><div class="sheet-sub">' + esc(order.id) + ' · ' + esc(order.time) + '</div>' +
+      '<div class="shop-list">' + items.map(function (s) { return shopRow(s); }).join('') + '</div>' +
+      '<div class="shop-total"><span>合计</span><b>' + order.total + '</b></div>' +
+      '<div class="shop-buy-row"><button class="shop-buy-opt" data-action="shop-continue">继续浏览</button>' +
+      '<button class="shop-buy-opt on" data-action="shop-orders">查看我的订单</button></div>');
+  }
+  XA.actions['shop-cart'] = shopOpenCart;
+  XA.actions['shop-orders'] = shopOpenOrders;
+  XA.actions['shop-continue'] = function () { XA.closeModal(); };
+  XA.actions['shop-cart-remove'] = function (el) {
+    var i = Number(el && el.dataset && el.dataset.index); if (!isFinite(i)) return;
+    XA.shopCart.splice(i, 1); shopSyncCounts(); shopOpenCart();
+  };
+  XA.actions['shop-cart-checkout'] = function () { shopMakeOrder(XA.shopCart.slice(), true); };
+  XA.actions['shop-orders-clear'] = function () { XA.shopOrders = []; shopSyncCounts(); shopOpenOrders(); };
   XA.actions['shop-order'] = function (el) {
     var s = SKUS.filter(function (x) { return x.id === el.dataset.sku; })[0]; if (!s) return;
-    XA.closeModal();
-    XA.toast(s.name + ' · 演示原型，不产生真实订单');
+    shopMakeOrder([s.id], false);
   };
   XA.actions['shop-confirm'] = function (el) {
     var s = SKUS.filter(function (x) { return x.id === el.dataset.sku; })[0]; if (!s) return;
-    XA.shopCart.push(s.id); XA.closeModal(); XA.toast(s.name + ' 已加入购物车 · 演示不产生订单');
+    XA.shopCart.push(s.id); shopSyncCounts();
+    XA.openSheet('<h3>已加入购物车</h3><div class="sheet-sub">' + esc(s.name) + ' · 演示商品，不产生真实订单</div>' +
+      '<div class="shop-list">' + shopRow(s) + '</div>' +
+      '<div class="shop-buy-row"><button class="shop-buy-opt" data-action="shop-continue">继续逛逛</button>' +
+      '<button class="shop-buy-opt on" data-action="shop-cart">查看购物车</button></div>');
   };
   XA.actions['vip-open'] = function () {
     var html = '<h3>安星 VIP</h3><div class="sheet-sub">解锁找搭子等增值功能 · 基础伴行功能永久免费</div>';
@@ -2257,6 +2325,12 @@ XA.bindPageEvents = function () {
     XA.vip = { plan: k, since: Date.now() }; save('xa_vip', XA.vip);
     XA.closeModal(); XA.renderVip(); XA.renderCommunity();
     XA.toast(PLANS[k][0] + '已开通 · 找搭子不限次');
+  };
+  shopSyncCounts();
+  var origShopGo = XA.go;
+  XA.go = function (screen, noHistory) {
+    origShopGo(screen, noHistory);
+    setTimeout(shopSyncCounts, 0);
   };
 
   /* 定位点击无效修复：打开位置详情时主动取实时坐标，并支持重新定位 */

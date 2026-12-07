@@ -118,6 +118,7 @@ XA_SCREENS.community = `
 
     <section class="cm-pane" data-cm-pane="shop">
       <div class="cm-benefit shop"><span>${ic('shield')}</span><div><b>正品保障 · 七天无理由退货</b><small>概念演示商城 · 不会产生真实订单或扣费</small></div></div>
+      <div class="shop-quick-row"><button data-action="shop-cart">${ic('plus')}购物车 <em class="shop-cart-count">0</em></button><button data-action="shop-orders">${ic('clock')}我的订单 <em class="shop-order-count">0</em></button></div>
       <div class="cm-section-head"><h3>安心好物</h3><small>为夜行安全而生</small></div>
       <div class="cm-goods" id="cmPanelGoods"></div>
       <p class="cm-note">以上为概念演示商品，不会产生真实订单或扣费。</p>
@@ -189,6 +190,7 @@ XA_SCREENS.shop = `
   </header>
   <div class="cm-panel" id="cmShop">
     <div class="cm-benefit shop"><span>${ic('shield')}</span><div><b>正品保障 · 七天无理由退货</b><small>概念演示商城 · 不会产生真实订单或扣费</small></div></div>
+    <div class="shop-quick-row"><button data-action="shop-cart">${ic('plus')}购物车 <em class="shop-cart-count">0</em></button><button data-action="shop-orders">${ic('clock')}我的订单 <em class="shop-order-count">0</em></button></div>
     <div class="cm-section-head"><h3>安心好物</h3><small>为夜行安全而生</small></div>
     <div class="cm-goods" id="cmGoods"></div>
     <p class="cm-note">以上为概念演示商品，不会产生真实订单或扣费。</p>
@@ -262,6 +264,8 @@ XA_SCREENS.profile = `
   <div class="section-title profile-section"><h3 data-i18n="settings">设置</h3><small data-i18n="settingsSub">守护偏好与账号</small></div>
   <div class="menu-group">
     <button data-action="settings"><span class="menu-ico mint">${ic('settings')}</span><span data-i18n="settings">设置</span><small data-i18n="settingsPageSub">个性、安全与设备</small>${ic('chevron')}</button>
+    <button data-action="shop-cart"><span class="menu-ico amber">${ic('plus')}</span><span>我的购物车</span><small class="shop-cart-count">0</small>${ic('chevron')}</button>
+    <button data-action="shop-orders"><span class="menu-ico blue">${ic('clock')}</span><span>我的订单</span><small class="shop-order-count">0</small>${ic('chevron')}</button>
     <button data-action="open-guide"><span class="menu-ico amber">${ic('shield')}</span><span>使用指南</span><small>重新查看功能引导</small>${ic('chevron')}</button>
   </div>
   <div class="menu-group">
