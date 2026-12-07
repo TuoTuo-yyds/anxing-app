@@ -2363,3 +2363,176 @@ html .login-screen .login-btn:active{transform:translateY(2px) scale(.99);box-sh
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 rgba(32,8,64,.5);
 }
 #phone:has(.nav-session.open) .guide-hint{display:none!important}
+
+/* ===== 梦幻多色补充：青蓝 / 粉紫 / 暖金，不再只有紫 ===== */
+:root{
+  --cyan:#7df9ff; --aqua:#58c8ff; --orchid:#ff7bd8; --sun:#ffd36b;
+}
+body{
+  background:radial-gradient(900px 620px at 12% 14%,rgba(88,200,255,.16),transparent 64%),
+             radial-gradient(760px 560px at 86% 82%,rgba(255,123,216,.14),transparent 66%),
+             radial-gradient(680px 520px at 50% 100%,rgba(255,211,107,.06),transparent 68%),#100d22;
+}
+.stage{
+  background:radial-gradient(900px 600px at 14% 18%,rgba(88,200,255,.18),transparent 65%),
+             radial-gradient(700px 500px at 86% 82%,rgba(255,123,216,.14),transparent 65%),#100d22;
+}
+html:not([data-scheme="light"]) .screen{
+  background:radial-gradient(540px 380px at 4% -6%,rgba(125,249,255,.14),transparent 64%),
+             radial-gradient(560px 420px at 100% 8%,rgba(255,123,216,.12),transparent 64%),
+             radial-gradient(620px 520px at 50% 108%,rgba(88,200,255,.09),transparent 66%),var(--ink);
+}
+html:not([data-scheme="light"]) .glass,
+html:not([data-scheme="light"]) .player-card,
+html:not([data-scheme="light"]) .cm-good,
+html:not([data-scheme="light"]) .vip-card,
+html:not([data-scheme="light"]) .profile-card,
+html:not([data-scheme="light"]) .stats-row,
+html:not([data-scheme="light"]) .book-card,
+html:not([data-scheme="light"]) .playlist,
+html:not([data-scheme="light"]) .mode-tile{
+  background:linear-gradient(140deg,rgba(125,249,255,.1),transparent 32%),
+             radial-gradient(120% 90% at 100% 100%,rgba(255,123,216,.1),transparent 60%),
+             radial-gradient(120% 90% at 0 0,rgba(169,123,255,.12),transparent 60%),
+             linear-gradient(145deg,rgba(44,34,78,.76),rgba(12,9,27,.9));
+  border-color:rgba(210,238,255,.16);
+}
+html:not([data-scheme="light"]) .primary-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.24),transparent 44%),linear-gradient(100deg,var(--aqua),var(--violet2) 44%,var(--orchid));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44),inset 0 -2px 0 rgba(0,0,0,.16),0 5px 0 rgba(18,8,58,.5),0 14px 34px rgba(88,200,255,.24),0 0 22px rgba(255,123,216,.16);
+}
+html:not([data-scheme="light"]) .icon-btn,
+html:not([data-scheme="light"]) .square-btn,
+html:not([data-scheme="light"]) .chip,
+html:not([data-scheme="light"]) .float-btn,
+html:not([data-scheme="light"]) .home-floats .float-btn,
+html:not([data-scheme="light"]) .login-skip,
+html:not([data-scheme="light"]) .guide-actions button:first-child{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 38%,rgba(0,0,0,.08)),radial-gradient(100% 80% at 18% 0,rgba(125,249,255,.15),transparent 70%),radial-gradient(90% 80% at 90% 100%,rgba(255,123,216,.12),transparent 70%);
+  border-color:rgba(210,238,255,.2);
+}
+html:not([data-scheme="light"]) .tabbar{
+  background:linear-gradient(140deg,rgba(125,249,255,.08),transparent 34%),radial-gradient(100% 90% at 100% 0,rgba(255,123,216,.07),transparent 60%),linear-gradient(180deg,rgba(45,32,82,.86),rgba(10,7,24,.94));
+}
+html:not([data-scheme="light"]) .tab.active{color:#fff}
+html:not([data-scheme="light"]) .tab[data-tab="home"].active .ico{color:var(--violet)}
+html:not([data-scheme="light"]) .tab[data-tab="entertainment"].active,
+html:not([data-scheme="light"]) .tab[data-tab="entertainment"].active .ico{color:var(--orchid)}
+html:not([data-scheme="light"]) .tab[data-tab="community"].active,
+html:not([data-scheme="light"]) .tab[data-tab="community"].active .ico{color:var(--cyan)}
+html:not([data-scheme="light"]) .tab[data-tab="profile"].active,
+html:not([data-scheme="light"]) .tab[data-tab="profile"].active .ico{color:var(--sun)}
+
+/* 首页浮层：青蓝定位 + 粉紫陪伴 */
+html:not([data-scheme="light"]) .home-search{
+  background:linear-gradient(120deg,rgba(125,249,255,.12),transparent 32%),radial-gradient(100% 100% at 100% 0,rgba(255,123,216,.1),transparent 60%),linear-gradient(135deg,rgba(42,31,76,.84),rgba(12,9,28,.92));
+  border-color:rgba(210,238,255,.22);
+}
+html:not([data-scheme="light"]) .home-search>.ico{color:var(--cyan)}
+html:not([data-scheme="light"]) .home-search-btn{
+  background:linear-gradient(100deg,var(--aqua),var(--violet2) 48%,var(--orchid));
+}
+html:not([data-scheme="light"]) .loc-status,
+html:not([data-scheme="light"]) .nearby-chip{
+  background:linear-gradient(120deg,rgba(125,249,255,.11),transparent 34%),radial-gradient(100% 100% at 100% 0,rgba(255,123,216,.09),transparent 60%),linear-gradient(135deg,rgba(40,29,74,.88),rgba(11,8,26,.92));
+  border-color:rgba(190,230,255,.26);
+}
+html:not([data-scheme="light"]) .loc-status .loc-dot{background:var(--orchid);box-shadow:0 0 10px var(--orchid)}
+html:not([data-scheme="light"]) .nearby-pulse{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+html:not([data-scheme="light"]) .nearby-pulse::after{border-color:var(--cyan)}
+.poi-suggest .poi-group{background:linear-gradient(120deg,rgba(125,249,255,.12),transparent 60%),rgba(34,24,62,.92);color:#d8fbff}
+.poi-suggest .poi-sug-item>.ico:first-child{color:var(--cyan)}
+.poi-suggest .poi-sug-item em{color:#e4fbff}
+
+/* 伴行页：青绿 / 洋红 / 紫罗兰双色舞台光 */
+html:not([data-scheme="light"]) [data-screen="entertainment"] .player-card::before{
+  background:radial-gradient(260px 180px at 86% 2%,rgba(125,249,255,.28),transparent 70%),
+             radial-gradient(280px 220px at 6% 96%,rgba(255,123,216,.22),transparent 70%);
+}
+html:not([data-scheme="light"]) [data-screen="entertainment"] .vinyl{
+  box-shadow:0 0 34px rgba(125,249,255,.18),0 0 24px rgba(255,123,216,.16),0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.12);
+}
+html:not([data-scheme="light"]) [data-screen="entertainment"] .vinyl.playing{
+  box-shadow:0 0 44px rgba(125,249,255,.26),0 0 30px rgba(255,123,216,.28),0 10px 28px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.14);
+}
+html:not([data-scheme="light"]) [data-screen="entertainment"] .ent-tab.active,
+html:not([data-scheme="light"]) [data-screen="entertainment"] .mode-tile.on{
+  color:#fff;border-color:rgba(125,249,255,.38);background:linear-gradient(135deg,rgba(125,249,255,.16),rgba(255,123,216,.12));
+}
+html:not([data-scheme="light"]) [data-screen="entertainment"] .track-channel{
+  color:#e4fbff;border-color:rgba(125,249,255,.34);background:rgba(125,249,255,.1);
+}
+html:not([data-scheme="light"]) [data-screen="entertainment"] .play-btn{
+  color:#fff;border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(180deg,rgba(255,255,255,.24),transparent 44%),linear-gradient(100deg,var(--aqua),var(--orchid));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.16),0 5px 0 rgba(18,8,58,.5),0 14px 30px rgba(88,200,255,.26),0 0 18px rgba(255,123,216,.18);
+}
+
+/* 社区页：四色标签，避免全页只有紫 */
+html:not([data-scheme="light"]) .cm-tab:nth-child(1).active{color:#dffff7;border-color:rgba(127,240,212,.42);background:linear-gradient(135deg,rgba(127,240,212,.18),rgba(88,200,255,.1))}
+html:not([data-scheme="light"]) .cm-tab:nth-child(2).active{color:#ffe3f5;border-color:rgba(255,123,216,.42);background:linear-gradient(135deg,rgba(255,95,174,.18),rgba(169,123,255,.1))}
+html:not([data-scheme="light"]) .cm-tab:nth-child(3).active{color:#d8fbff;border-color:rgba(125,249,255,.42);background:linear-gradient(135deg,rgba(125,249,255,.18),rgba(88,200,255,.1))}
+html:not([data-scheme="light"]) .cm-tab:nth-child(4).active{color:#fff1d4;border-color:rgba(255,211,107,.42);background:linear-gradient(135deg,rgba(255,211,107,.18),rgba(255,123,216,.1))}
+
+/* 我的页：VIP 暖金 + 粉紫，菜单图标青蓝 */
+html:not([data-scheme="light"]) [data-screen="profile"] .vip-card{
+  background:linear-gradient(140deg,rgba(255,211,107,.2),transparent 34%),linear-gradient(120deg,rgba(255,123,216,.22),rgba(88,200,255,.16));
+  border-color:rgba(255,220,170,.22);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .menu-ico{
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),linear-gradient(135deg,rgba(125,249,255,.14),rgba(255,123,216,.1));
+  color:var(--cyan);
+}
+html:not([data-scheme="light"]) [data-screen="profile"] .stats-row b{color:var(--cyan)}
+
+/* 路线页：AI 排序青蓝，建议卡粉紫 */
+html:not([data-scheme="light"]) [data-screen="route"] .ai-sort{
+  background:rgba(125,249,255,.12);border-color:rgba(125,249,255,.32);color:#d8fbff;
+}
+html:not([data-scheme="light"]) [data-screen="route"] .advice-card{
+  background:linear-gradient(120deg,rgba(125,249,255,.11),transparent 38%),radial-gradient(100% 100% at 100% 0,rgba(255,123,216,.1),transparent 60%),rgba(34,24,62,.72);
+  border-color:rgba(190,230,255,.24);
+}
+
+/* 启动与登录：青蓝 / 粉紫 / 暖金梦幻光 */
+.splash{
+  background:radial-gradient(620px 460px at 50% 28%,rgba(125,249,255,.2),transparent 68%),
+             radial-gradient(520px 420px at 86% 82%,rgba(255,123,216,.18),transparent 66%),
+             linear-gradient(160deg,#100d22,#080614 72%);
+}
+.splash-glow{
+  background:radial-gradient(circle,rgba(125,249,255,.18),transparent 46%),
+             radial-gradient(circle at 70% 60%,rgba(255,123,216,.14),transparent 64%);
+}
+.splash-progress i{
+  background:linear-gradient(90deg,var(--cyan),var(--violet2) 48%,var(--orchid));
+  box-shadow:0 0 14px rgba(125,249,255,.45),0 0 14px rgba(255,123,216,.35);
+}
+.login-screen{
+  background:radial-gradient(520px 420px at 18% 10%,rgba(88,200,255,.22),transparent 68%),
+             radial-gradient(520px 420px at 88% 88%,rgba(255,123,216,.18),transparent 66%),
+             linear-gradient(160deg,#100d22,#080614 72%);
+}
+html .login-screen .login-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 44%),linear-gradient(100deg,var(--aqua),var(--violet2) 44%,var(--orchid));
+}
+html .login-screen .code-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 42%,rgba(0,0,0,.08)),linear-gradient(135deg,rgba(125,249,255,.24),rgba(255,123,216,.18));
+  border-color:rgba(190,230,255,.3);
+}
+.login-screen .login-input:focus{
+  border-color:rgba(125,249,255,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 3px rgba(125,249,255,.1),0 12px 26px rgba(0,0,0,.3);
+}
+
+/* 教程与提示：步骤色与成功色也纳入梦幻色板 */
+.guide-step{color:var(--cyan)}
+.guide-why{background:rgba(125,249,255,.09);border-color:rgba(125,249,255,.24);color:#d8fbff}
+.gm-search-btn{background:linear-gradient(100deg,var(--cyan),var(--orchid))}
+.gm-route-line{border-color:var(--cyan);filter:drop-shadow(0 0 6px rgba(125,249,255,.5))}
+.gm-spot{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(125,249,255,.16),0 0 18px rgba(125,249,255,.5)}
+.gm-arrow{color:var(--cyan);text-shadow:0 0 12px rgba(125,249,255,.8)}
+@keyframes gmPulse{0%,100%{box-shadow:0 0 0 5px rgba(125,249,255,.16),0 0 18px rgba(125,249,255,.4)}50%{box-shadow:0 0 0 9px rgba(125,249,255,.08),0 0 26px rgba(125,249,255,.7)}}
+.toast--info{--toast-accent:var(--cyan)}
+.toast--warn{--toast-accent:var(--sun)}
+.toast--error{--toast-accent:var(--orchid)}
