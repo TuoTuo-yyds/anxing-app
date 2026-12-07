@@ -2589,3 +2589,6 @@ html .login-screen .code-btn{
 
 /* 已按用户要求移除首次引导与教程界面 */
 .guide-hint,.guide-layer,[data-action="open-guide"]{display:none!important}
+
+/* 求救按钮下移，与其余四个标签的中心对齐 */
+.tabbar .sos-tab{margin-top:-7px!important}
