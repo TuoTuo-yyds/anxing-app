@@ -38,12 +38,17 @@
   .score-ring.sm>span{font-size:15px}
   .story-actions{gap:6px}
 }
-@media (max-height:480px) and (orientation:landscape){
+@media (max-width:900px) and (max-height:480px) and (orientation:landscape){
   body::after{content:"请竖屏使用安星，获得完整守护体验";position:fixed;inset:0;z-index:999;background:#05070d;color:var(--mint);font-size:14px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center}
 }
-@media (min-width:901px) and (max-height:930px){
+/* 高度足够时不再缩放手机边框，保证电脑端界面与手机端 1:1 一致 */
+@media (min-width:901px) and (min-height:884px) and (max-height:930px){
   .stage{padding:20px 24px;min-height:100vh}
-  .phone{transform:scale(.88);transform-origin:center center}
+  .stage-copy h1{font-size:34px}
+}
+@media (min-width:901px) and (max-height:883px){
+  .stage{padding:16px 24px;min-height:100vh}
+  .phone{transform:scale(.86);transform-origin:center center}
   .stage-copy h1{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
