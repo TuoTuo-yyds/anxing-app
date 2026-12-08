@@ -2612,7 +2612,7 @@ html .login-screen .code-btn{
 .ng-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 11px;pointer-events:none}
 .ng-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.32);transition:width .2s}
 .ng-dots i.on{width:18px;border-radius:99px;background:#7ef6ff}
-.ng-skip{position:absolute;top:calc(var(--sab) + 16px);right:16px;z-index:3;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700}
+.ng-skip{position:absolute;top:8px;right:auto;z-index:3;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700}
 html[data-scheme=light] .ng-bubble{background:linear-gradient(150deg,#fff,#f1f7ff);border-color:rgba(20,90,150,.18);color:#14243d}
 html[data-scheme=light] .ng-bubble h3{color:#14243d}
 html[data-scheme=light] .ng-bubble p{color:rgba(20,36,61,.72)}
