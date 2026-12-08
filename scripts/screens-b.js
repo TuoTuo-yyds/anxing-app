@@ -21,13 +21,13 @@ XA_SCREENS.entertainment = `
       </button>
       <button class="mode-tile mode-list" data-action="open-playlist" data-playlist="night">
         <span class="mode-ico">${ic('music')}</span>
-        <b>伴行歌单</b><small>3 首 · 夜路</small>
+        <b>伴行歌单</b><small>4 首 · 夜路</small>
       </button>
     </div>
 
     <div class="player-card glass">
       <div class="player-top"><span class="playing-tag" id="playingTag">${ic('music')} <span id="playingTagText">未播放</span></span><span class="hires">本地音源</span></div>
-      <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">点击导入音频 · 已就绪 3/3 首</span></button>
+      <button class="source-row" data-action="music-source"><span>${ic('music')} <b data-i18n="musicSource">音源</b></span><span id="musicSourceLabel">点击导入音频 · 已就绪 4/4 首</span></button>
       <div class="track-hero">
         <div class="vinyl-stage">
           <div class="vinyl cover-fruity" id="vinyl">
@@ -55,7 +55,7 @@ XA_SCREENS.entertainment = `
     </div>
 
     <div class="playlists">
-      <button class="playlist p1 active" data-playlist-card="night" data-action="open-playlist" data-playlist="night"><span>${ic('music')}</span><b data-i18n="playlistNight">伴行歌单</b><small>3 首 · 果宝特攻 / 熊出没 / 军歌</small>${ic('chevron')}</button>
+      <button class="playlist p1 active" data-playlist-card="night" data-action="open-playlist" data-playlist="night"><span>${ic('music')}</span><b data-i18n="playlistNight">伴行歌单</b><small>4 首 · 果宝特攻 / Jack / 英雄故事 / Slowmotion</small>${ic('chevron')}</button>
       <button class="playlist p2" data-playlist-card="rain" data-action="open-playlist" data-playlist="rain"><span>${ic('glasses')}</span><b data-i18n="playlistRain">雨夜白噪音</b><small>白噪音歌单 · 2 段环境声</small>${ic('chevron')}</button>
     </div>
   </div>
@@ -217,7 +217,7 @@ XA_SCREENS.ar = `
   <div class="section-title"><h3>使用模式</h3><small>眼镜端实时同步</small></div>
   <div class="mode-grid">
     <button class="mode-card active" data-mode="3D 导航"><span class="mode-ico mint">${ic('navigation')}</span><b>3D 导航</b><small>抬头指引</small><span class="on-tag">ON</span></button>
-    <button class="mode-card" data-mode="歌词模式"><span class="mode-ico amber">${ic('music')}</span><b>歌词模式</b><small>与音乐同步</small><span class="on-tag">3 首</span></button>
+    <button class="mode-card" data-mode="歌词模式"><span class="mode-ico amber">${ic('music')}</span><b>歌词模式</b><small>与音乐同步</small><span class="on-tag">4 首</span></button>
     <button class="mode-card" data-mode="游戏"><span class="mode-ico blue">${ic('plus')}</span><b>游戏</b><small>夜行小游戏</small><span class="on-tag">2 款</span></button>
   </div>
 

@@ -158,7 +158,8 @@ XA.playlists = {
          两者都不伪造示例音频。 */
       { title: '果宝特攻DJ(管弦版)', artist: '汽水音乐 · 完整歌曲', subtitle: '导入音频后点播放即出声', short: '果宝DJ', audioId: 'guobao_dj', duration: 193, src: 'assets/audio/guobao_dj.mp3', link: 'https://qishui.douyin.com/s/i4JcwYsg/', coverClass: 'cover-fruity' },
       { title: 'Hit the Road, Jack', artist: '汽水音乐 · 完整歌曲', subtitle: '导入音频后点播放即出声', short: 'Jack', audioId: 'hit_the_road', duration: 90, src: 'assets/audio/hit_the_road.mp3', link: 'https://qishui.douyin.com/s/i4J38FkQ/', coverClass: 'cover-forest' },
-      { title: '当那一天来临', artist: '汽水音乐 · 完整歌曲', subtitle: '导入音频后点播放即出声', short: '军歌', audioId: 'dangnayitian', duration: 168, src: 'assets/audio/dangnayitian.mp3', link: 'https://qishui.douyin.com/s/i4J3Rh2T/', coverClass: 'cover-march' }
+      { title: '英雄故事', artist: '安星内置音频 · 完整歌曲', subtitle: '内置音频，点播放即可出声', short: '英雄故事', audioId: 'yingxiong_gushi', duration: 138, src: 'assets/audio/yingxiong_gushi.mp3', coverClass: 'cover-march' },
+      { title: 'Slowmotion', artist: '安星内置音频 · 完整歌曲', subtitle: '内置音频，点播放即可出声', short: 'Slowmotion', audioId: 'slowmotion', duration: 187, src: 'assets/audio/slowmotion.mp3', coverClass: 'cover-city-glow' }
     ]
   },
   rain: {
@@ -180,11 +181,12 @@ XA.musicSource = 'local';
 XA.audioSources = {};                    // audioId -> objectURL
 XA.audioLocalCount = 0;
 var AUDIO_DB = 'anxing_audio_v1';
-var AUDIO_IDS = ['guobao_dj', 'hit_the_road', 'dangnayitian'];
+var AUDIO_IDS = ['guobao_dj', 'hit_the_road', 'yingxiong_gushi', 'slowmotion'];
 var AUDIO_MATCH = [
-  { id: 'guobao_dj',    re: /果宝|guobao|管弦|DJ/i },
-  { id: 'hit_the_road', re: /hit.?the.?road|jack|杰克/i },
-  { id: 'dangnayitian', re: /那一天|来临|dangna|军歌/i }
+  { id: 'guobao_dj',     re: /果宝|guobao|管弦|DJ/i },
+  { id: 'hit_the_road',  re: /hit.?the.?road|jack|杰克/i },
+  { id: 'yingxiong_gushi', re: /英雄故事|英雄|yingxiong/i },
+  { id: 'slowmotion',    re: /slow.?motion|慢动作/i }
 ];
 function audioDB() {
   return new Promise(function (resolve, reject) {
@@ -603,7 +605,7 @@ XA.updatePlayer = function () {
   var source = XA.$('#musicSourceLabel');
   if (source) {
     var n = XA.audioReadyCount();
-    source.textContent = n ? ('APP 内播放 · 已就绪 ' + n + '/3 首') : '导入音频以直接播放';
+    source.textContent = n ? ('APP 内播放 · 已就绪 ' + n + '/' + XA.playlists.night.tracks.length + ' 首') : '导入音频以直接播放';
   }
   var btn = XA.$('[data-action="play"]');
   if (btn) {
@@ -1135,7 +1137,7 @@ XA.actions = {
     XA.openSheet('<h3 data-i18n="musicSource">音源</h3>' +
       '<div class="sheet-sub">' + XA.t('sourceSheetSub') + '</div>' +
       '<div class="audio-status' + (n ? ' ok' : '') + '" id="audioStatus">' + ic(n ? 'check' : 'music') +
-        '<span><b>' + (n ? n + ' / 3 首音频已导入 · 点播放即可在 APP 内收听' : '尚未导入音频') + '</b><small>' +
+        '<span><b>' + (n ? n + ' / ' + XA.playlists.night.tracks.length + ' 首音频已导入 · 点播放即可在 APP 内收听' : '尚未导入音频') + '</b><small>' +
         (n ? '文件只保存在你的设备，刷新后仍可播放' : '导入音频文件后，点播放就直接出声') + '</small></span></div>' +
       XA.playlists.night.tracks.map(function (t, i) {
         var has = XA.hasRealAudio(t);
