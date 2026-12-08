@@ -1,10 +1,10 @@
-.screen{padding-top:var(--sat)}
-.tabbar{height:calc(var(--tabh) + var(--sab));padding-bottom:var(--sab)}
-.scroll-screen{padding-bottom:calc(var(--tabh) + var(--sab) + 16px)}
-
 @media (max-width:900px){
   html,body{height:100%;overflow:hidden}
   body{background:#05070d}
+  /* 底部导航不再额外预留整块安全区：图标垂直居中，只留很薄的底边，
+     避免 iPhone 上看起来像底部被截掉一大块 */
+  .tabbar{height:var(--tabh);padding-top:0;padding-bottom:0;align-items:center}
+  .scroll-screen{padding-bottom:calc(var(--tabh) + 16px)}
   /* --app-h 由 index.html 在 iOS 独立 PWA 下锁定为完整视口高度，
      避免键盘收起后 100dvh 缩水导致底部留一条黑边；普通浏览器回退到 100dvh */
   .stage{display:block;width:100%;height:var(--app-h,100dvh);min-height:var(--app-h,100dvh);padding:0;background:#05070d}
