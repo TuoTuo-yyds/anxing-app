@@ -267,8 +267,9 @@
         '<div class="ng-hole" id="ngHole"></div>' +
         '<div class="ng-arrow" id="ngArrow"></div>' +
         '<div class="ng-bubble" id="ngBubble">' +
-          '<button class="ng-skip" id="ngSkip" data-action="skip-guide">跳过引导</button>' +
-          '<div class="ng-body"><span class="ng-count" id="ngCount"></span>' +
+          '<div class="ng-head"><span class="ng-count" id="ngCount"></span>' +
+          '<button class="ng-skip" id="ngSkip" data-action="skip-guide">跳过引导</button></div>' +
+          '<div class="ng-body">' +
           '<h3 id="ngTitle"></h3><p id="ngDesc"></p>' +
           '<div class="ng-dots" id="ngDots"></div>' +
           '<button class="ng-next" data-action="next-guide" id="ngNext">下一步</button></div>' +
