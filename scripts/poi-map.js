@@ -267,12 +267,12 @@
         '<div class="ng-hole" id="ngHole"></div>' +
         '<div class="ng-arrow" id="ngArrow"></div>' +
         '<div class="ng-bubble" id="ngBubble">' +
+          '<button class="ng-skip" id="ngSkip" data-action="skip-guide">跳过引导</button>' +
           '<div class="ng-body"><span class="ng-count" id="ngCount"></span>' +
           '<h3 id="ngTitle"></h3><p id="ngDesc"></p>' +
           '<div class="ng-dots" id="ngDots"></div>' +
           '<button class="ng-next" data-action="next-guide" id="ngNext">下一步</button></div>' +
         '</div>' +
-        '<button class="ng-skip" id="ngSkip" data-action="skip-guide">跳过引导</button>' +
       '</div>');
     XA.ngStep = 0;
     ngRender();
@@ -321,16 +321,6 @@
     arrow.style.left = cx + 'px';
     arrow.style.top = (above ? bt + bh : bt) + 'px';
     arrow.className = 'ng-arrow ' + (above ? 'down' : 'up');
-    /* 跳过按钮贴在高亮框右上角，随每一步的目标一起移动；
-       宽目标（搜索框）放框内右上角，圆形小目标放框外右上角避免挡住按钮 */
-    var skip = XA.$('#ngSkip');
-    if (skip) {
-      var sw = skip.offsetWidth || 68, sh = skip.offsetHeight || 28;
-      var wide = w >= 140 && h >= 40;
-      skip.style.left = Math.max(8, Math.min(l + w - sw + (wide ? -6 : 6), pw - sw - 8)) + 'px';
-      skip.style.top = Math.max(8, Math.min(wide ? t + 6 : t - 10, ph - sh - 8)) + 'px';
-      skip.style.right = 'auto';
-    }
   }
   function ngClose() {
     var l = XA.$('#ngLayer'); if (l) l.remove();
