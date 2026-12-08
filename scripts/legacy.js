@@ -379,7 +379,7 @@
     var el = document.createElement('div');
     el.className = 'login-screen';
     el.id = 'loginScreen';
-    el.innerHTML = '<img class="login-logo" src="assets/splash-logo.webp" alt="安星">' +
+    el.innerHTML = '<img class="login-logo" src="assets/splash-logo.png" alt="安星">' +
       '<div class="login-title">欢迎回到安星</div>' +
       '<div class="login-sub">登录后同步你的安全路线、紧急联系人<br>与夜间守护记录。</div>' +
       '<div class="login-form" id="loginStep1">' +

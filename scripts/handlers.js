@@ -1726,14 +1726,14 @@ XA.bindPageEvents = function () {
 
   var PLANS = { month: ['月包', '¥12', '适合临时夜行'], quarter: ['季包', '¥30', '省 ¥6 · 最受欢迎'], year: ['年包', '¥98', '省 ¥46 · 长期守护'] };
   var SKUS = [
-    { id: 'ar', name: '安星 AR 眼镜 XA-0281', desc: '3D 导航 · 夜视增强 · 开放式音频', price: '¥1,299', icon: 'glasses', tag: '品牌旗舰', img: 'assets/shop/ar-glasses.webp', specs: ['曜石黑', '月光银', '星蓝限定'] },
-    { id: 'alarm', name: '随行声光报警器', desc: '120dB · 一键鸣响 · 可挂背包', price: '¥199', icon: 'siren', tag: '热销', img: 'assets/shop/alarm.webp', specs: ['标准版', '挂绳套装'] },
-    { id: 'light', name: '夜行强光手电', desc: 'IPX7 防水 · 爆闪求救模式', price: '¥129', icon: 'moon', tag: '新品', img: 'assets/shop/flashlight.webp', specs: ['标准版', '礼盒版'] },
-    { id: 'spray', name: '个人防护喷雾', desc: '合规便携 · 含防误触锁扣', price: '¥89', icon: 'shield', tag: '防护', img: 'assets/shop/spray.webp', specs: ['单支装', '双支装'] },
-    { id: 'bag', name: '反光夜行双肩包', desc: '360° 反光条 · 隐藏 SOS 按钮', price: '¥169', icon: 'users', tag: '实用', img: 'assets/shop/backpack.webp', specs: ['石墨黑', '星夜蓝'] },
-    { id: 'battery', name: '磁吸应急充电宝', desc: '10000mAh · 夜间应急照明', price: '¥149', icon: 'plus', tag: '热销', img: 'assets/shop/powerbank.webp', specs: ['标准版', '带线版'] },
-    { id: 'vest', name: '高可视反光背心', desc: '夜间高危路段可见距离提升', price: '¥59', icon: 'shield', tag: '防护', img: 'assets/shop/vest.webp', specs: ['均码', '加大码'] },
-    { id: 'camera', name: '夜行者记录仪', desc: '1080P 夜视 · 一键留存证据', price: '¥259', icon: 'lock', tag: '新品', img: 'assets/shop/recorder.webp', specs: ['标准版', '32G 套装'] }
+    { id: 'ar', name: '安星 AR 眼镜 XA-0281', desc: '3D 导航 · 夜视增强 · 开放式音频', price: '¥1,299', icon: 'glasses', tag: '品牌旗舰', img: 'assets/shop/ar-glasses.png', specs: ['曜石黑', '月光银', '星蓝限定'] },
+    { id: 'alarm', name: '随行声光报警器', desc: '120dB · 一键鸣响 · 可挂背包', price: '¥199', icon: 'siren', tag: '热销', img: 'assets/shop/alarm.png', specs: ['标准版', '挂绳套装'] },
+    { id: 'light', name: '夜行强光手电', desc: 'IPX7 防水 · 爆闪求救模式', price: '¥129', icon: 'moon', tag: '新品', img: 'assets/shop/flashlight.png', specs: ['标准版', '礼盒版'] },
+    { id: 'spray', name: '个人防护喷雾', desc: '合规便携 · 含防误触锁扣', price: '¥89', icon: 'shield', tag: '防护', img: 'assets/shop/spray.png', specs: ['单支装', '双支装'] },
+    { id: 'bag', name: '反光夜行双肩包', desc: '360° 反光条 · 隐藏 SOS 按钮', price: '¥169', icon: 'users', tag: '实用', img: 'assets/shop/backpack.png', specs: ['石墨黑', '星夜蓝'] },
+    { id: 'battery', name: '磁吸应急充电宝', desc: '10000mAh · 夜间应急照明', price: '¥149', icon: 'plus', tag: '热销', img: 'assets/shop/powerbank.png', specs: ['标准版', '带线版'] },
+    { id: 'vest', name: '高可视反光背心', desc: '夜间高危路段可见距离提升', price: '¥59', icon: 'shield', tag: '防护', img: 'assets/shop/vest.png', specs: ['均码', '加大码'] },
+    { id: 'camera', name: '夜行者记录仪', desc: '1080P 夜视 · 一键留存证据', price: '¥259', icon: 'lock', tag: '新品', img: 'assets/shop/recorder.png', specs: ['标准版', '32G 套装'] }
   ];
   var BUDDY_POOL = [
     { name: '林晚', time: '21:30', roads: ['栗庙路', '藏龙大道', '光谷大道'], dest: '藏龙东街地铁站', note: '夜行 3 年 · 已实名' },
@@ -1823,9 +1823,9 @@ XA.bindPageEvents = function () {
   var CM_POSTS = 'anxing_cm_posts', CM_FRIENDS = 'anxing_cm_friends',
       CM_REQS = 'anxing_cm_requests', CM_LIKES = 'anxing_cm_likes';
   var FEED_IMAGES = [
-    'assets/feed/street-lights.webp', 'assets/feed/tactile-shadow.webp',
-    'assets/feed/warm-path.webp', 'assets/feed/tree-walk.webp',
-    'assets/feed/city-lights.webp', 'assets/feed/blue-sidewalk.webp'
+    'assets/feed/street-lights.png', 'assets/feed/tactile-shadow.png',
+    'assets/feed/warm-path.png', 'assets/feed/tree-walk.png',
+    'assets/feed/city-lights.png', 'assets/feed/blue-sidewalk.png'
   ];
   var cmRemotePosts = [], cmRemoteFriends = [], cmRemoteLoaded = false;
   function cmLoad(k, dft) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : dft; } catch (e) { return dft; } }
@@ -1869,7 +1869,7 @@ XA.bindPageEvents = function () {
         ? p.image_urls
         : [FEED_IMAGES[start], FEED_IMAGES[(start + 1) % FEED_IMAGES.length]];
       var imgs = urls.map(function (u) {
-        return '<img class="cm-post-img" src="' + esc(u) + '" alt="帖子配图" loading="lazy">';
+        return '<img class="cm-post-img" src="' + esc(u) + '" alt="帖子配图">';
       }).join('');
       var likeCount = (p.likes && p.likes.length) || p.likes || 0;
       return '<article class="cm-post" data-post="' + esc(p.id) + '">' +
@@ -1984,7 +1984,7 @@ XA.bindPageEvents = function () {
     return SKUS.map(function (s) {
       return '<button class="cm-good" data-action="shop-buy" data-sku="' + s.id + '">' +
         '<span class="cm-good-tag">' + s.tag + '</span>' +
-        '<img class="cm-good-ico cm-good-img" src="' + s.img + '" alt="' + esc(s.name) + '产品图" loading="lazy">' +
+        '<img class="cm-good-ico cm-good-img" src="' + s.img + '" alt="' + esc(s.name) + '产品图">' +
         '<b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' +
         '<span class="cm-good-price">' + s.price + '<em>单独付费</em></span></button>';
     }).join('');
@@ -2213,7 +2213,7 @@ XA.bindPageEvents = function () {
       '<h3>' + s.name + '</h3><div class="sheet-sub">' + s.desc + '</div>' +
       '<div class="shop-price">' + s.price + '<em>单独付费 · 概念演示</em></div>' +
       '<button class="shop-video" data-action="shop-video" data-sku="' + s.id + '">' +
-        '<img src="' + s.img + '" alt="商品展示图" loading="lazy">' +
+        '<img src="' + s.img + '" alt="商品展示图">' +
         '<span class="shop-video-mask"></span>' +
         '<span class="shop-video-play">▶</span>' +
         '<small>商品展示动效 · 点击查看大图</small>' +
@@ -2232,7 +2232,7 @@ XA.bindPageEvents = function () {
     var s = SKUS.filter(function (x) { return x.id === (el && el.dataset && el.dataset.sku); })[0];
     if (!s) return;
     XA.openSheet('<div class="shop-top-gap"></div><h3>' + s.name + '</h3><div class="sheet-sub">商品高清展示图 · 概念原型</div>' +
-      '<div class="shop-viewer"><img src="' + s.img + '" alt="' + s.name + '" loading="lazy"></div>' +
+      '<div class="shop-viewer"><img src="' + s.img + '" alt="' + s.name + '"></div>' +
       '<div class="shop-services">' + ic('check') + '图片来自本地素材 · 无外部网络依赖</div>');
   };
   function shopSyncCounts() {
@@ -2242,7 +2242,7 @@ XA.bindPageEvents = function () {
     XA.$$('.shop-order-count').forEach(function (e) { e.textContent = XA.shopOrders.length; });
   }
   function shopRow(s, extra) {
-    return '<div class="shop-list-row"><img src="' + s.img + '" alt="' + esc(s.name) + '" loading="lazy">' +
+    return '<div class="shop-list-row"><img src="' + s.img + '" alt="' + esc(s.name) + '">' +
       '<span><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small><em>' + s.price + '</em></span>' + (extra || '') + '</div>';
   }
   function shopPriceNum(s) { return Number(String(s.price).replace(/[^\d.]/g, '')) || 0; }
