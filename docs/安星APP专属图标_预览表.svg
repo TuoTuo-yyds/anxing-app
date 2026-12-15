@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="968" height="1154" viewBox="0 0 968 1154">
+<defs><symbol id="i-navigation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 19.4l4.7-1.3 9.6-9.6a1.6 1.6 0 0 0-2.3-2.3L7 15.8z"/>
+<path d="M13.4 7.1l3.5 3.5"/>
+<path d="M5.8 13.3c1.9.1 3.5-.6 4.7-2" opacity=".55"/>
+<path d="M18.9 15.4 L19.53 16.87 L21 17.5 L19.53 18.13 L18.9 19.6 L18.27 18.13 L16.8 17.5 L18.27 16.87 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3.2a8.7 8.7 0 1 0 5.7 13.6A7 7 0 0 1 15.2 3.2Z"/>
+<path d="M11.2 8.4v5.8a1.9 1.9 0 1 1-1.5-1.86V8.9l6.2-1.4v5.3a1.9 1.9 0 1 1-1.5-1.86V6.2z" opacity=".95"/>
+<path d="M19.4 16.2 L20 17.6 L21.4 18.2 L20 18.8 L19.4 20.2 L18.8 18.8 L17.4 18.2 L18.8 17.6 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-siren" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.2 2.5v5.4c0 4.6-3 8-7.2 10.4C7.8 18.7 4.8 15.3 4.8 10.7V5.3z"/>
+<path d="M9.1 11.4a2.9 2.9 0 0 1 5.8 0v2.5H9.1z"/>
+<path d="M8.4 16.2h7.2"/>
+<path d="M12 7.4v1.6M5.4 4.6L4 3.3M18.6 4.6L20 3.3" opacity=".6"/>
+<path d="M12 8.2 L12.54 9.46 L13.8 10 L12.54 10.54 L12 11.8 L11.46 10.54 L10.2 10 L11.46 9.46 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.1"/>
+<path d="M3.7 19c.6-3.2 2.7-5 5.3-5s4.7 1.8 5.3 5"/>
+<path d="M16.1 6.3a2.8 2.8 0 0 1 0 5.3"/>
+<path d="M17.3 14.3c1.9.7 3.1 2.3 3.5 4.7"/>
+<path d="M18.7 6.8 L19.27 8.13 L20.6 8.7 L19.27 9.27 L18.7 10.6 L18.13 9.27 L16.8 8.7 L18.13 8.13 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.4"/>
+<path d="M5.6 19.2c.7-3.6 3.1-5.6 6.4-5.6s5.7 2 6.4 5.6"/>
+<path d="M16.9 3.5a6.6 6.6 0 0 0 2.4 9.8" opacity=".65"/>
+<path d="M18.7 3.3 L19.27 4.63 L20.6 5.2 L19.27 5.77 L18.7 7.1 L18.13 5.77 L16.8 5.2 L18.13 4.63 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3.2a8.7 8.7 0 1 0 5.7 13.6A7 7 0 0 1 15.2 3.2Z"/>
+<path d="M19.3 16.3 L19.9 17.7 L21.3 18.3 L19.9 18.9 L19.3 20.3 L18.7 18.9 L17.3 18.3 L18.7 17.7 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.2 0 1.9-.9 1.9-1.9 0-1.2-.9-1.8-.9-2.9 0-1 .8-1.7 1.8-1.7h1.7A4.5 4.5 0 0 0 21 9.8C21 6 16.9 3.2 12 3.2Z"/>
+<circle cx="7.6" cy="10.2" r="1" fill="currentColor" stroke="none"/>
+<circle cx="10.2" cy="7.3" r="1" fill="currentColor" stroke="none"/>
+<circle cx="14.8" cy="7.6" r="1" fill="currentColor" stroke="none"/>
+<path d="M17.2 17.5 L17.68 18.62 L18.8 19.1 L17.68 19.58 L17.2 20.7 L16.72 19.58 L15.6 19.1 L16.72 18.62 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 17.2h11.2l-1.2-2V10a4.4 4.4 0 0 0-8.8 0v5.2z"/>
+<path d="M10.2 19.4a1.9 1.9 0 0 0 3.6 0"/>
+<path d="M18.6 4.3 L19.11 5.49 L20.3 6 L19.11 6.51 L18.6 7.7 L18.09 6.51 L16.9 6 L18.09 5.49 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.2"/>
+<path d="M15.2 15.2l4.4 4.4"/>
+<path d="M18.8 3.9 L19.31 5.09 L20.5 5.6 L19.31 6.11 L18.8 7.3 L18.29 6.11 L17.1 5.6 L18.29 5.09 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.1" y="3.2" width="5.8" height="10.4" rx="2.9"/>
+<path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4M9 20.8h6"/>
+<path d="M19 4.6 L19.48 5.72 L20.6 6.2 L19.48 6.68 L19 7.8 L18.52 6.68 L17.4 6.2 L18.52 5.72 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-5.4 6.4-11A6.4 6.4 0 0 0 5.6 10c0 5.6 6.4 11 6.4 11Z"/>
+<circle cx="12" cy="10" r="2.4"/>
+<path d="M18.4 2.8 L18.88 3.92 L20 4.4 L18.88 4.88 L18.4 6 L17.92 4.88 L16.8 4.4 L17.92 3.92 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l8.4 4.2-8.4 4.2-8.4-4.2z"/>
+<path d="M3.6 12l8.4 4.2 8.4-4.2"/>
+<path d="M3.6 16.2l8.4 4.2 8.4-4.2" opacity=".65"/>
+<path d="M18.8 17.2 L19.28 18.32 L20.4 18.8 L19.28 19.28 L18.8 20.4 L18.32 19.28 L17.2 18.8 L18.32 18.32 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l8.8 15.2H3.2z"/>
+<path d="M12 9v4.6M12 16.4v.2"/>
+<path d="M17.8 5.9 L18.31 7.09 L19.5 7.6 L18.31 8.11 L17.8 9.3 L17.29 8.11 L16.1 7.6 L17.29 7.09 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 10.2l3.6 3.6 3.6-3.6"/>
+<path d="M18.4 5.1 L18.85 6.15 L19.9 6.6 L18.85 7.05 L18.4 8.1 L17.95 7.05 L16.9 6.6 L17.95 6.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 5.6L8.4 12l6.4 6.4"/>
+<path d="M8.8 12h9.6" opacity=".7"/>
+<path d="M5.6 17.1 L6.05 18.15 L7.1 18.6 L6.05 19.05 L5.6 20.1 L5.15 19.05 L4.1 18.6 L5.15 18.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.6" cy="5.8" r="2.4"/>
+<circle cx="6.4" cy="12" r="2.4"/>
+<circle cx="17.6" cy="18.2" r="2.4"/>
+<path d="M8.6 10.9l6.8-3.8M8.6 13.1l6.8 3.8"/>
+<path d="M12 10.5 L12.45 11.55 L13.5 12 L12.45 12.45 L12 13.5 L11.55 12.45 L10.5 12 L11.55 11.55 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.2 2.6v5.4c0 4.6-3 8-7.2 10.4C7.8 18.8 4.8 15.4 4.8 10.8V5.4z"/>
+<path d="M9 12.2l2.1 2.1 4-4.2"/>
+<path d="M17.8 17.1 L18.25 18.15 L19.3 18.6 L18.25 19.05 L17.8 20.1 L17.35 19.05 L16.3 18.6 L17.35 18.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.8h3l1.5 3.7-2 1.5a12 12 0 0 0 5.1 5.1l1.5-2 3.7 1.5v3a2.4 2.4 0 0 1-2.6 2.4A15.2 15.2 0 0 1 4 6.4a2.4 2.4 0 0 1 2.4-2.6Z"/>
+<path d="M18.8 4 L19.28 5.12 L20.4 5.6 L19.28 6.08 L18.8 7.2 L18.32 6.08 L17.2 5.6 L18.32 5.12 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-glasses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.2h17.2v2.2a3.4 3.4 0 0 1-3.4 3.4h-2.2a3.4 3.4 0 0 1-3.4-3.4v-1h-1v1A3.4 3.4 0 0 1 7 15.8H4.8a3.4 3.4 0 0 1-3.4-3.4z" transform="translate(1 0)"/>
+<path d="M6.8 11.4h3.2M14 11.4h3.2"/>
+<path d="M18.8 4.8 L19.28 5.92 L20.4 6.4 L19.28 6.88 L18.8 8 L18.32 6.88 L17.2 6.4 L18.32 5.92 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12.4l4.6 4.6L19.2 7.2"/>
+<path d="M18.4 16.8 L18.88 17.92 L20 18.4 L18.88 18.88 L18.4 20 L17.92 18.88 L16.8 18.4 L17.92 17.92 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.6l10 6.4-10 6.4z"/>
+<path d="M18.6 4.2 L19.08 5.32 L20.2 5.8 L19.08 6.28 L18.6 7.4 L18.12 6.28 L17 5.8 L18.12 5.32 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5.6" width="3.4" height="12.8" rx="1.2"/>
+<rect x="13.6" y="5.6" width="3.4" height="12.8" rx="1.2"/>
+<path d="M19.2 3.9 L19.65 4.95 L20.7 5.4 L19.65 5.85 L19.2 6.9 L18.75 5.85 L17.7 5.4 L18.75 4.95 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 5.8v12.4M18.2 6.6l-9 5.4 9 5.4z"/>
+<path d="M6.2 2.6 L6.62 3.58 L7.6 4 L6.62 4.42 L6.2 5.4 L5.78 4.42 L4.8 4 L5.78 3.58 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 5.8v12.4M5.8 6.6l9 5.4-9 5.4z"/>
+<path d="M17.8 2.6 L18.22 3.58 L19.2 4 L18.22 4.42 L17.8 5.4 L17.38 4.42 L16.4 4 L17.38 3.58 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 9.6h3.4L12 6v12l-4-3.6H4.6z"/>
+<path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/>
+<path d="M19.4 10.6 L19.82 11.58 L20.8 12 L19.82 12.42 L19.4 13.4 L18.98 12.42 L18 12 L18.98 11.58 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.6-4.6-7.6-10a4.4 4.4 0 0 1 7.6-3 4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10-7.6 10Z"/>
+<path d="M18.8 4.2 L19.28 5.32 L20.4 5.8 L19.28 6.28 L18.8 7.4 L18.32 6.28 L17.2 5.8 L18.32 5.32 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 5.2h15.2v10.4H9.6L5 19.2v-3.6H4.4z"/>
+<path d="M8.4 10.2h7.2"/>
+<path d="M18.6 17.3 L19.05 18.35 L20.1 18.8 L19.05 19.25 L18.6 20.3 L18.15 19.25 L17.1 18.8 L18.15 18.35 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+<path d="M19 3.5 L19.45 4.55 L20.5 5 L19.45 5.45 L19 6.5 L18.55 5.45 L17.5 5 L18.55 4.55 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/>
+<path d="M12 2.8v2.4M12 18.8v2.4M4.5 7.2l2 1.2M17.5 15.6l2 1.2M4.5 16.8l2-1.2M17.5 8.4l2-1.2"/>
+<path d="M18.8 3.7 L19.25 4.75 L20.3 5.2 L19.25 5.65 L18.8 6.7 L18.35 5.65 L17.3 5.2 L18.35 4.75 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/>
+<path d="M12 7.2V12l3.4 2"/>
+<path d="M18.6 3.9 L19.05 4.95 L20.1 5.4 L19.05 5.85 L18.6 6.9 L18.15 5.85 L17.1 5.4 L18.15 4.95 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="10.4" width="13.6" height="9.6" rx="2.4"/>
+<path d="M8.4 10.4V7.6a3.6 3.6 0 0 1 7.2 0v2.8"/>
+<circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>
+<path d="M18.8 4.1 L19.25 5.15 L20.3 5.6 L19.25 6.05 L18.8 7.1 L18.35 6.05 L17.3 5.6 L18.35 5.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="18.4" r="2.2"/>
+<circle cx="18.4" cy="5.6" r="2.2"/>
+<path d="M7.8 18.4h4.4a3 3 0 0 0 0-6H9.8a3 3 0 0 1 0-6h5.8"/>
+<path d="M12 10.5 L12.45 11.55 L13.5 12 L12.45 12.45 L12 13.5 L11.55 12.45 L10.5 12 L11.55 11.55 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/>
+<path d="M19 3.3 L19.45 4.35 L20.5 4.8 L19.45 5.25 L19 6.3 L18.55 5.25 L17.5 4.8 L18.55 4.35 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 9.2a12 12 0 0 1 16.8 0M6.6 12.6a7.6 7.6 0 0 1 10.8 0M9.6 16a3.2 3.2 0 0 1 4.8 0"/>
+<circle cx="12" cy="19.2" r=".9" fill="currentColor" stroke="none"/>
+<path d="M19 5.2 L19.42 6.18 L20.4 6.6 L19.42 7.02 L19 8 L18.58 7.02 L17.6 6.6 L18.58 6.18 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.4h9.6a4 4 0 0 0 .4-8 5.8 5.8 0 0 0-11.2-1.2A4.6 4.6 0 0 0 7.2 18.4Z"/>
+<path d="M18.6 4.9 L19.05 5.95 L20.1 6.4 L19.05 6.85 L18.6 7.9 L18.15 6.85 L17.1 6.4 L18.15 5.95 Z" fill="currentColor" stroke="none"/></symbol></defs>
+<rect width="100%" height="100%" fill="#100d22"/>
+<text x="34" y="52" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="30" font-weight="700">安星 APP · 专属图标系统预览</text>
+<text x="34" y="84" fill="#c3b8d8" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="14">月牙缺口 · 四角星芒 · 薄荷守护光 / 24×24 · 1.8px 圆头线性</text>
+
+<rect x="40" y="190" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#7ff0d4"><svg x="83.0" y="208" width="52" height="52" viewBox="0 0 24 24"><use href="#i-navigation"/></svg></g>
+<text x="109.0" y="288" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">智能导航</text>
+<text x="109.0" y="308" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#navigation</text>
+<rect x="190" y="190" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#ffc46b"><svg x="233.0" y="208" width="52" height="52" viewBox="0 0 24 24"><use href="#i-music"/></svg></g>
+<text x="259.0" y="288" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">伴行陪伴</text>
+<text x="259.0" y="308" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#music</text>
+<rect x="340" y="190" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#ff5b52"><svg x="383.0" y="208" width="52" height="52" viewBox="0 0 24 24"><use href="#i-siren"/></svg></g>
+<text x="409.0" y="288" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">一键求救 / SOS</text>
+<text x="409.0" y="308" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#siren</text>
+<rect x="490" y="190" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#8fb8ff"><svg x="533.0" y="208" width="52" height="52" viewBox="0 0 24 24"><use href="#i-users"/></svg></g>
+<text x="559.0" y="288" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">社区互助</text>
+<text x="559.0" y="308" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#users</text>
+<rect x="640" y="190" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#a97bff"><svg x="683.0" y="208" width="52" height="52" viewBox="0 0 24 24"><use href="#i-user"/></svg></g>
+<text x="709.0" y="288" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">我的安全舱</text>
+<text x="709.0" y="308" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#user</text>
+<rect x="790" y="190" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="833.0" y="208" width="52" height="52" viewBox="0 0 24 24"><use href="#i-moon"/></svg></g>
+<text x="859.0" y="288" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">夜行 / 照明</text>
+<text x="859.0" y="308" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#moon</text>
+<rect x="40" y="340" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="83.0" y="358" width="52" height="52" viewBox="0 0 24 24"><use href="#i-palette"/></svg></g>
+<text x="109.0" y="438" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">主题外观</text>
+<text x="109.0" y="458" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#palette</text>
+<rect x="190" y="340" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="233.0" y="358" width="52" height="52" viewBox="0 0 24 24"><use href="#i-bell"/></svg></g>
+<text x="259.0" y="438" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">消息通知</text>
+<text x="259.0" y="458" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#bell</text>
+<rect x="340" y="340" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="383.0" y="358" width="52" height="52" viewBox="0 0 24 24"><use href="#i-search"/></svg></g>
+<text x="409.0" y="438" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">搜索</text>
+<text x="409.0" y="458" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#search</text>
+<rect x="490" y="340" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="533.0" y="358" width="52" height="52" viewBox="0 0 24 24"><use href="#i-mic"/></svg></g>
+<text x="559.0" y="438" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">语音</text>
+<text x="559.0" y="458" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#mic</text>
+<rect x="640" y="340" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="683.0" y="358" width="52" height="52" viewBox="0 0 24 24"><use href="#i-pin"/></svg></g>
+<text x="709.0" y="438" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">位置</text>
+<text x="709.0" y="458" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#pin</text>
+<rect x="790" y="340" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="833.0" y="358" width="52" height="52" viewBox="0 0 24 24"><use href="#i-layers"/></svg></g>
+<text x="859.0" y="438" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">商城 / 层级</text>
+<text x="859.0" y="458" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#layers</text>
+<rect x="40" y="490" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="83.0" y="508" width="52" height="52" viewBox="0 0 24 24"><use href="#i-warning"/></svg></g>
+<text x="109.0" y="588" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">风险提醒</text>
+<text x="109.0" y="608" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#warning</text>
+<rect x="190" y="490" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="233.0" y="508" width="52" height="52" viewBox="0 0 24 24"><use href="#i-chevron"/></svg></g>
+<text x="259.0" y="588" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">展开</text>
+<text x="259.0" y="608" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#chevron</text>
+<rect x="340" y="490" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="383.0" y="508" width="52" height="52" viewBox="0 0 24 24"><use href="#i-back"/></svg></g>
+<text x="409.0" y="588" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">返回</text>
+<text x="409.0" y="608" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#back</text>
+<rect x="490" y="490" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="533.0" y="508" width="52" height="52" viewBox="0 0 24 24"><use href="#i-share"/></svg></g>
+<text x="559.0" y="588" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">分享</text>
+<text x="559.0" y="608" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#share</text>
+<rect x="640" y="490" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="683.0" y="508" width="52" height="52" viewBox="0 0 24 24"><use href="#i-shield"/></svg></g>
+<text x="709.0" y="588" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">安全守护</text>
+<text x="709.0" y="608" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#shield</text>
+<rect x="790" y="490" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="833.0" y="508" width="52" height="52" viewBox="0 0 24 24"><use href="#i-phone"/></svg></g>
+<text x="859.0" y="588" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">电话求助</text>
+<text x="859.0" y="608" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#phone</text>
+<rect x="40" y="640" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="83.0" y="658" width="52" height="52" viewBox="0 0 24 24"><use href="#i-glasses"/></svg></g>
+<text x="109.0" y="738" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">AR 眼镜</text>
+<text x="109.0" y="758" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#glasses</text>
+<rect x="190" y="640" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="233.0" y="658" width="52" height="52" viewBox="0 0 24 24"><use href="#i-check"/></svg></g>
+<text x="259.0" y="738" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">确认完成</text>
+<text x="259.0" y="758" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#check</text>
+<rect x="340" y="640" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="383.0" y="658" width="52" height="52" viewBox="0 0 24 24"><use href="#i-play"/></svg></g>
+<text x="409.0" y="738" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">播放</text>
+<text x="409.0" y="758" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#play</text>
+<rect x="490" y="640" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="533.0" y="658" width="52" height="52" viewBox="0 0 24 24"><use href="#i-pause"/></svg></g>
+<text x="559.0" y="738" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">暂停</text>
+<text x="559.0" y="758" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#pause</text>
+<rect x="640" y="640" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="683.0" y="658" width="52" height="52" viewBox="0 0 24 24"><use href="#i-prev"/></svg></g>
+<text x="709.0" y="738" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">上一首</text>
+<text x="709.0" y="758" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#prev</text>
+<rect x="790" y="640" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="833.0" y="658" width="52" height="52" viewBox="0 0 24 24"><use href="#i-next"/></svg></g>
+<text x="859.0" y="738" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">下一首</text>
+<text x="859.0" y="758" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#next</text>
+<rect x="40" y="790" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="83.0" y="808" width="52" height="52" viewBox="0 0 24 24"><use href="#i-volume"/></svg></g>
+<text x="109.0" y="888" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">音量</text>
+<text x="109.0" y="908" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#volume</text>
+<rect x="190" y="790" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="233.0" y="808" width="52" height="52" viewBox="0 0 24 24"><use href="#i-heart"/></svg></g>
+<text x="259.0" y="888" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">喜欢 / 收藏</text>
+<text x="259.0" y="908" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#heart</text>
+<rect x="340" y="790" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="383.0" y="808" width="52" height="52" viewBox="0 0 24 24"><use href="#i-comment"/></svg></g>
+<text x="409.0" y="888" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">评论</text>
+<text x="409.0" y="908" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#comment</text>
+<rect x="490" y="790" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="533.0" y="808" width="52" height="52" viewBox="0 0 24 24"><use href="#i-plus"/></svg></g>
+<text x="559.0" y="888" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">新增</text>
+<text x="559.0" y="908" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#plus</text>
+<rect x="640" y="790" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="683.0" y="808" width="52" height="52" viewBox="0 0 24 24"><use href="#i-settings"/></svg></g>
+<text x="709.0" y="888" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">设置</text>
+<text x="709.0" y="908" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#settings</text>
+<rect x="790" y="790" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="833.0" y="808" width="52" height="52" viewBox="0 0 24 24"><use href="#i-clock"/></svg></g>
+<text x="859.0" y="888" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">时间</text>
+<text x="859.0" y="908" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#clock</text>
+<rect x="40" y="940" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="83.0" y="958" width="52" height="52" viewBox="0 0 24 24"><use href="#i-lock"/></svg></g>
+<text x="109.0" y="1038" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">隐私 / 锁定</text>
+<text x="109.0" y="1058" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#lock</text>
+<rect x="190" y="940" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="233.0" y="958" width="52" height="52" viewBox="0 0 24 24"><use href="#i-route"/></svg></g>
+<text x="259.0" y="1038" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">路线</text>
+<text x="259.0" y="1058" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#route</text>
+<rect x="340" y="940" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="383.0" y="958" width="52" height="52" viewBox="0 0 24 24"><use href="#i-close"/></svg></g>
+<text x="409.0" y="1038" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">关闭</text>
+<text x="409.0" y="1058" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#close</text>
+<rect x="490" y="940" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="533.0" y="958" width="52" height="52" viewBox="0 0 24 24"><use href="#i-wifi"/></svg></g>
+<text x="559.0" y="1038" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">网络</text>
+<text x="559.0" y="1058" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#wifi</text>
+<rect x="640" y="940" width="138" height="138" rx="20" fill="#17132e" stroke="rgba(210,190,255,.18)"/>
+<g color="#c26bff"><svg x="683.0" y="958" width="52" height="52" viewBox="0 0 24 24"><use href="#i-cloud"/></svg></g>
+<text x="709.0" y="1038" text-anchor="middle" fill="#f7f3ff" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="13">云端</text>
+<text x="709.0" y="1058" text-anchor="middle" fill="#9d92b8" font-family="Consolas,monospace" font-size="10">#cloud</text>
+<text x="34" y="1128" fill="#9d92b8" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="12">预览稿 · 未写入 APP · 共 35 枚</text></svg>

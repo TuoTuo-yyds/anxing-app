@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安星 APP · 专属图标系统预览</title>
+<style>
+  :root{--ink:#100d22;--ink2:#17132e;--violet:#a97bff;--violet2:#7448ff;--neon:#c26bff;--mint:#7ff0d4;--amber:#ffc46b;--coral:#ff5b52;--blue:#8fb8ff;--text:#f7f3ff;--muted:#c3b8d8;--line:rgba(210,190,255,.18);}
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px;background:radial-gradient(circle at 20% 0%,rgba(126,72,230,.24),transparent 42%),radial-gradient(circle at 85% 10%,rgba(255,75,165,.16),transparent 40%),#100d22;color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
+  header{max-width:1180px;margin:0 auto 34px}
+  h1{font-size:34px;margin:0 0 8px;letter-spacing:.5px}
+  h1 span{color:var(--mint)}
+  .sub{color:var(--muted);font-size:15px;max-width:860px}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 40px;max-width:1180px}
+  .rule{background:linear-gradient(160deg,rgba(169,123,255,.14),rgba(34,27,62,.72));border:1px solid var(--line);border-radius:22px;padding:18px 20px;backdrop-filter:blur(20px)}
+  .rule b{display:block;color:var(--neon);font-size:15px;margin-bottom:6px}
+  .rule p{margin:0;color:var(--muted);font-size:13px}
+  section{max-width:1180px;margin:0 auto 42px}
+  h2{font-size:20px;margin:0 0 16px;border-left:4px solid var(--neon);padding-left:12px}
+  .grid{display:grid;gap:16px}
+  .grid.core{grid-template-columns:repeat(5,1fr)}
+  .grid.all{grid-template-columns:repeat(6,1fr)}
+  .card{background:linear-gradient(160deg,rgba(169,123,255,.13),rgba(34,27,62,.78));border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.28);transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(127,240,212,.45)}
+  .card.core{padding:26px 14px}
+  .card.small{padding:16px 8px;border-radius:18px}
+  .ico{width:30px;height:30px;color:var(--c);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 55%,transparent))}
+  .ico.big{width:52px;height:52px}
+  .label{margin-top:10px;font-size:14px;font-weight:600}
+  .card.small .label{font-size:12px;margin-top:8px}
+  .sid{margin-top:4px;color:var(--dim,#9d92b8);font-size:11px;font-family:Consolas,monospace}
+  footer{max-width:1180px;margin:0 auto;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);margin-right:8px}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="i-navigation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 19.4l4.7-1.3 9.6-9.6a1.6 1.6 0 0 0-2.3-2.3L7 15.8z"/>
+<path d="M13.4 7.1l3.5 3.5"/>
+<path d="M5.8 13.3c1.9.1 3.5-.6 4.7-2" opacity=".55"/>
+<path d="M18.9 15.4 L19.53 16.87 L21 17.5 L19.53 18.13 L18.9 19.6 L18.27 18.13 L16.8 17.5 L18.27 16.87 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3.2a8.7 8.7 0 1 0 5.7 13.6A7 7 0 0 1 15.2 3.2Z"/>
+<path d="M11.2 8.4v5.8a1.9 1.9 0 1 1-1.5-1.86V8.9l6.2-1.4v5.3a1.9 1.9 0 1 1-1.5-1.86V6.2z" opacity=".95"/>
+<path d="M19.4 16.2 L20 17.6 L21.4 18.2 L20 18.8 L19.4 20.2 L18.8 18.8 L17.4 18.2 L18.8 17.6 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-siren" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.2 2.5v5.4c0 4.6-3 8-7.2 10.4C7.8 18.7 4.8 15.3 4.8 10.7V5.3z"/>
+<path d="M9.1 11.4a2.9 2.9 0 0 1 5.8 0v2.5H9.1z"/>
+<path d="M8.4 16.2h7.2"/>
+<path d="M12 7.4v1.6M5.4 4.6L4 3.3M18.6 4.6L20 3.3" opacity=".6"/>
+<path d="M12 8.2 L12.54 9.46 L13.8 10 L12.54 10.54 L12 11.8 L11.46 10.54 L10.2 10 L11.46 9.46 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.1"/>
+<path d="M3.7 19c.6-3.2 2.7-5 5.3-5s4.7 1.8 5.3 5"/>
+<path d="M16.1 6.3a2.8 2.8 0 0 1 0 5.3"/>
+<path d="M17.3 14.3c1.9.7 3.1 2.3 3.5 4.7"/>
+<path d="M18.7 6.8 L19.27 8.13 L20.6 8.7 L19.27 9.27 L18.7 10.6 L18.13 9.27 L16.8 8.7 L18.13 8.13 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.4"/>
+<path d="M5.6 19.2c.7-3.6 3.1-5.6 6.4-5.6s5.7 2 6.4 5.6"/>
+<path d="M16.9 3.5a6.6 6.6 0 0 0 2.4 9.8" opacity=".65"/>
+<path d="M18.7 3.3 L19.27 4.63 L20.6 5.2 L19.27 5.77 L18.7 7.1 L18.13 5.77 L16.8 5.2 L18.13 4.63 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3.2a8.7 8.7 0 1 0 5.7 13.6A7 7 0 0 1 15.2 3.2Z"/>
+<path d="M19.3 16.3 L19.9 17.7 L21.3 18.3 L19.9 18.9 L19.3 20.3 L18.7 18.9 L17.3 18.3 L18.7 17.7 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.2 0 1.9-.9 1.9-1.9 0-1.2-.9-1.8-.9-2.9 0-1 .8-1.7 1.8-1.7h1.7A4.5 4.5 0 0 0 21 9.8C21 6 16.9 3.2 12 3.2Z"/>
+<circle cx="7.6" cy="10.2" r="1" fill="currentColor" stroke="none"/>
+<circle cx="10.2" cy="7.3" r="1" fill="currentColor" stroke="none"/>
+<circle cx="14.8" cy="7.6" r="1" fill="currentColor" stroke="none"/>
+<path d="M17.2 17.5 L17.68 18.62 L18.8 19.1 L17.68 19.58 L17.2 20.7 L16.72 19.58 L15.6 19.1 L16.72 18.62 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 17.2h11.2l-1.2-2V10a4.4 4.4 0 0 0-8.8 0v5.2z"/>
+<path d="M10.2 19.4a1.9 1.9 0 0 0 3.6 0"/>
+<path d="M18.6 4.3 L19.11 5.49 L20.3 6 L19.11 6.51 L18.6 7.7 L18.09 6.51 L16.9 6 L18.09 5.49 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.2"/>
+<path d="M15.2 15.2l4.4 4.4"/>
+<path d="M18.8 3.9 L19.31 5.09 L20.5 5.6 L19.31 6.11 L18.8 7.3 L18.29 6.11 L17.1 5.6 L18.29 5.09 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.1" y="3.2" width="5.8" height="10.4" rx="2.9"/>
+<path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4M9 20.8h6"/>
+<path d="M19 4.6 L19.48 5.72 L20.6 6.2 L19.48 6.68 L19 7.8 L18.52 6.68 L17.4 6.2 L18.52 5.72 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.4-5.4 6.4-11A6.4 6.4 0 0 0 5.6 10c0 5.6 6.4 11 6.4 11Z"/>
+<circle cx="12" cy="10" r="2.4"/>
+<path d="M18.4 2.8 L18.88 3.92 L20 4.4 L18.88 4.88 L18.4 6 L17.92 4.88 L16.8 4.4 L17.92 3.92 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l8.4 4.2-8.4 4.2-8.4-4.2z"/>
+<path d="M3.6 12l8.4 4.2 8.4-4.2"/>
+<path d="M3.6 16.2l8.4 4.2 8.4-4.2" opacity=".65"/>
+<path d="M18.8 17.2 L19.28 18.32 L20.4 18.8 L19.28 19.28 L18.8 20.4 L18.32 19.28 L17.2 18.8 L18.32 18.32 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l8.8 15.2H3.2z"/>
+<path d="M12 9v4.6M12 16.4v.2"/>
+<path d="M17.8 5.9 L18.31 7.09 L19.5 7.6 L18.31 8.11 L17.8 9.3 L17.29 8.11 L16.1 7.6 L17.29 7.09 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 10.2l3.6 3.6 3.6-3.6"/>
+<path d="M18.4 5.1 L18.85 6.15 L19.9 6.6 L18.85 7.05 L18.4 8.1 L17.95 7.05 L16.9 6.6 L17.95 6.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 5.6L8.4 12l6.4 6.4"/>
+<path d="M8.8 12h9.6" opacity=".7"/>
+<path d="M5.6 17.1 L6.05 18.15 L7.1 18.6 L6.05 19.05 L5.6 20.1 L5.15 19.05 L4.1 18.6 L5.15 18.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.6" cy="5.8" r="2.4"/>
+<circle cx="6.4" cy="12" r="2.4"/>
+<circle cx="17.6" cy="18.2" r="2.4"/>
+<path d="M8.6 10.9l6.8-3.8M8.6 13.1l6.8 3.8"/>
+<path d="M12 10.5 L12.45 11.55 L13.5 12 L12.45 12.45 L12 13.5 L11.55 12.45 L10.5 12 L11.55 11.55 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.2 2.6v5.4c0 4.6-3 8-7.2 10.4C7.8 18.8 4.8 15.4 4.8 10.8V5.4z"/>
+<path d="M9 12.2l2.1 2.1 4-4.2"/>
+<path d="M17.8 17.1 L18.25 18.15 L19.3 18.6 L18.25 19.05 L17.8 20.1 L17.35 19.05 L16.3 18.6 L17.35 18.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.8h3l1.5 3.7-2 1.5a12 12 0 0 0 5.1 5.1l1.5-2 3.7 1.5v3a2.4 2.4 0 0 1-2.6 2.4A15.2 15.2 0 0 1 4 6.4a2.4 2.4 0 0 1 2.4-2.6Z"/>
+<path d="M18.8 4 L19.28 5.12 L20.4 5.6 L19.28 6.08 L18.8 7.2 L18.32 6.08 L17.2 5.6 L18.32 5.12 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-glasses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.2h17.2v2.2a3.4 3.4 0 0 1-3.4 3.4h-2.2a3.4 3.4 0 0 1-3.4-3.4v-1h-1v1A3.4 3.4 0 0 1 7 15.8H4.8a3.4 3.4 0 0 1-3.4-3.4z" transform="translate(1 0)"/>
+<path d="M6.8 11.4h3.2M14 11.4h3.2"/>
+<path d="M18.8 4.8 L19.28 5.92 L20.4 6.4 L19.28 6.88 L18.8 8 L18.32 6.88 L17.2 6.4 L18.32 5.92 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12.4l4.6 4.6L19.2 7.2"/>
+<path d="M18.4 16.8 L18.88 17.92 L20 18.4 L18.88 18.88 L18.4 20 L17.92 18.88 L16.8 18.4 L17.92 17.92 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.6l10 6.4-10 6.4z"/>
+<path d="M18.6 4.2 L19.08 5.32 L20.2 5.8 L19.08 6.28 L18.6 7.4 L18.12 6.28 L17 5.8 L18.12 5.32 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5.6" width="3.4" height="12.8" rx="1.2"/>
+<rect x="13.6" y="5.6" width="3.4" height="12.8" rx="1.2"/>
+<path d="M19.2 3.9 L19.65 4.95 L20.7 5.4 L19.65 5.85 L19.2 6.9 L18.75 5.85 L17.7 5.4 L18.75 4.95 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 5.8v12.4M18.2 6.6l-9 5.4 9 5.4z"/>
+<path d="M6.2 2.6 L6.62 3.58 L7.6 4 L6.62 4.42 L6.2 5.4 L5.78 4.42 L4.8 4 L5.78 3.58 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 5.8v12.4M5.8 6.6l9 5.4-9 5.4z"/>
+<path d="M17.8 2.6 L18.22 3.58 L19.2 4 L18.22 4.42 L17.8 5.4 L17.38 4.42 L16.4 4 L17.38 3.58 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 9.6h3.4L12 6v12l-4-3.6H4.6z"/>
+<path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/>
+<path d="M19.4 10.6 L19.82 11.58 L20.8 12 L19.82 12.42 L19.4 13.4 L18.98 12.42 L18 12 L18.98 11.58 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.6-4.6-7.6-10a4.4 4.4 0 0 1 7.6-3 4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10-7.6 10Z"/>
+<path d="M18.8 4.2 L19.28 5.32 L20.4 5.8 L19.28 6.28 L18.8 7.4 L18.32 6.28 L17.2 5.8 L18.32 5.32 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 5.2h15.2v10.4H9.6L5 19.2v-3.6H4.4z"/>
+<path d="M8.4 10.2h7.2"/>
+<path d="M18.6 17.3 L19.05 18.35 L20.1 18.8 L19.05 19.25 L18.6 20.3 L18.15 19.25 L17.1 18.8 L18.15 18.35 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/>
+<path d="M19 3.5 L19.45 4.55 L20.5 5 L19.45 5.45 L19 6.5 L18.55 5.45 L17.5 5 L18.55 4.55 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/>
+<path d="M12 2.8v2.4M12 18.8v2.4M4.5 7.2l2 1.2M17.5 15.6l2 1.2M4.5 16.8l2-1.2M17.5 8.4l2-1.2"/>
+<path d="M18.8 3.7 L19.25 4.75 L20.3 5.2 L19.25 5.65 L18.8 6.7 L18.35 5.65 L17.3 5.2 L18.35 4.75 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/>
+<path d="M12 7.2V12l3.4 2"/>
+<path d="M18.6 3.9 L19.05 4.95 L20.1 5.4 L19.05 5.85 L18.6 6.9 L18.15 5.85 L17.1 5.4 L18.15 4.95 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="10.4" width="13.6" height="9.6" rx="2.4"/>
+<path d="M8.4 10.4V7.6a3.6 3.6 0 0 1 7.2 0v2.8"/>
+<circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>
+<path d="M18.8 4.1 L19.25 5.15 L20.3 5.6 L19.25 6.05 L18.8 7.1 L18.35 6.05 L17.3 5.6 L18.35 5.15 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="18.4" r="2.2"/>
+<circle cx="18.4" cy="5.6" r="2.2"/>
+<path d="M7.8 18.4h4.4a3 3 0 0 0 0-6H9.8a3 3 0 0 1 0-6h5.8"/>
+<path d="M12 10.5 L12.45 11.55 L13.5 12 L12.45 12.45 L12 13.5 L11.55 12.45 L10.5 12 L11.55 11.55 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/>
+<path d="M19 3.3 L19.45 4.35 L20.5 4.8 L19.45 5.25 L19 6.3 L18.55 5.25 L17.5 4.8 L18.55 4.35 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 9.2a12 12 0 0 1 16.8 0M6.6 12.6a7.6 7.6 0 0 1 10.8 0M9.6 16a3.2 3.2 0 0 1 4.8 0"/>
+<circle cx="12" cy="19.2" r=".9" fill="currentColor" stroke="none"/>
+<path d="M19 5.2 L19.42 6.18 L20.4 6.6 L19.42 7.02 L19 8 L18.58 7.02 L17.6 6.6 L18.58 6.18 Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 18.4h9.6a4 4 0 0 0 .4-8 5.8 5.8 0 0 0-11.2-1.2A4.6 4.6 0 0 0 7.2 18.4Z"/>
+<path d="M18.6 4.9 L19.05 5.95 L20.1 6.4 L19.05 6.85 L18.6 7.9 L18.15 6.85 L17.1 6.4 L18.15 5.95 Z" fill="currentColor" stroke="none"/></symbol></svg>
+<header>
+  <h1>安星 APP · <span>专属图标系统</span>预览稿</h1>
+  <div class="sub">不是通用线性图标，而是从安星现有 Logo 提炼出的独占视觉语言：<b>暖月牙缺口 + 薄荷四角星芒 + 守护弧线</b>。所有图标沿用现有 24×24 网格与 1.8px 圆头线性，确认后可直接替换 <code>index.html</code> 里的 SVG symbol，不改变任何调用点。</div>
+</header>
+<div class="rules">
+  <div class="rule"><b>01 · 品牌超级符号</b><p>四角星芒来自启动 Logo 右下角那颗薄荷绿星；月牙缺口来自暖金主月。二者组合成安星专属识别。</p></div>
+  <div class="rule"><b>02 · 统一语法</b><p>24×24 网格、1.8px 描边、圆头圆角。核心图标右下角固定出现“星芒锚点”，形成家族感。</p></div>
+  <div class="rule"><b>03 · 语义配色</b><p>薄荷=安全/导航，琥珀=照明/伴行，珊瑚=紧急求救，蓝紫=社区/我的/科技，可直接套用现有主题变量。</p></div>
+</div>
+<section>
+  <h2>一级导航 · 核心五图标</h2>
+  <div class="grid core">
+      <div class="card core" style="--c:#7ff0d4">
+        <svg class="ico big"><use href="#i-navigation"/></svg>
+        <div class="label">智能导航</div>
+        <div class="sid">#navigation</div>
+      </div>
+      <div class="card core" style="--c:#ffc46b">
+        <svg class="ico big"><use href="#i-music"/></svg>
+        <div class="label">伴行陪伴</div>
+        <div class="sid">#music</div>
+      </div>
+      <div class="card core" style="--c:#ff5b52">
+        <svg class="ico big"><use href="#i-siren"/></svg>
+        <div class="label">一键求救 / SOS</div>
+        <div class="sid">#siren</div>
+      </div>
+      <div class="card core" style="--c:#8fb8ff">
+        <svg class="ico big"><use href="#i-users"/></svg>
+        <div class="label">社区互助</div>
+        <div class="sid">#users</div>
+      </div>
+      <div class="card core" style="--c:#a97bff">
+        <svg class="ico big"><use href="#i-user"/></svg>
+        <div class="label">我的安全舱</div>
+        <div class="sid">#user</div>
+      </div></div>
+</section>
+<section>
+  <h2>全量图标 · 35 枚</h2>
+  <div class="grid all">
+      <div class="card small" style="--c:#7ff0d4">
+        <svg class="ico"><use href="#i-navigation"/></svg>
+        <div class="label">智能导航</div>
+        <div class="sid">#navigation · 一级导航</div>
+      </div>
+      <div class="card small" style="--c:#ffc46b">
+        <svg class="ico"><use href="#i-music"/></svg>
+        <div class="label">伴行陪伴</div>
+        <div class="sid">#music · 一级导航</div>
+      </div>
+      <div class="card small" style="--c:#ff5b52">
+        <svg class="ico"><use href="#i-siren"/></svg>
+        <div class="label">一键求救 / SOS</div>
+        <div class="sid">#siren · 一级导航</div>
+      </div>
+      <div class="card small" style="--c:#8fb8ff">
+        <svg class="ico"><use href="#i-users"/></svg>
+        <div class="label">社区互助</div>
+        <div class="sid">#users · 一级导航</div>
+      </div>
+      <div class="card small" style="--c:#a97bff">
+        <svg class="ico"><use href="#i-user"/></svg>
+        <div class="label">我的安全舱</div>
+        <div class="sid">#user · 一级导航</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-moon"/></svg>
+        <div class="label">夜行 / 照明</div>
+        <div class="sid">#moon · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-palette"/></svg>
+        <div class="label">主题外观</div>
+        <div class="sid">#palette · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-bell"/></svg>
+        <div class="label">消息通知</div>
+        <div class="sid">#bell · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <div class="label">搜索</div>
+        <div class="sid">#search · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-mic"/></svg>
+        <div class="label">语音</div>
+        <div class="sid">#mic · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-pin"/></svg>
+        <div class="label">位置</div>
+        <div class="sid">#pin · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-layers"/></svg>
+        <div class="label">商城 / 层级</div>
+        <div class="sid">#layers · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-warning"/></svg>
+        <div class="label">风险提醒</div>
+        <div class="sid">#warning · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-chevron"/></svg>
+        <div class="label">展开</div>
+        <div class="sid">#chevron · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-back"/></svg>
+        <div class="label">返回</div>
+        <div class="sid">#back · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-share"/></svg>
+        <div class="label">分享</div>
+        <div class="sid">#share · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-shield"/></svg>
+        <div class="label">安全守护</div>
+        <div class="sid">#shield · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-phone"/></svg>
+        <div class="label">电话求助</div>
+        <div class="sid">#phone · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-glasses"/></svg>
+        <div class="label">AR 眼镜</div>
+        <div class="sid">#glasses · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-check"/></svg>
+        <div class="label">确认完成</div>
+        <div class="sid">#check · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-play"/></svg>
+        <div class="label">播放</div>
+        <div class="sid">#play · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-pause"/></svg>
+        <div class="label">暂停</div>
+        <div class="sid">#pause · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-prev"/></svg>
+        <div class="label">上一首</div>
+        <div class="sid">#prev · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-next"/></svg>
+        <div class="label">下一首</div>
+        <div class="sid">#next · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-volume"/></svg>
+        <div class="label">音量</div>
+        <div class="sid">#volume · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-heart"/></svg>
+        <div class="label">喜欢 / 收藏</div>
+        <div class="sid">#heart · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-comment"/></svg>
+        <div class="label">评论</div>
+        <div class="sid">#comment · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-plus"/></svg>
+        <div class="label">新增</div>
+        <div class="sid">#plus · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-settings"/></svg>
+        <div class="label">设置</div>
+        <div class="sid">#settings · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-clock"/></svg>
+        <div class="label">时间</div>
+        <div class="sid">#clock · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-lock"/></svg>
+        <div class="label">隐私 / 锁定</div>
+        <div class="sid">#lock · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-route"/></svg>
+        <div class="label">路线</div>
+        <div class="sid">#route · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-close"/></svg>
+        <div class="label">关闭</div>
+        <div class="sid">#close · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-wifi"/></svg>
+        <div class="label">网络</div>
+        <div class="sid">#wifi · 通用功能</div>
+      </div>
+      <div class="card small" style="--c:#c26bff">
+        <svg class="ico"><use href="#i-cloud"/></svg>
+        <div class="label">云端</div>
+        <div class="sid">#cloud · 通用功能</div>
+      </div></div>
+</section>
+<footer><span class="dot"></span>这是预览稿，还没有写进 APP。你觉得哪一枚需要改，直接告诉我；确认后我再整套替换进项目并刷新缓存版本。</footer>
+</body>
+</html>
