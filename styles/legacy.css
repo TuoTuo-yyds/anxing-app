@@ -2712,3 +2712,4 @@ html[data-scheme=light] .shop-buy-row .shop-buy-opt.on{color:#14243d}
 /* 商城标题去掉 h3 默认上下外边距，压缩“安心好物”上方空白 */
 .cm-pane[data-cm-pane="shop"] .cm-section-head h3,
 #cmShop .cm-section-head h3{margin:0}
+html:not([data-scheme="light"]) .tab[data-tab="home"].active .ico{color:#7448ff!important;filter:drop-shadow(0 0 6px rgba(116,72,255,.85))!important}
